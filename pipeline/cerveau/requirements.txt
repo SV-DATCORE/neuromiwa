@@ -1,0 +1,7 @@
+nibabel>=5.5
+numpy>=2.5
+scipy>=1.18
+pillow
+pytest>=9
+torch>=2.14
+h5py>=3.16

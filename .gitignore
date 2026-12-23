@@ -1,0 +1,38 @@
+# Fichiers bruts et lourds : stockes hors de Git, relies par assets/manifest.json
+assets-raw/
+*.blend
+*.blend1
+
+# Dependances des essais
+node_modules/
+
+# Environnement Python du projet
+.venv/
+__pycache__/
+
+# Site : fichiers fabriqués
+.next/
+out/
+next-env.d.ts
+coverage/
+tests/resultats*/
+apps/web/public/3d/
+
+# Repères internes, jamais publiés : seul le petit serveur d'essai est partagé
+essais/e1-cerveau/*
+!essais/e1-cerveau/serveur.mjs
+
+# Documents de travail internes de SV DATCORE
+REPRISE.md
+docs/01-vision.md
+docs/04-outils-et-pipeline-3d.md
+docs/05-feuille-de-route.md
+docs/06-plan-de-construction.md
+presentation/
+research_notes/
+veille/*
+!veille/themes.json
+
+# Clés et réglages de cette machine
+.env*
+.vercel/

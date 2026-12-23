@@ -1,0 +1,29 @@
+{
+  "name": "neuromiwa",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "SV DATCORE (https://svdatcore.com)",
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "dev": "pnpm --filter @neuromiwa/web dev",
+    "build": "pnpm --filter @neuromiwa/web build",
+    "servir": "node apps/web/scripts/servir.mjs",
+    "types": "tsc --noEmit",
+    "test": "vitest run --coverage",
+    "parcours": "playwright test",
+    "controler": "pnpm types && pnpm test && pnpm build && pnpm parcours"
+  },
+  "devDependencies": {
+    "@neuromiwa/engine": "workspace:*",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "0.188.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "typescript": "^6",
+    "vitest": "5.1.2"
+  }
+}

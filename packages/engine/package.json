@@ -1,0 +1,7 @@
+{
+  "name": "@neuromiwa/engine",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts", "./qualite": "./src/qualite.ts", "./inclinaison": "./src/inclinaison.ts" },
+  "dependencies": { "three": "0.188.0" }
+}

@@ -1,0 +1,9 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "site", "runtimeExecutable": "node", "runtimeArgs": ["apps/web/scripts/servir.mjs", "4180"], "port": 4180 },
+    { "name": "lot-3", "runtimeExecutable": "node", "runtimeArgs": ["essais/e1-cerveau/serveur.mjs", "essais/l3-cerveau-complet", "4174"], "port": 4174 },
+    { "name": "lot-1", "runtimeExecutable": "node", "runtimeArgs": ["essais/e1-cerveau/serveur.mjs", "essais/l1-premiere-forme"], "port": 4173 },
+    { "name": "essai-e1", "runtimeExecutable": "node", "runtimeArgs": ["essais/e1-cerveau/serveur.mjs"], "port": 4173 }
+  ]
+}

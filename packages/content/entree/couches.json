@@ -1,0 +1,149 @@
+[
+  {
+    "id": "peau",
+    "revision": 1,
+    "fidelite": "schematique",
+    "sources": [
+      "S31"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Cuir chevelu",
+        "chiffre": "Environ 7 mm",
+        "phrase": "Épaisseur mesurée chez une seule personne. Elle varie beaucoup d’un endroit à l’autre.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Po tèt la",
+        "chiffre": "Anviwon 7 mm",
+        "phrase": "Epesè sa a mezire sou yon sèl moun. Li chanje anpil selon kote a.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": "Scalp",
+        "chiffre": "About 7 mm",
+        "phrase": "Thickness measured in one person. It varies widely from place to place.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "os",
+    "revision": 2,
+    "fidelite": "schematique",
+    "sources": [
+      "S31",
+      "S107"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Os du crâne",
+        "chiffre": "Environ 6 mm",
+        "phrase": "Deux couches dures séparées par une couche poreuse. Épaisseur mesurée chez une seule personne.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Zo tèt la",
+        "chiffre": "Anviwon 6 mm",
+        "phrase": "De kouch di, ak yon kouch ki gen twou nan mitan. Epesè mezire sou yon sèl moun.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      },
+      "en": {
+        "nom": "Skull",
+        "chiffre": "About 6 mm",
+        "phrase": "Two hard layers separated by a porous one. Thickness measured in one person.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      }
+    }
+  },
+  {
+    "id": "dure-mere",
+    "revision": 2,
+    "fidelite": "schematique",
+    "sources": [
+      "S105",
+      "S106"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Dure-mère",
+        "chiffre": "Environ 0,2 mm",
+        "phrase": "Une membrane résistante, accolée à l’os. Épaisseur moyenne mesurée chez vingt patients.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Dimè",
+        "chiffre": "Anviwon 0,2 mm",
+        "phrase": "Yon manbràn solid, kole sou zo a. Mwayèn ven pasyan.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      },
+      "en": {
+        "nom": "Dura mater",
+        "chiffre": "About 0.2 mm",
+        "phrase": "A tough membrane lying against the bone. Average thickness measured in twenty patients.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      }
+    }
+  },
+  {
+    "id": "liquide",
+    "revision": 2,
+    "fidelite": "schematique",
+    "sources": [
+      "S106",
+      "S52"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Arachnoïde et liquide",
+        "phrase": "Une membrane très fine, puis le liquide clair qui entoure le cerveau : le liquide cérébrospinal.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Araknoyid ak likid",
+        "phrase": "Yon manbràn ki fen anpil, epi yon likid klè ozalantou sèvo a.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      },
+      "en": {
+        "nom": "Arachnoid and fluid",
+        "phrase": "A very thin membrane, then the clear fluid that surrounds the brain: cerebrospinal fluid.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      }
+    }
+  },
+  {
+    "id": "cortex",
+    "revision": 1,
+    "fidelite": "mesure",
+    "sources": [
+      "S80"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Cortex",
+        "phrase": "La surface plissée du cerveau. Vous y êtes.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Kòtèks",
+        "phrase": "Sifas plise sèvo a. Ou rive.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": "Cortex",
+        "phrase": "The folded surface of the brain. You have arrived.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  }
+]

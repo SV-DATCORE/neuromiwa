@@ -1,0 +1,144 @@
+[
+  {
+    "id": "neurone",
+    "analogie": "A2",
+    "verdict": "ressemblance-partielle",
+    "revision": 2,
+    "sources": [
+      "S3",
+      "S22"
+    ],
+    "textes": {
+      "fr": {
+        "cerveau": "Neurone",
+        "machine": "Neurone artificiel",
+        "rapproche": "Tous deux reçoivent des entrées, les combinent et produisent une sortie.",
+        "casse": "Un neurone biologique combine aussi ses entrées dans le temps, puis émet des impulsions électriques. Le neurone artificiel est un simple calcul.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "cerveau": "Newòn",
+        "machine": "Newòn atifisyèl",
+        "rapproche": "Toulède resevwa enfòmasyon, yo konbine yo, epi yo bay yon rezilta.",
+        "casse": "Yon vrè newòn konbine yo nan tan tou, epi li voye enpilsyon. Newòn atifisyèl la se yon ti kalkil.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      },
+      "en": {
+        "cerveau": "Neuron",
+        "machine": "Artificial neuron",
+        "rapproche": "Both receive inputs, combine them, and produce an output.",
+        "casse": "A biological neuron also combines its inputs over time, then fires electrical impulses. An artificial neuron is a simple calculation.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      }
+    }
+  },
+  {
+    "id": "synapse",
+    "analogie": "A3",
+    "verdict": "ressemblance-partielle",
+    "revision": 2,
+    "sources": [
+      "S15",
+      "S17"
+    ],
+    "textes": {
+      "fr": {
+        "cerveau": "Synapse",
+        "machine": "Poids",
+        "rapproche": "Tous deux déterminent l’influence d’une entrée.",
+        "casse": "Une synapse chimique transmet les signaux en partie au hasard et change avec le temps. Un poids est un nombre, généralement fixe pendant l’utilisation.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "cerveau": "Sinaps",
+        "machine": "Pwa",
+        "rapproche": "Toulède regle ki enfliyans yon enfòmasyon genyen.",
+        "casse": "Sinaps chimik la transmèt yon pati pa aza, epi li chanje ak tan. Pwa a se yon chif ki, anjeneral, pa chanje pandan itilizasyon an.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      },
+      "en": {
+        "cerveau": "Synapse",
+        "machine": "Weight",
+        "rapproche": "Both determine how much influence an input has.",
+        "casse": "A chemical synapse transmits signals partly at random and changes over time. A weight is a number, usually fixed while the model is in use.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      }
+    }
+  },
+  {
+    "id": "dopamine",
+    "analogie": "A1",
+    "verdict": "meme-principe",
+    "revision": 2,
+    "sources": [
+      "S4",
+      "S5",
+      "S18",
+      "S19",
+      "S26"
+    ],
+    "textes": {
+      "fr": {
+        "cerveau": "Dopamine",
+        "machine": "Erreur de prédiction",
+        "rapproche": "Des neurones à dopamine signalent l’écart entre la récompense prévue et la récompense reçue. Certains programmes apprennent à partir d’un écart semblable.",
+        "casse": "Ce signal, observé surtout chez l’animal, reste débattu. La dopamine joue aussi d’autres rôles.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "cerveau": "Dopamin",
+        "machine": "Erè prediksyon",
+        "rapproche": "Newòn dopamin yo siyale diferans ant rekonpans nou te prevwa a ak sa nou resevwa a. Gen pwogram ki aprann konsa tou.",
+        "casse": "Yo obsève sa sitou nan bèt, epi yo toujou ap diskite l. Dopamin gen lòt wòl tou.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      },
+      "en": {
+        "cerveau": "Dopamine",
+        "machine": "Prediction error",
+        "rapproche": "Some dopamine neurons signal the gap between the expected reward and the reward received. Some programs learn from a similar gap.",
+        "casse": "This signal, observed mainly in animals, is still debated. Dopamine also plays other roles.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      }
+    }
+  },
+  {
+    "id": "attention",
+    "analogie": "A8",
+    "verdict": "faux-ami",
+    "revision": 2,
+    "sources": [
+      "S12"
+    ],
+    "textes": {
+      "fr": {
+        "cerveau": "Attention",
+        "machine": "« Attention »",
+        "rapproche": "Un même mot, et une idée commune : accorder plus d’importance à certaines informations.",
+        "casse": "L’attention humaine répartit des ressources limitées. Celle des modèles de langage est un calcul de moyenne pondérée.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "cerveau": "Atansyon",
+        "machine": "« Atansyon »",
+        "rapproche": "Se menm mo a, ak menm lide a : bay kèk enfòmasyon plis enpòtans.",
+        "casse": "Atansyon moun pataje resous ki limite. Atansyon modèl langaj yo se yon mwayèn pondere.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      },
+      "en": {
+        "cerveau": "Attention",
+        "machine": "“Attention”",
+        "rapproche": "The same word and a shared idea: giving more importance to some information.",
+        "casse": "Human attention allocates limited resources. In language models, attention is a weighted average.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      }
+    }
+  }
+]

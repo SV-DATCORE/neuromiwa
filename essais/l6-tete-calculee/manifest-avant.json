@@ -1,0 +1,385 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "cerveau-nih-v1.3",
+      "fichier": "assets-raw/nih3d-20960-v1.3/hra-reference-organ-brain-male-v1.3.glb",
+      "origine": "https://3d.nih.gov/entries/20960",
+      "identifiant": "3DPX-020960",
+      "version": "1.3",
+      "telecharge_le": "2026-12-23",
+      "octets": 11977312,
+      "sha256": "2b9ad5b53e40e9f0936da74f7be38d2eed15604e26358c3870a0ea13499b9a35",
+      "licence": "CC BY 4.0",
+      "derive_de": "Allen brain reference atlas (Ding et al., 2016), selon la page NIH",
+      "espece": "humain, anatomie d'un cerveau de femme (Ding et al., 2016) a l'echelle d'un corps d'homme",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [],
+      "statut": "repere interne et essais seulement, jamais publie",
+      "citation": "NIH 3D, entree 3DPX-020960, version 1.3, d'apres Ding et al., 2016 (doi 10.1002/cne.24080). Aucun auteur ni consigne de credit trouve sur la page : a verifier avant publication",
+      "limites": [
+        "hemispheres en miroir",
+        "gauche et droite inversees dans le fichier d'origine",
+        "180 maillages sur 283 sans identifiant UBERON"
+      ]
+    },
+    {
+      "id": "cerveau-nih-v1.3-300k",
+      "fichier": "essais/e1-cerveau/modeles/cerveau-300k.glb",
+      "derive_de": "cerveau-nih-v1.3",
+      "octets": 2457864,
+      "sha256": "32177f0b41faf9509b9502fef733196d4655dc9c66c260a3adce560598ecd720",
+      "licence": "CC BY 4.0",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "noms gauche et droite corriges",
+        "triangles reduits",
+        "metadonnees retirees",
+        "compression Meshopt"
+      ],
+      "statut": "repere interne et essais seulement, jamais publie"
+    },
+    {
+      "id": "cerveau-nih-v1.3-150k",
+      "fichier": "essais/e1-cerveau/modeles/cerveau-150k.glb",
+      "derive_de": "cerveau-nih-v1.3",
+      "octets": 1441380,
+      "sha256": "240ee6f49ffb2792f362fcc1ab24d6c3ad5e1d20da7ac7bb5d05c5817fceedca",
+      "licence": "CC BY 4.0",
+      "etiquette_fidelite": "Reconstruit",
+      "modifications": [
+        "noms gauche et droite corriges",
+        "triangles reduits",
+        "metadonnees retirees",
+        "compression Meshopt"
+      ],
+      "statut": "repere interne et essais seulement, jamais publie"
+    },
+    {
+      "id": "irm-edlow-500um",
+      "fichier": "assets-raw/edlow-2019/sub-EXC004_synthesized_FLASH25_reorient_crop_downsample_500um.nii.gz",
+      "origine": "https://openneuro.org/datasets/ds002179",
+      "identifiant": "ds002179 ; doi 10.5061/dryad.119f80q",
+      "version": "1.1.0",
+      "telecharge_le": "2026-12-23",
+      "octets": 66605139,
+      "md5": "b1a8583ea3c2c1b14fead76ea03d02f2",
+      "sha256": "e2511e9a77aa6fac0d0be750f8227c9b445bdc64ab188ede75288e7b70f8a7a6",
+      "licence": "CC0 1.0",
+      "espece": "humain, femme de 58 ans, cerveau conserve au formol",
+      "etiquette_fidelite": "Mesure",
+      "modifications": [],
+      "statut": "utilisable",
+      "citation": "Edlow et al., 2019, Scientific Data, doi 10.1038/s41597-019-0254-8",
+      "limites": [
+        "bas du cerveau coupe sur 2,6 cm2",
+        "meme empreinte MD5 que le fichier de Dryad Synthesized_FLASH25_downsampled_500um.nii.gz"
+      ]
+    },
+    {
+      "id": "neuromiwa-forme-v1-300k",
+      "fichier": "essais/l1-premiere-forme/modeles/cerveau-300k.glb",
+      "derive_de": "irm-edlow-500um",
+      "octets": 2120808,
+      "sha256": "249d9f42ac36bc2263a185e16018fc29764495b58b57abf58926c55fcc2e363e",
+      "licence": "SV DATCORE (forme : CC0, Edlow et al., 2019)",
+      "espece": "humain, femme de 58 ans, cerveau conserve au formol",
+      "etiquette_fidelite": "Mesure pour la forme, couleur choisie",
+      "modifications": [
+        "lumiere egalisee",
+        "surface extraite",
+        "lissage leger",
+        "triangles reduits",
+        "ombre des plis dans la couleur",
+        "compression Meshopt"
+      ],
+      "statut": "essai, remplace au lot 3",
+      "citation": "SV DATCORE, d'apres Edlow et al., 2019"
+    },
+    {
+      "id": "neuromiwa-forme-v1-150k",
+      "fichier": "essais/l1-premiere-forme/modeles/cerveau-150k.glb",
+      "derive_de": "irm-edlow-500um",
+      "octets": 1063576,
+      "sha256": "197a6edded2761a38302e0a8c908233a7c5a8c61c673ec62073b4cec80369f28",
+      "licence": "SV DATCORE (forme : CC0, Edlow et al., 2019)",
+      "espece": "humain, femme de 58 ans, cerveau conserve au formol",
+      "etiquette_fidelite": "Mesure pour la forme, couleur choisie",
+      "modifications": [
+        "lumiere egalisee",
+        "surface extraite",
+        "lissage leger",
+        "triangles reduits",
+        "ombre des plis dans la couleur",
+        "compression Meshopt"
+      ],
+      "statut": "essai, remplace au lot 3",
+      "citation": "SV DATCORE, d'apres Edlow et al., 2019"
+    },
+    {
+      "id": "synthseg-1.0",
+      "type": "outil",
+      "nom": "SynthSeg 1.0, poids du reseau",
+      "fichier": "assets-raw/synthseg-1.0/synthseg_1.0.h5",
+      "octets": 53079056,
+      "sha256": "7d2e32d298fe38dc51ea38e6a8e8fc5c665d56b63cddb409e8b199535f8b5298",
+      "source": "https://raw.githubusercontent.com/BBillot/SynthSeg/master/models/synthseg_1.0.h5",
+      "page": "https://github.com/BBillot/SynthSeg",
+      "licence": "Apache 2.0",
+      "telecharge_le": "2026-12-23",
+      "statut": "outil de decoupe, jamais envoye au navigateur",
+      "citation": "Billot et al., SynthSeg, Medical Image Analysis, 2023"
+    },
+    {
+      "id": "neuromiwa-cerveau-v2-300k",
+      "fichier": "essais/l3-cerveau-complet/modeles/cerveau-300k.glb",
+      "octets": 2163376,
+      "sha256": "4b094d306a4b5c3e19bc6944a376aa94210b160b17bf1d48bda23e67e9710090",
+      "derive_de": [
+        "irm-edlow-500um",
+        "synthseg-1.0"
+      ],
+      "licence": "SV DATCORE (forme : CC0, Edlow et al., 2019)",
+      "espece": "humain, femme de 58 ans, cerveau conserve au formol",
+      "etiquette_fidelite": "Mesure pour la forme exterieure, Reconstruit pour la decoupe, couleurs choisies",
+      "modifications": [
+        "decoupe en 23 pieces nommees par SynthSeg",
+        "nettoyage",
+        "surface extraite",
+        "triangles reduits",
+        "compression Meshopt"
+      ],
+      "statut": "essai, base du lot 5",
+      "citation": "SV DATCORE, d'apres Edlow et al., 2019"
+    },
+    {
+      "id": "neuromiwa-cerveau-v2-150k",
+      "fichier": "essais/l3-cerveau-complet/modeles/cerveau-150k.glb",
+      "octets": 1098020,
+      "sha256": "b052c06e19bb8311c4885013bf0c61e865c330369bb1ae03ee7dcf64c60a9507",
+      "derive_de": [
+        "irm-edlow-500um",
+        "synthseg-1.0"
+      ],
+      "licence": "SV DATCORE (forme : CC0, Edlow et al., 2019)",
+      "espece": "humain, femme de 58 ans, cerveau conserve au formol",
+      "etiquette_fidelite": "Mesure pour la forme exterieure, Reconstruit pour la decoupe, couleurs choisies",
+      "modifications": [
+        "decoupe en 23 pieces nommees par SynthSeg",
+        "nettoyage",
+        "surface extraite",
+        "triangles reduits",
+        "compression Meshopt"
+      ],
+      "statut": "essai, base du lot 5",
+      "citation": "SV DATCORE, d'apres Edlow et al., 2019"
+    },
+    {
+      "id": "neuromiwa-proximite",
+      "fichier": "essais/l3-cerveau-complet/modeles/proximite.json",
+      "octets": 129986,
+      "sha256": "0702a4f1677c9eb93fb2417bd9c9863c4ed6d0a4d1f9ff310e059b7ccc3a0fb4",
+      "derive_de": "irm-edlow-500um",
+      "licence": "SV DATCORE (forme : CC0, Edlow et al., 2019)",
+      "statut": "calcul interne : distance a la surface, pour l'ouverture du cortex"
+    },
+    {
+      "id": "decor-cavite-4k",
+      "fichier": "essais/l3-cerveau-complet/decor/cavite-4k.webp",
+      "octets": 202554,
+      "sha256": "d8506583cdde704d78a772f8b5df4b6caf487cf3a434c262a287207b820a7ec7",
+      "source": "pipeline/blender/decor.py",
+      "licence": "SV DATCORE",
+      "etiquette_fidelite": "Schematique",
+      "description": "interieur du crane : membrane et vaisseaux",
+      "statut": "essai"
+    },
+    {
+      "id": "decor-cavite-2k",
+      "fichier": "essais/l3-cerveau-complet/decor/cavite-2k.webp",
+      "octets": 84192,
+      "sha256": "069c994025fde696bcf51e87781b39e3869e432ca66561b71f4430a57883495a",
+      "source": "pipeline/blender/decor.py",
+      "licence": "SV DATCORE",
+      "etiquette_fidelite": "Schematique",
+      "description": "interieur du crane : membrane et vaisseaux",
+      "statut": "essai"
+    },
+    {
+      "id": "decor-tissu-4k",
+      "fichier": "essais/l3-cerveau-complet/decor/tissu-4k.webp",
+      "octets": 338668,
+      "sha256": "6af458ed855396d2686c178ff407d0e33d9d7deaf6c6e73a5ac03747389ab548",
+      "source": "pipeline/blender/decor.py",
+      "licence": "SV DATCORE",
+      "etiquette_fidelite": "Schematique",
+      "description": "interieur du tissu : faisceaux de fibres",
+      "statut": "essai"
+    },
+    {
+      "id": "decor-tissu-2k",
+      "fichier": "essais/l3-cerveau-complet/decor/tissu-2k.webp",
+      "octets": 144358,
+      "sha256": "e99b2cfb3d8fd5b91f9a665ccd3a34226a09fc8fe2c95bd45fb435d97bf4e780",
+      "source": "pipeline/blender/decor.py",
+      "licence": "SV DATCORE",
+      "etiquette_fidelite": "Schematique",
+      "description": "interieur du tissu : faisceaux de fibres",
+      "statut": "essai"
+    },
+    {
+      "id": "affiche-cerveau",
+      "fichier": "assets/affiches/affiche.webp",
+      "derive_de": "neuromiwa-cerveau-v2-300k",
+      "octets": 30940,
+      "sha256": "db869e0346e2b8132574a0c5ad66ee87bbaaf28211ae7fda1f25558b5cadc795",
+      "licence": "SV DATCORE (forme : CC0, Edlow et al., 2019)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "image fixe de la scene du cerveau, sans interface"
+      ],
+      "statut": "affichee avant la 3D et dans la version sans 3D"
+    },
+    {
+      "id": "affiche-cerveau-etroite",
+      "fichier": "assets/affiches/affiche-etroite.webp",
+      "derive_de": "neuromiwa-cerveau-v2-150k",
+      "octets": 23312,
+      "sha256": "85031ea39be3de82b348509e12a9c26dbfea0a9ae0d589d039f4b9e876ad0e85",
+      "licence": "SV DATCORE (forme : CC0, Edlow et al., 2019)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "image fixe de la scene du cerveau, format telephone, sans interface"
+      ],
+      "statut": "affichee avant la 3D et dans la version sans 3D"
+    },
+    {
+      "id": "affiche-machine",
+      "fichier": "assets/affiches/machine.webp",
+      "derive_de": "affiche-cerveau",
+      "octets": 41922,
+      "sha256": "05fc66817d18d595b13ea67b06a56afdbeee73bb1fe69a4daf0e4975c11eaee6",
+      "licence": "SV DATCORE (forme : CC0, Edlow et al., 2019)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "réseau dessiné sur la forme du cerveau"
+      ],
+      "statut": "face machine de l’entrée"
+    },
+    {
+      "id": "affiche-silhouette",
+      "fichier": "assets/affiches/silhouette.webp",
+      "derive_de": "affiche-cerveau",
+      "octets": 11108,
+      "sha256": "74538899f52e40579616894fdcb8388a600bc49a0be04022d92a28bde583de60",
+      "licence": "SV DATCORE (forme : CC0, Edlow et al., 2019)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "contour du cerveau dans l’image"
+      ],
+      "statut": "limite de l’onde sur l’entrée"
+    },
+    {
+      "id": "affiche-machine-etroite",
+      "fichier": "assets/affiches/machine-etroite.webp",
+      "derive_de": "affiche-cerveau-etroite",
+      "octets": 46268,
+      "sha256": "67f5879467a2cd93a5ac40c47e470a3068691cce10c721b7b0a2b9a521bcdf2b",
+      "licence": "SV DATCORE (forme : CC0, Edlow et al., 2019)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "réseau dessiné sur la forme du cerveau"
+      ],
+      "statut": "face machine de l’entrée"
+    },
+    {
+      "id": "affiche-silhouette-etroite",
+      "fichier": "assets/affiches/silhouette-etroite.webp",
+      "derive_de": "affiche-cerveau-etroite",
+      "octets": 10338,
+      "sha256": "ba45942f3a462a96b6a97db7323aa20f56be1380c88c76c90d5a604d830738dd",
+      "licence": "SV DATCORE (forme : CC0, Edlow et al., 2019)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "contour du cerveau dans l’image"
+      ],
+      "statut": "limite de l’onde sur l’entrée"
+    },
+    {
+      "id": "affiche-reseau",
+      "fichier": "assets/affiches/miroir.json",
+      "derive_de": "affiche-cerveau",
+      "octets": 26518,
+      "sha256": "b1d1fc52932271aad143fd9da70e1fd055c72ce69ffe913257302520af3ee85c",
+      "licence": "SV DATCORE (forme : CC0, Edlow et al., 2019)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "points et liens du réseau de l’entrée"
+      ],
+      "statut": "signaux de la face machine de l’entrée"
+    },
+    {
+      "id": "decor-machine-4k",
+      "fichier": "essais/l3-cerveau-complet/decor/machine-4k.webp",
+      "octets": 152206,
+      "sha256": "9d41ef58a505f198afd1739a2e449bca1f61611b51fc57fce2e3997e6d9539c9",
+      "licence": "SV DATCORE",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "pistes de circuit dessinées par calcul"
+      ],
+      "statut": "fond de la face machine"
+    },
+    {
+      "id": "decor-machine-2k",
+      "fichier": "essais/l3-cerveau-complet/decor/machine-2k.webp",
+      "octets": 38606,
+      "sha256": "22d3a7da6376b9e63647849acdc7edacc6663f3ef9be15279c7668b0ca780365",
+      "licence": "SV DATCORE",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "pistes de circuit dessinées par calcul"
+      ],
+      "statut": "fond de la face machine"
+    },
+    {
+      "id": "entree-tete",
+      "fichier": "assets/entree/tete-18k.glb",
+      "octets": 130832,
+      "sha256": "8c55ca8344e1260f04a436869292299c53e34045a8e80601a6acd40c1e5f0875",
+      "licence": "SV DATCORE",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "tête sculptée par calcul (pipeline/entree), aucune personne réelle",
+        "18 000 triangles, compression meshopt"
+      ],
+      "statut": "entrée du site, de la peau au cortex"
+    },
+    {
+      "id": "affiche-tete",
+      "fichier": "assets/affiches/tete.webp",
+      "derive_de": "entree-tete",
+      "octets": 10742,
+      "sha256": "f2e8aba75105f05e8ecf141ae9e66065157a102d72d01ffd609c7d406e7fd5dc",
+      "licence": "SV DATCORE",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "première image de l’entrée, sans interface"
+      ],
+      "statut": "affichée avant la 3D de l’entrée"
+    },
+    {
+      "id": "affiche-tete-etroite",
+      "fichier": "assets/affiches/tete-etroite.webp",
+      "derive_de": "entree-tete",
+      "octets": 11586,
+      "sha256": "3c268ce93eadadc1a98a4e287d0ed640fbeb0bb055cb6328fd2f181f925223b5",
+      "licence": "SV DATCORE",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "première image de l’entrée, sans interface"
+      ],
+      "statut": "affichée avant la 3D de l’entrée"
+    }
+  ]
+}

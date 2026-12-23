@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neuromiwa : première forme de notre cerveau</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: dark; --fond: #160a13; --texte: #f7ebe6; --doux: #cdb3ba; --accent: #ff9a3d; --trait: #ffffff2e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100dvh; overflow: hidden; background: var(--fond); color: var(--texte); font: 16px/1.45 system-ui, sans-serif; }
+  canvas { position: fixed; inset: 0; display: block; touch-action: none; }
+  header, footer { position: fixed; left: 0; right: 0; padding: 16px; pointer-events: none; }
+  header { top: 0; } footer { bottom: 0; }
+  h1 { margin: 0; font-size: 1.15rem; }
+  p { margin: 2px 0 0; color: var(--doux); max-width: 60ch; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; }
+  button { pointer-events: auto; min-height: 44px; padding: 0 16px; border: 1px solid var(--trait); border-radius: 999px; background: #2b1724e6; color: inherit; font: inherit; cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #2a1200; }
+  button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  small { display: block; margin-top: 10px; color: var(--doux); font-size: .8rem; max-width: 80ch; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.webgpu.js",
+  "three/webgpu": "./node_modules/three/build/three.webgpu.js",
+  "three/tsl": "./node_modules/three/build/three.tsl.js",
+  "three/addons/": "./node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header>
+  <h1>Notre cerveau, première forme</h1>
+  <p id="etat" role="status">Chargement du modèle…</p>
+</header>
+<footer>
+  <nav aria-label="Vues">
+    <button type="button" data-vue="1,0.12,0">Droite</button>
+    <button type="button" data-vue="-1,0.12,0">Gauche</button>
+    <button type="button" data-vue="0,0.12,-1">Avant</button>
+    <button type="button" data-vue="0,1,0.01">Dessus</button>
+    <button type="button" data-vue="0,-1,0.01">Dessous</button>
+  </nav>
+  <small>Forme mesurée sur l’IRM d’une femme de 58 ans, cerveau conservé (Edlow et al., 2019, CC0), puis lissée et simplifiée. La couleur est choisie par nous. Essai interne.</small>
+</footer>
+<script type="module" src="./essai.js"></script>
+</body>
+</html>

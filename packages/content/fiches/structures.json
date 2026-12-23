@@ -1,0 +1,473 @@
+[
+  {
+    "id": "hippocampe",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S35",
+      "S36",
+      "S37",
+      "S38"
+    ],
+    "textes": {
+      "fr": {
+        "nom": {
+          "gauche": "Hippocampe gauche",
+          "droite": "Hippocampe droit"
+        },
+        "phrase": "Il aide à former de nouveaux souvenirs et à se repérer dans l’espace.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": {
+          "gauche": "Ipokanp goch",
+          "droite": "Ipokanp dwat"
+        },
+        "phrase": "Li ede fòme nouvo souvni epi li ede nou jwenn wout nou.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": {
+          "gauche": "Left hippocampus",
+          "droite": "Right hippocampus"
+        },
+        "phrase": "It helps us form new memories and find our way around.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "amygdale",
+    "niveau": "decouverte",
+    "revision": 2,
+    "sources": [
+      "S39",
+      "S40"
+    ],
+    "textes": {
+      "fr": {
+        "nom": {
+          "gauche": "Amygdale gauche",
+          "droite": "Amygdale droite"
+        },
+        "phrase": "Elle signale ce qui compte pour nous, un danger par exemple, et participe aux émotions.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": {
+          "gauche": "Amigdal goch",
+          "droite": "Amigdal dwat"
+        },
+        "phrase": "Li repere sa ki enpòtan pou nou, tankou yon danje, epi li patisipe nan emosyon yo.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      },
+      "en": {
+        "nom": {
+          "gauche": "Left amygdala",
+          "droite": "Right amygdala"
+        },
+        "phrase": "It flags what matters to us, such as danger, and plays a part in our emotions.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      }
+    }
+  },
+  {
+    "id": "thalamus",
+    "niveau": "decouverte",
+    "revision": 2,
+    "sources": [
+      "S41",
+      "S42",
+      "S80"
+    ],
+    "textes": {
+      "fr": {
+        "nom": {
+          "gauche": "Thalamus gauche",
+          "droite": "Thalamus droit"
+        },
+        "phrase": "Un relais majeur : presque toutes les informations des sens y passent avant d’atteindre le cortex. L’odorat fait exception.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": {
+          "gauche": "Talamis goch",
+          "droite": "Talamis dwat"
+        },
+        "phrase": "Yon gwo relè. Prèske tout sansasyon pase ladan l anvan yo rive nan kòtèks la, sof odè yo.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      },
+      "en": {
+        "nom": {
+          "gauche": "Left thalamus",
+          "droite": "Right thalamus"
+        },
+        "phrase": "A major relay: almost all sensory information passes through it on the way to the cortex. Smell is the exception.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      }
+    }
+  },
+  {
+    "id": "noyau-caude",
+    "niveau": "decouverte",
+    "revision": 3,
+    "sources": [
+      "S43",
+      "S47"
+    ],
+    "textes": {
+      "fr": {
+        "nom": {
+          "gauche": "Noyau caudé gauche",
+          "droite": "Noyau caudé droit"
+        },
+        "phrase": "Il aide à choisir une action en fonction du résultat attendu.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": {
+          "gauche": "Nwayo kode goch",
+          "droite": "Nwayo kode dwat"
+        },
+        "phrase": "Li ede nou chwazi yon aksyon selon rezilta nou atann.",
+        "statut": "brouillon",
+        "revisionTraduite": 3
+      },
+      "en": {
+        "nom": {
+          "gauche": "Left caudate nucleus",
+          "droite": "Right caudate nucleus"
+        },
+        "phrase": "It helps us choose an action based on the outcome we expect.",
+        "statut": "brouillon",
+        "revisionTraduite": 3
+      }
+    }
+  },
+  {
+    "id": "putamen",
+    "niveau": "decouverte",
+    "revision": 3,
+    "sources": [
+      "S43",
+      "S44",
+      "S47"
+    ],
+    "textes": {
+      "fr": {
+        "nom": {
+          "gauche": "Putamen gauche",
+          "droite": "Putamen droit"
+        },
+        "phrase": "Il aide à déclencher et à doser les mouvements. Il participe aussi aux habitudes.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": {
+          "gauche": "Pitamèn goch",
+          "droite": "Pitamèn dwat"
+        },
+        "phrase": "Li ede kòmanse mouvman yo epi doze fòs yo, epi li patisipe nan abitid yo.",
+        "statut": "brouillon",
+        "revisionTraduite": 3
+      },
+      "en": {
+        "nom": {
+          "gauche": "Left putamen",
+          "droite": "Right putamen"
+        },
+        "phrase": "It helps start and regulate movements. It also plays a part in habits.",
+        "statut": "brouillon",
+        "revisionTraduite": 3
+      }
+    }
+  },
+  {
+    "id": "pallidum",
+    "niveau": "decouverte",
+    "revision": 3,
+    "sources": [
+      "S45",
+      "S47",
+      "S48"
+    ],
+    "textes": {
+      "fr": {
+        "nom": {
+          "gauche": "Pallidum gauche",
+          "droite": "Pallidum droit"
+        },
+        "phrase": "C’est l’une des sorties des noyaux gris centraux, un groupe de structures profondes qui aide à régler nos mouvements.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": {
+          "gauche": "Palidòm goch",
+          "droite": "Palidòm dwat"
+        },
+        "phrase": "Se youn nan sòti yon gwoup nwayo ki ede règle mouvman nou yo.",
+        "statut": "brouillon",
+        "revisionTraduite": 3
+      },
+      "en": {
+        "nom": {
+          "gauche": "Left pallidum",
+          "droite": "Right pallidum"
+        },
+        "phrase": "It is one of the outputs of the basal ganglia, a group of deep brain structures that helps regulate our movements.",
+        "statut": "brouillon",
+        "revisionTraduite": 3
+      }
+    }
+  },
+  {
+    "id": "noyau-accumbens",
+    "niveau": "decouverte",
+    "revision": 2,
+    "sources": [
+      "S49",
+      "S50"
+    ],
+    "textes": {
+      "fr": {
+        "nom": {
+          "gauche": "Noyau accumbens gauche",
+          "droite": "Noyau accumbens droit"
+        },
+        "phrase": "Il participe à la motivation et à l’apprentissage par la récompense.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": {
+          "gauche": "Nwayo akimbens goch",
+          "droite": "Nwayo akimbens dwat"
+        },
+        "phrase": "Li patisipe nan motivasyon ak nan aprantisaj ki fèt ak rekonpans.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      },
+      "en": {
+        "nom": {
+          "gauche": "Left nucleus accumbens",
+          "droite": "Right nucleus accumbens"
+        },
+        "phrase": "It plays a part in motivation and in learning from rewards.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      }
+    }
+  },
+  {
+    "id": "ventricule-lateral",
+    "niveau": "decouverte",
+    "revision": 2,
+    "sources": [
+      "S51",
+      "S52",
+      "S53"
+    ],
+    "textes": {
+      "fr": {
+        "nom": {
+          "gauche": "Ventricule latéral gauche",
+          "droite": "Ventricule latéral droit"
+        },
+        "phrase": "Une cavité remplie de liquide cérébrospinal, et non de neurones. Ce liquide amortit les chocs et aide à évacuer les déchets.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": {
+          "gauche": "Vantrikil lateral goch",
+          "droite": "Vantrikil lateral dwat"
+        },
+        "phrase": "Yon kavite ki plen likid, san newòn. Likid sa a amòti chòk epi li ede retire dechè.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      },
+      "en": {
+        "nom": {
+          "gauche": "Left lateral ventricle",
+          "droite": "Right lateral ventricle"
+        },
+        "phrase": "A cavity filled with cerebrospinal fluid rather than neurons. This fluid cushions the brain and helps clear away waste.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      }
+    }
+  },
+  {
+    "id": "troisieme-ventricule",
+    "niveau": "decouverte",
+    "revision": 2,
+    "sources": [
+      "S51",
+      "S52",
+      "S80"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Troisième ventricule",
+        "phrase": "Une cavité étroite, au centre du cerveau, où circule le liquide cérébrospinal.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Twazyèm vantrikil",
+        "phrase": "Yon kavite etwat, nan mitan, kote likid sèvo a pase.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      },
+      "en": {
+        "nom": "Third ventricle",
+        "phrase": "A narrow cavity at the center of the brain, through which cerebrospinal fluid flows.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      }
+    }
+  },
+  {
+    "id": "quatrieme-ventricule",
+    "niveau": "decouverte",
+    "revision": 2,
+    "sources": [
+      "S51",
+      "S52",
+      "S80"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Quatrième ventricule",
+        "phrase": "Une petite cavité, entre le tronc cérébral et le cervelet, où circule le liquide cérébrospinal.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Katriyèm vantrikil",
+        "phrase": "Yon ti kavite, ant twon serebral la ak sèvlè a, kote likid sèvo a pase.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      },
+      "en": {
+        "nom": "Fourth ventricle",
+        "phrase": "A small cavity between the brainstem and the cerebellum, through which cerebrospinal fluid flows.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      }
+    }
+  },
+  {
+    "id": "hemisphere",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S80"
+    ],
+    "textes": {
+      "fr": {
+        "nom": {
+          "gauche": "Hémisphère gauche",
+          "droite": "Hémisphère droit"
+        },
+        "phrase": {
+          "gauche": "La moitié gauche du cerveau. Elle commande surtout le côté droit du corps.",
+          "droite": "La moitié droite du cerveau. Elle commande surtout le côté gauche du corps."
+        },
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": {
+          "gauche": "Emisfè goch",
+          "droite": "Emisfè dwat"
+        },
+        "phrase": {
+          "gauche": "Mwatye goch sèvo a. Se sitou bò dwat kò a li kòmande.",
+          "droite": "Mwatye dwat sèvo a. Se sitou bò goch kò a li kòmande."
+        },
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": {
+          "gauche": "Left hemisphere",
+          "droite": "Right hemisphere"
+        },
+        "phrase": {
+          "gauche": "The left half of the brain. It mainly controls the right side of the body.",
+          "droite": "The right half of the brain. It mainly controls the left side of the body."
+        },
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "cervelet",
+    "niveau": "decouverte",
+    "revision": 2,
+    "sources": [
+      "S57",
+      "S59",
+      "S80"
+    ],
+    "textes": {
+      "fr": {
+        "nom": {
+          "gauche": "Cervelet, côté gauche",
+          "droite": "Cervelet, côté droit"
+        },
+        "phrase": "Il ajuste la précision et le rythme des mouvements, et contribue à l’équilibre.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": {
+          "gauche": "Sèvlè goch",
+          "droite": "Sèvlè dwat"
+        },
+        "phrase": "Li règle presizyon, ekilib ak rit mouvman yo.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      },
+      "en": {
+        "nom": {
+          "gauche": "Cerebellum, left side",
+          "droite": "Cerebellum, right side"
+        },
+        "phrase": "It fine-tunes the accuracy and timing of movements and helps us keep our balance.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      }
+    }
+  },
+  {
+    "id": "tronc-cerebral",
+    "niveau": "decouverte",
+    "revision": 2,
+    "sources": [
+      "S60",
+      "S80"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Tronc cérébral",
+        "phrase": "Il relie le cerveau à la moelle épinière et participe au contrôle de la respiration, du rythme cardiaque et de l’éveil.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Twon serebral",
+        "phrase": "Li konekte sèvo a ak mwèl epinyè a. Li patisipe nan kontwòl respirasyon, kè a ak eta reveye a.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      },
+      "en": {
+        "nom": "Brainstem",
+        "phrase": "It connects the brain to the spinal cord and helps control breathing, heart rate, and wakefulness.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      }
+    }
+  }
+]

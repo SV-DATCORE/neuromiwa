@@ -1,0 +1,25 @@
+{
+  "revues": ["Nature", "Science", "Cell", "Neuron", "Nature neuroscience", "Nature human behaviour", "Nature communications", "Nature reviews. Neuroscience", "Nature medicine", "Nature machine intelligence", "Science advances", "Proceedings of the National Academy of Sciences of the United States of America", "eLife", "PLoS biology", "Current biology", "Brain", "The Journal of neuroscience", "Trends in cognitive sciences", "Trends in neurosciences", "Annual review of neuroscience", "The New England journal of medicine", "The Lancet. Neurology", "JAMA neurology"],
+  "articles": [
+    { "theme": "Mémoire", "fiches": ["hippocampe"], "recherche": "TITLE:(hippocampus OR hippocampal OR \"episodic memory\" OR \"place cells\")" },
+    { "theme": "Récompense et dopamine", "fiches": ["noyau-accumbens", "noyau-caude"], "recherche": "TITLE:(dopamine OR \"reward prediction\" OR accumbens)" },
+    { "theme": "Mouvement et habitudes", "fiches": ["putamen", "pallidum", "cervelet"], "recherche": "TITLE:(\"basal ganglia\" OR striatum OR striatal OR putamen OR pallidum OR pallidal OR cerebellum OR cerebellar)" },
+    { "theme": "Émotions", "fiches": ["amygdale"], "recherche": "TITLE:(amygdala OR emotion)" },
+    { "theme": "Relais, éveil et tronc cérébral", "fiches": ["thalamus", "tronc-cerebral"], "recherche": "TITLE:(thalamus OR thalamic OR brainstem)" },
+    { "theme": "Liquide et nettoyage du cerveau", "fiches": ["ventricule-lateral", "troisieme-ventricule", "quatrieme-ventricule"], "recherche": "TITLE:(\"cerebrospinal fluid\" OR glymphatic OR \"brain clearance\")" },
+    { "theme": "Cortex et cartes du cerveau", "fiches": ["hemisphere"], "recherche": "TITLE:(connectome OR connectomics OR \"human cortex\" OR \"cerebral cortex\" OR \"visual cortex\")" },
+    { "theme": "Cerveau et IA", "fiches": [], "recherche": "TITLE:(NeuroAI OR \"language models\" OR \"neural network models\" OR \"deep neural networks\" OR \"artificial intelligence\") AND TITLE:(brain OR cortex OR cortical OR neuroscience OR hippocampus OR NeuroAI)" }
+  ],
+  "arxiv": [
+    { "theme": "Prépublications : cerveau et IA", "recherche": "cat:q-bio.NC AND (cat:cs.LG OR cat:cs.AI OR cat:cs.CL)" }
+  ],
+  "motsVideo": "brain|neuro|cortex|cerveau|deep learning|neural|transformer|language model|artificial intelligence|reinforcement",
+  "chaines": [
+    { "nom": "MIT OpenCourseWare", "id": "UCEBb1b_L6zDS3xTUrIALZOw" },
+    { "nom": "MIT, Center for Brains, Minds and Machines", "id": "UCGoxKRfTs0jQP52cfHCyyRQ" },
+    { "nom": "Alexander Amini (MIT 6.S191)", "id": "UCtslD4DGH6PKyG_1gFAX7sg" },
+    { "nom": "Stanford Online", "id": "UCBa5G_ESCn8Yd4vw5U-gIcg" },
+    { "nom": "3Blue1Brown", "id": "UCYO_jab_esuFRV4b17AJtAw" },
+    { "nom": "nature video", "id": "UC7c8mE90qCtu11z47U0KErg" }
+  ]
+}

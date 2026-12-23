@@ -1,0 +1,100 @@
+.entete { position: absolute; inset: 0 0 auto; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 14px 16px 40px; background: linear-gradient(#1a0709e0, #1a0709a6 55%, #1a070900); text-shadow: 0 1px 3px #1a0709; pointer-events: none; }
+.entete a, .entete button, .entete .menu { pointer-events: auto; }
+.entete h1, .entete p { margin: 0; }
+.entete h1 { font-size: 1.05rem; font-weight: 650; }
+.entete [role="status"] { color: var(--doux); }
+.marque { display: inline-flex; align-items: center; min-height: 24px; color: var(--texte); font-weight: 700; text-decoration: none; }
+.marque img { display: block; width: auto; height: 26px; }
+@media (max-width: 480px) { .marque img { height: 21px; } }
+@media (max-width: 389px) { .marque img { height: 30px; } } /* petit téléphone : le symbole seul, pour laisser la place aux réglages */
+.outils { display: flex; align-items: center; gap: 8px; }
+
+:root { --affiche: url('/3d/cerveau-v2/affiche.webp'); --machine: url('/3d/cerveau-v2/machine.webp'); --tete: url('/3d/cerveau-v2/tete.webp'); }
+@media (max-aspect-ratio: 4/5) { :root { --affiche: url('/3d/cerveau-v2/affiche-etroite.webp'); --machine: url('/3d/cerveau-v2/machine-etroite.webp'); --tete: url('/3d/cerveau-v2/tete-etroite.webp'); } } /* même cadrage que la 3D sur téléphone */
+.visite { position: fixed; inset: 0; overflow: hidden; background: var(--fond) var(--affiche) center / cover no-repeat; }
+.visite[data-scene="temoin"] { background-image: none; }
+/* La face machine de l'image fixe : même cadrage, visible à droite du miroir (--part). */
+.face-machine { position: absolute; inset: 0; background: #060d1a var(--machine) center / cover no-repeat; clip-path: inset(0 0 0 var(--part, 50%)); }
+.visite { --part: 100%; }
+.visite[data-face="false"] .face-machine { display: none; }
+.toile { position: absolute; inset: 0; opacity: 0; transition: opacity .6s; }
+.visite[data-phase="prete"] .toile { opacity: 1; }
+/* L'entrée : la tête attend sur la même image que la 3D ; ensuite, rien derrière la 3D. */
+.visite[data-traversee="avant"] { background-image: var(--tete); }
+.visite[data-traversee="cours"] { background-image: var(--tete); background-color: #0c0406; }
+.visite[data-traversee="cours"][data-moteur="true"] { background-image: none; animation: garder-tete .7s; } /* la 3D paraît par-dessus la tête */
+@keyframes garder-tete { from, to { background-image: var(--tete); } }
+.visite[data-traversee="avant"][data-moteur="true"] .toile, .visite[data-traversee="cours"][data-moteur="true"] .toile { opacity: 1; }
+.toile canvas { display: block; touch-action: none; }
+.commandes { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 16px 16px 56px; pointer-events: none; background: linear-gradient(#1a070900 62%, #1a0709c7 86%); }
+.commandes > * { pointer-events: auto; }
+.rang { display: flex; flex-wrap: wrap; gap: 8px; width: fit-content; }
+.commandes:focus { outline: none; }
+/* Un voile sombre suit le texte, et lui seul : l'image reste claire partout ailleurs. */
+.traversee::before { content: ""; position: absolute; z-index: -1; inset: -56px -120px -56px -16px; background: linear-gradient(#0c040600, #0c0406d1 64px); mask-image: linear-gradient(to right, #000 62%, #0000); pointer-events: none; }
+.traversee { position: relative; display: grid; gap: 10px; width: min(30rem, 100%); }
+.traversee p { margin: 0; text-shadow: 0 1px 3px #1a0709; }
+.traversee .avertissement { font-size: 1.25rem; font-weight: 650; text-wrap: balance; }
+.traversee .couche { display: grid; gap: 4px; }
+.traversee .couche-nom { font-size: 1.35rem; }
+.traversee .couche-nom span { margin-left: 8px; color: var(--accent); font-size: 1.05rem; font-weight: 650; white-space: nowrap; }
+.traversee .couche-note { color: var(--doux); font-size: .85rem; }
+.traversee button { min-width: 112px; }
+.vues button { padding: 0 12px; font-size: .9rem; }
+.pied { position: absolute; inset: auto 0 0; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 0 16px 12px; pointer-events: none; }
+.pied a { pointer-events: auto; }
+.visite[data-liste="true"] .regle { display: none; } /* la liste ouverte prend sa place */
+
+.versMachine { border-color: #8adcff8c; color: var(--froid); }
+
+.accueil { --haut-noms: 72px; position: relative; min-height: 100dvh; display: grid; align-items: end; overflow: clip; background: var(--fond) var(--affiche) center / cover no-repeat; }
+.accueil .voile { position: absolute; inset: 0; background: linear-gradient(#0f060cb3, #0f060c00 18%, #0f060c00 46%, #0f060ce6 82%); }
+.accueil .onde { position: absolute; inset: 0; width: 100%; height: 100%; }
+.accueil .entete { z-index: 2; padding-bottom: 14px; } /* les boutons passent devant la ligne du miroir, le dégradé s'arrête avant les noms */
+.accueil .miroir { --haut: max(230px, min(46%, 100% - 470px)); }
+.accueil .miroir-nom { font-size: clamp(1rem, 2vw, 1.3rem); }
+.accueil .miroir-ligne::before { background: linear-gradient(#fff 44%, #ffffff00 58%); }
+.accueil .verdict-miroir { gap: 8px; position: absolute; top: calc(var(--haut-noms) + 34px); left: 0; transform: translateX(-50%); min-height: 44px; padding: 0 16px; border-color: var(--accent); background: #1a0709d9; color: var(--accent); font-size: .92rem; font-weight: 650; white-space: nowrap; pointer-events: auto; }
+.accueil main { position: relative; z-index: 2; max-width: 42rem; padding: 250px 16px 76px; pointer-events: none; }
+.accueil main a, .accueil main button { pointer-events: auto; }
+.accueil main h1 .machine { white-space: nowrap; }
+.accueil .limite { margin: 12px 0 0; color: var(--doux); font-size: .85rem; }
+.accueil .rang { align-items: center; }
+.accueil main h1 { margin: 0 0 12px; font-size: clamp(1.95rem, 6.4vw, 3.3rem); line-height: 1.05; text-wrap: balance; }
+.accueil main > p { margin: 0 0 20px; max-width: 34rem; font-size: 1.1rem; }
+.selon-langue { display: none; }
+:root[lang="fr"] .selon-langue[lang="fr"], :root[lang="ht"] .selon-langue[lang="ht"], :root[lang="en"] .selon-langue[lang="en"] { display: block; }
+
+@media (min-width: 641px) { .accueil main, .accueil .pied { padding-inline: 48px; } }
+@media (max-width: 640px) {
+  .traversee::before { right: -16px; mask-image: none; }
+  .vues { flex-wrap: nowrap; gap: 6px; width: 100%; }
+  .vues button { flex: 1 1 auto; padding: 0 4px; font-size: .85rem; }
+  .accueil .rang .bouton { padding: 0 14px; }
+  .comparaison p { font-size: .92rem; }
+  .visite { --haut-noms: 186px; } /* sous le titre, qui prend plusieurs lignes */
+  .pied { flex-direction: column-reverse; align-items: center; gap: 4px; padding-bottom: 10px; }
+  .pied .regle { position: absolute; right: 16px; bottom: 228px; } /* au-dessus des trois rangées de boutons */
+  .visite[data-carte="true"] .rang, .visite[data-carte="true"] .pied .regle { display: none; }
+  .visite[data-carte="true"] .carte { bottom: 44px; }
+  .visite .liste { bottom: 44px; }
+}
+@media (max-height: 480px) { .vues { display: none; } }
+@media (prefers-reduced-motion: reduce) { .toile { transition: none; } }
+/* Le temps de savoir si l'entrée a déjà été vue, on ne montre ni la tête ni le cerveau. */
+@media (scripting: enabled) {
+  .visite[data-traversee="inconnue"] { background-image: none; animation: montrer-affiche 0s 3s forwards; }
+  .visite[data-traversee="inconnue"] .commandes > * { visibility: hidden; animation: montrer 0s 3s forwards; }
+}
+/* Si le script tarde ou ne vient pas, l'image et les liens paraissent quand même. */
+@keyframes montrer-affiche { to { background-image: var(--affiche); } }
+@keyframes montrer { to { visibility: visible; } }
+/* Sans script : une page de texte ordinaire, la carte d'abord, puis la liste. */
+@media (scripting: none) {
+  .entete, .accueil .entete { z-index: 4; } /* la langue s'y choisit : les Réglages demandent le script */
+  .entete .menu { width: 230px; margin: 0; }
+  .visite { position: relative; min-height: 100dvh; padding: 120px 16px 72px; }
+  .visite .commandes { position: static; flex-direction: column-reverse; padding: 0; background: none; }
+  .visite .carte, .visite .liste { display: block; position: static; width: min(440px, 100%); max-height: none; }
+  .accueil .miroir, .accueil .onde, .accueil .outils button, .visite .miroir, .visite button, .visite .toile, .visite [role="status"] { display: none; }
+}

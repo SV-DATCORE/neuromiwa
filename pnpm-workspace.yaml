@@ -1,0 +1,6 @@
+packages:
+  - apps/*
+  - packages/*
+# Images déjà optimisées par notre chaîne : le module sharp de Next.js ne sert pas.
+ignoredOptionalDependencies:
+  - sharp

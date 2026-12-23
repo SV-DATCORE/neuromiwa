@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette d'accueil Neuromiwa</title>
+<style>
+  :root { --texte: #fff3ed; --doux: #e3c6bb; --accent: #ffb070; --froid: #7fd6ff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0b0a12; color: var(--texte); font: 1rem/1.5 "Segoe UI", system-ui, sans-serif; }
+  .accueil { position: relative; height: 100dvh; min-height: 560px; overflow: hidden; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .voile { position: absolute; inset: 0; background: linear-gradient(#0b0a12a6, #0b0a1200 16%, #0b0a1200 48%, #0b0a12e6 84%); pointer-events: none; }
+  header { position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between; padding: 18px 24px; font-weight: 700; }
+  nav { display: flex; gap: 20px; font-weight: 400; } nav b { border-bottom: 1px solid; }
+  .face { position: absolute; top: 74px; font-size: clamp(1rem, 2.1vw, 1.35rem); font-weight: 600; white-space: nowrap; text-shadow: 0 1px 8px #000; transition: opacity .35s; }
+  .face small { display: block; font-weight: 400; font-size: .8rem; color: var(--doux); }
+  .gauche { transform: translateX(calc(-100% - 26px)); text-align: right; } .droite { transform: translateX(26px); color: var(--froid); } .droite small { color: #b9dcf0; }
+  .miroir { position: absolute; top: 0; bottom: 0; width: 2px; background: linear-gradient(#fff 58%, #ffffff00 78%); transform: translateX(-1px); pointer-events: none; }
+  .miroir i { position: absolute; top: 46%; left: 50%; width: 52px; height: 52px; margin: -26px; border: 2px solid #fff; border-radius: 50%; background: #0b0a12b3; display: grid; place-items: center; font: 600 1.1rem/1 system-ui; letter-spacing: 3px; padding-left: 3px; }
+  input[type=range] { position: absolute; inset: 60px 0 40%; width: 100%; height: auto; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  input:focus-visible + .miroir i { outline: 3px solid var(--accent); outline-offset: 3px; }
+  main { position: absolute; left: 0; bottom: 60px; padding: 0 48px; max-width: 46rem; pointer-events: none; }
+  h1 { margin: 0 0 10px; font-size: clamp(1.9rem, 4.6vw, 3.3rem); line-height: 1.07; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--froid); }
+  main p { margin: 0 0 18px; max-width: 35rem; font-size: 1.08rem; }
+  .bouton { pointer-events: auto; display: inline-block; padding: 11px 20px; border-radius: 99px; background: var(--accent); color: #2a0d06; font-weight: 700; text-decoration: none; }
+  .verdict { position: absolute; right: 24px; bottom: 64px; max-width: 270px; padding: 12px 16px; border: 1px solid #ffffff40; border-radius: 14px; background: #0b0a12cc; font-size: .9rem; }
+  .verdict b { display: block; color: var(--accent); }
+  footer { position: absolute; left: 48px; bottom: 18px; font-size: .82rem; color: var(--doux); } footer a { color: var(--texte); text-decoration: none; }
+  @media (max-width: 640px) {
+    .miroir { background: linear-gradient(#fff 54%, #ffffff00 66%); } main { padding: 0 16px; bottom: 50px; } .verdict { display: none; } footer { left: 0; right: 0; text-align: center; bottom: 14px; }
+    header { padding: 14px 16px; } .face { top: 62px; } .gauche { transform: translateX(calc(-100% - 14px)); } .droite { transform: translateX(14px); }
+  }
+</style>
+</head>
+<body>
+<div class="accueil">
+  <canvas aria-hidden="true"></canvas><div class="voile"></div>
+  <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Déplacer le miroir entre le cerveau et la machine">
+  <div class="miroir"><i aria-hidden="true">‹›</i></div>
+  <div class="face gauche"><span></span><small>dans le cerveau</small></div>
+  <div class="face droite"><span></span><small>dans la machine</small></div>
+  <header><span>Neuromiwa</span><nav><b>FR</b><span>HT</span><span>EN</span></nav></header>
+  <main>
+    <h1>Votre cerveau et <em>l’IA</em>&nbsp;: que <span style="white-space:nowrap">partagent-ils</span> vraiment&nbsp;?</h1>
+    <p>Entrez dans un cerveau humain, puis traversez le miroir pour voir la machine. À chaque étage : ce qui se ressemble, et ce qui n’a rien à voir.</p>
+    <a class="bouton" href="#">Traverser le miroir</a>
+  </main>
+  <aside class="verdict"><b></b><span></span></aside>
+  <footer>Powered by <a href="https://svdatcore.com" target="_blank" rel="noopener">SV&nbsp;DATCORE</a></footer>
+</div>
+<script>
+const DONNEES = /*DONNEES*/null;
+const PAIRES = [
+  ['Neurone', 'Neurone artificiel', 'Ressemblance partielle', 'Tous deux combinent des entrées. Mais le vrai neurone travaille aussi dans le temps.'],
+  ['Synapse', 'Poids', 'Ressemblance partielle', 'Tous deux règlent l’influence d’une entrée. Le poids, lui, n’est qu’un nombre.'],
+  ['Attention', '« Attention »', 'Faux ami', 'Le même mot, pour deux mécanismes différents.'],
+];
+const $ = (s) => document.querySelector(s);
+const toile = $('canvas'), d = toile.getContext('2d'), curseur = $('input'), calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const charger = (src) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = src; });
+let jeu = null, vue = null, touche = false;
+async function choisir() {
+  const j = DONNEES[innerWidth / innerHeight < 0.8 ? 'etroite' : 'large'];
+  if (jeu?.source !== j) jeu = { source: j, ...j, chair: await charger(j.chair), machine: await charger(j.machine), masque: await charger(j.masque) };
+  const f = Math.min(devicePixelRatio, 2); toile.width = innerWidth * f; toile.height = innerHeight * f;
+  const e = Math.max(toile.width / jeu.taille[0], toile.height / jeu.taille[1]);
+  vue = { e, x: (toile.width - jeu.taille[0] * e) / 2, y: (toile.height - jeu.taille[1] * e) / 2 };
+}
+const lueur = document.createElement('canvas'), l = lueur.getContext('2d');
+function dessiner(t) {
+  const { width: W, height: H } = toile, coupe = W * curseur.value / 100, { e, x, y } = vue, [tw, th] = jeu.taille, [bx, by, cx, cy] = jeu.boite;
+  // Une onde naît dans le cerveau, traverse le miroir et devient un signal dans la machine.
+  const age = calme ? 2.2 : (t / 1000) % 6.5, portee = (cx - bx) * 1.25, r = age / 5 * portee, force = Math.min(1, age * 2) * Math.max(0, Math.min(1, (6 - age)));
+  const [ox, oy] = [bx + (cx - bx) * 0.12, by + (cy - by) * 0.5];
+  d.setTransform(1, 0, 0, 1, 0, 0);
+  d.save(); d.beginPath(); d.rect(0, 0, coupe, H); d.clip(); d.setTransform(e, 0, 0, e, x, y);
+  d.drawImage(jeu.chair, 0, 0, tw, th);
+  lueur.width = tw / 2; lueur.height = th / 2; l.scale(0.5, 0.5);
+  const g = l.createRadialGradient(ox, oy, Math.max(0, r - 90), ox, oy, r + 10);
+  g.addColorStop(0, 'rgba(30,120,255,0)'); g.addColorStop(0.62, `rgba(45,150,255,${0.42 * force})`); g.addColorStop(0.9, `rgba(110,215,255,${0.95 * force})`); g.addColorStop(1, 'rgba(110,215,255,0)');
+  l.fillStyle = g; l.fillRect(0, 0, tw, th); l.globalCompositeOperation = 'destination-in'; l.drawImage(jeu.masque, 0, 0, tw, th);
+  d.drawImage(lueur, 0, 0, tw, th); d.restore();
+  d.save(); d.beginPath(); d.rect(coupe, 0, W - coupe, H); d.clip(); d.setTransform(e, 0, 0, e, x, y);
+  d.drawImage(jeu.machine, 0, 0, tw, th);
+  const eclat = jeu.points.map(([px, py]) => { const k = Math.hypot(px - ox, py - oy) - r; return force * (k > 0 ? Math.max(0, 1 - k / 14) : Math.exp(k / 55)); });
+  for (const palier of [0, 1, 2, 3]) {
+    d.beginPath(); d.lineWidth = palier ? 1.6 : 1; d.strokeStyle = ['rgba(70,140,190,.34)', 'rgba(90,180,230,.5)', 'rgba(120,214,255,.75)', 'rgba(205,243,255,.95)'][palier];
+    for (const [a, b] of jeu.liens) { if (Math.min(3, Math.floor((eclat[a] + eclat[b]) * 2)) !== palier) continue; d.moveTo(jeu.points[a][0], jeu.points[a][1]); d.lineTo(jeu.points[b][0], jeu.points[b][1]); }
+    d.stroke();
+  }
+  jeu.points.forEach(([px, py, lum], i) => { const k = eclat[i], s = 1.3 + 1.7 * lum + 2.6 * k; d.fillStyle = `rgba(${Math.round(90 + 165 * k)},${Math.round(150 + 60 * lum + 45 * k)},${Math.round(200 + 55 * lum)},${0.35 + 0.65 * Math.max(lum, k)})`; d.beginPath(); d.arc(px, py, s, 0, 7); d.fill(); });
+  d.restore();
+  const pc = `${curseur.value}%`; $('.miroir').style.left = pc; $('.gauche').style.left = pc; $('.droite').style.left = pc;
+}
+let rang = -1;
+function paire() { rang = (rang + 1) % PAIRES.length; const [a, b, v, p] = PAIRES[rang]; $('.gauche span').textContent = a; $('.droite span').textContent = b; $('.verdict b').textContent = v; $('.verdict span').textContent = p; }
+paire(); if (!calme) setInterval(paire, 5000);
+curseur.addEventListener('input', () => { touche = true; if (calme) dessiner(0); });
+addEventListener('resize', () => { void choisir().then(() => dessiner(performance.now())); });
+void choisir().then(() => { const boucle = (t) => { if (!touche && !calme) curseur.value = 50 + 9 * Math.sin(t / 1800) * Math.exp(-t / 9000); dessiner(t); if (!calme) requestAnimationFrame(boucle); }; requestAnimationFrame(boucle); });
+</script>
+</body>
+</html>

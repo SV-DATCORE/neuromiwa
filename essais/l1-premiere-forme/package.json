@@ -1,0 +1,7 @@
+{
+  "name": "neuromiwa-essai-l1",
+  "private": true,
+  "type": "module",
+  "description": "Lot 1 : première forme de notre cerveau dans le navigateur",
+  "dependencies": { "three": "~0.188.0" }
+}

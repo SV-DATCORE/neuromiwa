@@ -1,0 +1,451 @@
+[
+  {
+    "id": "hippocampe",
+    "revision": 2,
+    "sources": [
+      "S35",
+      "S36",
+      "S37"
+    ],
+    "ia": {
+      "verdict": "hypothese-debattue",
+      "sources": [
+        "S11",
+        "S68",
+        "S74"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "En 1957, des médecins ont décrit la perte de la mémoire récente chez des patients dont les deux hippocampes étaient lésés. Plus tard, des chercheurs ont suivi des personnes qui exploraient une ville virtuelle : certains neurones de leur hippocampe s’activaient à des endroits précis. La mémoire et l’orientation se rejoignent donc ici. L’hippocampe ne travaille pas seul : les régions voisines participent aussi.",
+        "ia": "La plupart des grands modèles de langage reposent sur une architecture appelée « transformeur ». En simulation, une version modifiée de cette architecture reproduit l’activité de certaines cellules de l’hippocampe. En 2026, une étude menée chez dix personnes qui écoutaient des podcasts a aussi relevé des ressemblances. Limite de l’analogie : un calcul semblable ne prouve pas que les deux systèmes fonctionnent de la même façon.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "An 1957, doktè yo te dekri pasyan ki te pèdi souvni resan yo paske de ipokanp yo te andomaje. Pita, chèchè yo te swiv moun ki t ap vizite yon vil vityèl: kèk newòn nan ipokanp yo te aktive nan kote byen presi. Kidonk, memwa ak oryantasyon rankontre isit la. Ipokanp la pa travay poukont li: zòn ki toupre l yo patisipe tou.",
+        "ia": "Transfòmè a se achitekti pifò gwo modèl langaj yo. Nan simulasyon, yon vèsyon modifye repwodui aktivite kèk selil ipokanp la. An 2026, yon etid sou dis moun ki t ap koute podkas te jwenn resanblans tou. Limit konparezon an: yon kalkil ki sanble pa pwouve toulède mache menm jan.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      },
+      "en": {
+        "savoirPlus": "In 1957, doctors described the loss of recent memory in patients with damage to both hippocampi. Later, researchers monitored people as they explored a virtual town: some neurons in the hippocampus became active at specific locations. Memory and navigation therefore come together here. The hippocampus does not work alone: neighboring regions also take part.",
+        "ia": "Most large language models are built on an architecture called the transformer. In simulations, a modified version of this architecture reproduces the activity of certain hippocampal cells. In 2026, a study of ten people listening to podcasts also found similarities. Limits of the analogy: a similar computation does not prove that the two systems work the same way.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      }
+    }
+  },
+  {
+    "id": "amygdale",
+    "revision": 2,
+    "sources": [
+      "S39",
+      "S40"
+    ],
+    "ia": {
+      "verdict": "faux-ami",
+      "sources": [
+        "S65"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "L’amygdale est souvent présentée comme le « centre de la peur ». C’est réducteur : elle joue aussi un rôle dans l’apprentissage émotionnel, la mémoire des événements marquants, l’attention et la vie sociale. Elle n’agit pas seule : selon certains chercheurs, elle évalue avec le cortex l’importance de ce que nous voyons.",
+        "ia": "Certains logiciels prétendent lire les émotions sur un visage. Or, une vaste synthèse scientifique montre qu’une même expression peut traduire des émotions différentes, ou tout autre chose. Limite de l’analogie : un programme attribue à une image une étiquette, comme « joie ». Rien n’indique qu’il ressente quoi que ce soit.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Yo souvan di se sant laperèz. Sa twò kout: li patisipe tou nan aprantisaj emosyonèl, nan memwa moman fò yo, nan atansyon ak nan lavi sosyal. Li pa deside poukont li. Gen chèchè ki pwopoze li travay ak kòtèks la pou peze enpòtans sa nou wè.",
+        "ia": "Gen lojisyèl ki pwomèt yo ka li yon emosyon sou yon figi. Men yon gwo sentèz montre menm ekspresyon an ka vle di plizyè emosyon diferan, oswa yon lòt bagay nèt. Limit konparezon an: yon pwogram mete yon imaj anba yon etikèt tankou « kè kontan ». Anyen pa montre li santi kichòy.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      },
+      "en": {
+        "savoirPlus": "The amygdala is often described as the brain’s “fear center.” That is an oversimplification: it also plays a role in emotional learning, memory for significant events, attention, and social life. It does not act alone: some researchers propose that it works with the cortex to assess the importance of what we see.",
+        "ia": "Some software claims to read emotions from faces. Yet a major scientific review shows that the same expression can convey different emotions, or something else entirely. Limits of the analogy: a program assigns a label, such as “joy,” to an image. Nothing indicates that it feels anything.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      }
+    }
+  },
+  {
+    "id": "thalamus",
+    "revision": 2,
+    "sources": [
+      "S41",
+      "S42",
+      "S80"
+    ],
+    "ia": {
+      "verdict": "sans-equivalent",
+      "sources": [
+        "S42"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Le thalamus est plus qu’un simple relais. Certains de ses noyaux reçoivent les signaux des sens. D’autres reçoivent des messages du cortex et les transmettent à d’autres régions du cortex. Il participe aussi à l’éveil. L’odorat fait exception : ses signaux atteignent le cortex sans passer d’abord par le thalamus.",
+        "ia": "À notre connaissance, l’IA n’a pas d’équivalent reconnu du thalamus. On pourrait le comparer à un commutateur dans un réseau informatique. Mais une partie des signaux qu’il reçoit sert à modifier le message, pas seulement à le transmettre. Nous préférons signaler cette absence d’équivalent plutôt que de forcer une ressemblance.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Li plis pase yon estasyon relè. Kèk nan nwayo l yo resevwa siyal sans yo. Gen lòt ki resevwa mesaj ki soti nan kòtèks la epi ki voye yo nan lòt zòn kòtèks la. Li patisipe tou nan eta reveye a. Odè se eksepsyon an: siyal li yo rive san yo pa pase dabò nan talamis la.",
+        "ia": "Nou pa jwenn okenn ekivalan rekonèt nan IA. Nou ta ka konpare l ak yon komitatè nan yon rezo òdinatè. Men yon pati nan siyal li resevwa yo sèvi pou chanje mesaj la, pa sèlman pou fè l pase. Nou pito di sa olye nou envante yon resanblans.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      },
+      "en": {
+        "savoirPlus": "The thalamus is more than a simple relay. Some of its nuclei receive signals from the senses. Others receive messages from the cortex and pass them on to other cortical regions. It also plays a part in wakefulness. Smell is the exception: its signals reach the cortex without first passing through the thalamus.",
+        "ia": "To our knowledge, AI has no recognized equivalent of the thalamus. It could be compared to a switch in a computer network. But some of the signals it receives serve to modify the message, not just to pass it on. We would rather acknowledge the lack of an equivalent than force a resemblance.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      }
+    }
+  },
+  {
+    "id": "noyau-caude",
+    "revision": 2,
+    "sources": [
+      "S43",
+      "S79"
+    ],
+    "ia": {
+      "verdict": "ressemblance-partielle",
+      "sources": [
+        "S62"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Avec le putamen, le noyau caudé forme le striatum dorsal. Une synthèse lui attribue surtout les actions dirigées vers un but, et associe le putamen aux habitudes. Cette distinction est débattue : selon un manuel de l’Université du Texas, son importance chez les primates, dont l’être humain, n’est pas clairement établie.",
+        "ia": "En apprentissage par renforcement, un programme peut réunir deux composantes : un « critique », qui prédit la récompense, et un « acteur », qui choisit l’action. Dans une étude d’IRM fonctionnelle menée chez l’humain, l’activité du striatum dorsal, dont fait partie le noyau caudé, correspondait au rôle de l’acteur. Limite de l’analogie : l’IRM fonctionnelle montre où le cerveau s’active, pas le calcul qu’il effectue.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Ansanm ak pitamèn nan, li fòme estriatòm nan. Yon sentèz lye l sitou ak aksyon ki vize yon objektif, epi li lye pitamèn nan ak abitid. Separasyon sa a an deba: dapre yon manyèl Inivèsite Texas, li pa klè si li jwe yon wòl lakay primat yo, e nou se youn ladan yo.",
+        "ia": "Nan aprantisaj pa ranfòsman, yon pwogram ka gen de wòl: yon « kritik » predi rekonpans lan, yon « aktè » chwazi aksyon an. Nan yon etid IRM sou moun, estriatòm dòsal la, kote nwayo kode a ye, te koresponn ak aktè a. Limit konparezon an: IRM montre ki kote sèvo a aktive, li pa montre ki kalkil l ap fè.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      },
+      "en": {
+        "savoirPlus": "Together with the putamen, the caudate nucleus forms the dorsal striatum. One review links it mainly to goal-directed actions and the putamen to habits. This distinction is debated: according to a University of Texas textbook, its significance in primates, including humans, is unclear.",
+        "ia": "In reinforcement learning, a program can combine two components: a “critic” that predicts the reward and an “actor” that chooses the action. In a functional MRI study of humans, activity in the dorsal striatum, which includes the caudate nucleus, matched the actor’s role. Limits of the analogy: functional MRI shows where the brain is active, not what computation it performs.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      }
+    }
+  },
+  {
+    "id": "putamen",
+    "revision": 2,
+    "sources": [
+      "S44",
+      "S47"
+    ],
+    "ia": {
+      "verdict": "hypothese-debattue",
+      "sources": [
+        "S63"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Un geste longtemps répété finit par devenir automatique. Dans une étude d’IRM fonctionnelle, une zone située à l’arrière du putamen réagissait de plus en plus au fil de l’entraînement, à mesure qu’une action réfléchie devenait une habitude. Le putamen appartient aux noyaux gris centraux, un réseau que perturbe la maladie de Parkinson.",
+        "ia": "Certains programmes apprennent des réflexes : dans telle situation, exécuter telle action. D’autres simulent les conséquences avant d’agir. Des chercheurs ont émis l’hypothèse que le cerveau dispose des deux systèmes et s’appuie sur le plus fiable. Limite de l’analogie : il s’agit d’une théorie fondée sur un modèle mathématique, et non d’une observation directe.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Yon jès nou repete pandan lontan fini pa vin otomatik. Nan yon etid IRM, yon zòn nan dèyè pitamèn nan te reyaji pi plis pandan antrènman an t ap vanse, alòske patisipan yo t ap soti nan yon aksyon reflechi rive nan yon abitid. Pitamèn nan fè pati nwayo baz yo, yon rezo maladi Parkinson deranje.",
+        "ia": "Kèk pwogram aprann reflèks: nan tèl sitiyasyon, fè tèl aksyon. Gen lòt ki imajine konsekans yo anvan yo aji. Gen chèchè ki pwopoze sèvo a gen toulède sistèm yo, epi li swiv sa ki pi fyab la. Limit konparezon an: se yon teyori ki chita sou yon modèl matematik, se pa yon obsèvasyon dirèk.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      },
+      "en": {
+        "savoirPlus": "With enough repetition, an action becomes automatic. In a functional MRI study, an area at the back of the putamen responded more and more strongly as training progressed and a deliberate action turned into a habit. The putamen is part of the basal ganglia, a network disrupted by Parkinson’s disease.",
+        "ia": "Some programs learn reflexes: in a given situation, take a given action. Others simulate the consequences before acting. Researchers have proposed that the brain has both systems and uses whichever is more reliable. Limits of the analogy: this is a theory based on a mathematical model, not a direct observation.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      }
+    }
+  },
+  {
+    "id": "pallidum",
+    "revision": 2,
+    "sources": [
+      "S45",
+      "S46",
+      "S48"
+    ],
+    "ia": {
+      "verdict": "hypothese-debattue",
+      "sources": [
+        "S64",
+        "S104"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Le pallidum a longtemps été décrit comme un frein, qui bloque tous les gestes sauf celui que l’on veut faire. Des expériences portant sur sa principale zone de sortie soutiennent plutôt deux autres idées : il réglerait la vigueur des mouvements et aiderait à les apprendre. Le rôle exact des noyaux gris centraux reste très débattu.",
+        "ia": "Dans un modèle informatique de 2006, les noyaux gris centraux jouent le rôle d’une porte : ils laissent une information entrer dans la mémoire de travail, ou lui en bloquent l’accès. Certains réseaux de neurones artificiels contiennent eux aussi des portes. Limite de l’analogie : ce modèle montre que l’idée peut fonctionner, pas que le cerveau procède ainsi.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Pandan lontan yo te dekri l tankou yon fren ki bloke tout mouvman sof sa nou vle fè a. Eksperyans sou prensipal zòn sòti li a apiye de lòt ide pito: li règle fòs mouvman yo epi li ede nou aprann yo. Wòl egzak nwayo sa yo toujou anpil nan deba.",
+        "ia": "Nan yon modèl enfòmatik ki soti an 2006, nwayo baz yo sèvi kòm yon pòt: yo kite yon enfòmasyon antre nan memwa travay la, oswa yo kenbe l deyò. Kèk rezo atifisyèl gen pòt tou. Limit konparezon an: modèl la montre ide a ka mache, li pa montre se konsa sèvo a fè l.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      },
+      "en": {
+        "savoirPlus": "The pallidum was long described as a brake that blocks every movement except the intended one. Experiments on its main output region instead support two other ideas: that it sets the vigor of movements and that it helps us learn them. The exact role of the basal ganglia is still widely debated.",
+        "ia": "In a 2006 computer model, the basal ganglia act as a gate: they let information into working memory or keep it out. Some artificial neural networks also contain gates. Limits of the analogy: the model shows that the idea can work, not that the brain does it this way.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      }
+    }
+  },
+  {
+    "id": "noyau-accumbens",
+    "revision": 2,
+    "sources": [
+      "S49",
+      "S50"
+    ],
+    "ia": {
+      "verdict": "meme-principe",
+      "sources": [
+        "S4",
+        "S18",
+        "S19",
+        "S26",
+        "S72"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Vouloir et aimer sont deux choses différentes. L’envie d’une récompense mobilise un vaste réseau. Le plaisir, lui, semble dépendre de zones bien plus petites. La dopamine, souvent surnommée « molécule du plaisir », paraît surtout liée à la motivation, à l’effort et à l’apprentissage.",
+        "ia": "C’est le rapprochement le mieux étayé de ce site. Des neurones à dopamine signalent l’écart entre la récompense prévue et la récompense reçue. Un programme d’apprentissage par renforcement calcule le même type d’écart. Limite de l’analogie : l’essentiel des preuves provient d’études animales, une étude de 2022 conteste cette interprétation et une autre, en 2026, a trouvé chez la souris un signal de dopamine lié au trajet parcouru.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Vle ak renmen se de bagay diferan. Anvi pou yon rekonpans mobilize yon gwo rezo. Plezi a limenm ta soti nan zòn ki pi piti anpil. Dopamin, yo souvan rele « molekil plezi a », sanble lye sitou ak motivasyon, efò ak aprantisaj.",
+        "ia": "Se konparezon ki pi solid nou genyen. Newòn dopamin yo siyale diferans ant rekonpans yo te prevwa a ak rekonpans yo resevwa a. Yon pwogram aprantisaj pa ranfòsman kalkile menm diferans lan. Limit konparezon an: pifò prèv yo soti nan bèt, yon etid 2022 konteste lekti sa a, epi yon lòt, an 2026, jwenn lakay sourit yon siyal dopamin ki lye ak wout la.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      },
+      "en": {
+        "savoirPlus": "Wanting and liking are two different things. Wanting a reward involves a large network. Pleasure itself seems to depend on much smaller areas. Dopamine, often nicknamed the “pleasure molecule,” appears to be linked mainly to motivation, effort, and learning.",
+        "ia": "This is the best-supported parallel on this site. Some dopamine neurons signal the gap between the expected reward and the reward received. A reinforcement learning program computes the same kind of gap. Limits of the analogy: most of the evidence comes from animal studies, a 2022 study disputes this interpretation, and a 2026 study in mice found a dopamine signal tied to the path taken.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      }
+    }
+  },
+  {
+    "id": "ventricule-lateral",
+    "revision": 2,
+    "sources": [
+      "S52",
+      "S54",
+      "S55"
+    ],
+    "ia": {
+      "verdict": "sans-equivalent",
+      "sources": []
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Le liquide cérébrospinal est produit surtout dans les ventricules, à raison d’environ un demi-litre par jour : il se renouvelle donc plusieurs fois par jour. Le sommeil aide-t-il à nettoyer le cerveau ? Chez la souris, une étude de 2013 conclut que oui ; une étude de 2024 conclut l’inverse. La question reste ouverte.",
+        "chiffre": "125 à 150 millilitres de liquide au total",
+        "ia": "Aucun équivalent. Un réseau de neurones artificiels est un calcul : il n’a ni cavités, ni liquide, ni déchets à évacuer. Les machines qui l’exécutent doivent être refroidies, mais c’est une contrainte matérielle, pas une fonction de l’IA.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Likid sa a fèt sitou nan vantrikil yo, anviwon yon demi lit pa jou: kidonk li renouvle plizyè fwa nan yon jounen. Èske dòmi ede netwaye sèvo a? Lakay sourit, yon etid 2013 di wi, yon etid 2024 jwenn kontrè a. Kesyon an rete ouvè.",
+        "chiffre": "125 a 150 mililit likid antou",
+        "ia": "Pa gen ekivalan. Yon rezo atifisyèl se yon kalkil: li pa gen ni kavite, ni likid, ni dechè pou retire. Machin ki fè l mache yo bezwen refwadi, men se yon pwoblèm òdinatè, se pa yon fonksyon IA a.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      },
+      "en": {
+        "savoirPlus": "Cerebrospinal fluid is produced mainly in the ventricles, at a rate of about half a liter a day, so it is renewed several times a day. Does sleep help clean the brain? In mice, a 2013 study concluded that it does; a 2024 study concluded the opposite. The question remains open.",
+        "chiffre": "125 to 150 milliliters of fluid in total",
+        "ia": "No equivalent. An artificial neural network is a computation: it has no cavities, no fluid, and no waste to clear. The machines that run it need cooling, but that is a hardware constraint, not a function of the AI.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      }
+    }
+  },
+  {
+    "id": "troisieme-ventricule",
+    "revision": 2,
+    "sources": [
+      "S51",
+      "S80"
+    ],
+    "ia": {
+      "verdict": "sans-equivalent",
+      "sources": []
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Le troisième ventricule se trouve entre les deux thalamus. Le liquide y arrive depuis les ventricules latéraux, puis gagne le quatrième ventricule par un canal étroit, l’aqueduc du mésencéphale. Les premiers savants situaient la pensée et la mémoire dans ces cavités. On sait aujourd’hui qu’elles contiennent du liquide.",
+        "ia": "Aucun équivalent. Cette cavité appartient à un corps vivant, qui doit protéger et nourrir ses cellules. Un réseau de neurones artificiels n’a pas ce besoin.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Li chita ant de talamis yo. Likid la rive ladan l soti nan vantrikil lateral yo, epi li ale nan katriyèm vantrikil la pa yon kanal etwat, akedik la. Premye savan yo te kwè panse ak memwa te rete nan kavite sa yo. Jodi a nou konnen se likid ki ladan yo.",
+        "ia": "Pa gen ekivalan. Kavite sa a fè pati yon kò vivan, ki dwe pwoteje epi nouri selil li yo. Yon rezo atifisyèl pa gen bezwen sa a.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      },
+      "en": {
+        "savoirPlus": "The third ventricle lies between the two thalami. Fluid arrives from the lateral ventricles, then flows to the fourth ventricle through a narrow channel, the cerebral aqueduct. Early scholars believed that these cavities housed thought and memory. We now know that they contain fluid.",
+        "ia": "No equivalent. This cavity is part of a living body, which must protect and nourish its cells. An artificial neural network has no such need.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      }
+    }
+  },
+  {
+    "id": "quatrieme-ventricule",
+    "revision": 2,
+    "sources": [
+      "S51",
+      "S52",
+      "S53",
+      "S80"
+    ],
+    "ia": {
+      "verdict": "sans-equivalent",
+      "sources": []
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Le quatrième ventricule se trouve entre le tronc cérébral et le cervelet. C’est la dernière étape avant la sortie : par de petites ouvertures, le liquide gagne l’espace qui entoure le cerveau et la moelle épinière. Le cerveau baigne ainsi dans ce liquide, qui l’aide à flotter et amortit les chocs.",
+        "ia": "Aucun équivalent. Un programme n’a besoin ni de flotter ni d’être protégé des chocs. Seul l’ordinateur qui l’exécute est un objet physique.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Li chita ant twon serebral la ak sèvlè a. Se dènye etap anvan sòti a: likid la pase nan ti ouvèti pou l rive nan espas ki antoure sèvo a ak mwèl epinyè a. Kidonk sèvo a benyen nan likid sa a, ki ede l flote epi ki amòti chòk.",
+        "ia": "Pa gen ekivalan. Yon pwogram pa bezwen flote ni pwoteksyon kont chòk. Se sèlman òdinatè ki fè l mache a ki yon objè fizik.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      },
+      "en": {
+        "savoirPlus": "The fourth ventricle lies between the brainstem and the cerebellum. It is the last stop before the exit: through small openings, the fluid reaches the space around the brain and spinal cord. The brain is thus bathed in this fluid, which helps it float and cushions it against impacts.",
+        "ia": "No equivalent. A program does not need to float or be protected from impacts. Only the computer that runs it is a physical object.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      }
+    }
+  },
+  {
+    "id": "hemisphere",
+    "revision": 2,
+    "sources": [
+      "S1",
+      "S80",
+      "S102"
+    ],
+    "ia": {
+      "verdict": "hypothese-debattue",
+      "sources": [
+        "S6",
+        "S7",
+        "S73"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "La plupart des fibres qui commandent les mouvements volontaires changent de côté en descendant vers la moelle épinière. C’est pourquoi chaque hémisphère commande surtout le côté opposé du corps. Existe-t-il des personnes « cerveau gauche » ou « cerveau droit » ? Une étude d’imagerie n’en a trouvé aucune trace : certaines fonctions dépendent davantage d’un côté, mais cela ne définit pas des types de personnes.",
+        "chiffre": "Cortex et substance blanche : 82 % de la masse du cerveau, 19 % de ses neurones",
+        "ia": "À l’arrière des hémisphères, le cortex visuel analyse les images. Des réseaux de neurones artificiels entraînés à reconnaître des objets prédisent une partie de son activité. En 2026, une équipe a réduit d’un facteur 5 000 un modèle de 60 millions de paramètres, avec une précision comparable, à partir de données de macaques. Limite de l’analogie : une bonne prédiction ne prouve pas que le mécanisme est le même.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Pifò fib ki kòmande mouvman volontè yo travèse sou lòt bò a pandan y ap desann nan mwèl epinyè a. Se poutèt sa chak mwatye kòmande sitou bò opoze a. E moun ki « sèvo goch » oswa « sèvo dwat » yo? Yon etid imajri pa jwenn tras yo: kèk fonksyon panche sou yon bò, pa moun nan tout antye.",
+        "chiffre": "Kòtèks ak matyè blanch li: 82 % mas sèvo a, 19 % newòn li yo",
+        "ia": "Nan dèyè emisfè yo, kòtèks vizyèl la analize imaj la. Rezo atifisyèl ki antrene pou rekonèt objè predi yon pati nan aktivite l. An 2026, yon ekip te fè yon modèl 60 milyon paramèt vin 5 000 fwa pi piti, ak yon presizyon konparab, sou done makak. Limit konparezon an: predi byen pa pwouve mekanis la se menm.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      },
+      "en": {
+        "savoirPlus": "Most of the fibers that control voluntary movement cross to the other side on their way down to the spinal cord. That is why each hemisphere mainly controls the opposite side of the body. Are some people “left-brained” or “right-brained”? An imaging study found no evidence of this: some functions rely more on one side, but that does not define types of people.",
+        "chiffre": "Cortex and its white matter: 82% of the brain’s mass, 19% of its neurons",
+        "ia": "At the back of the hemispheres, the visual cortex analyzes images. Artificial neural networks trained to recognize objects predict part of its activity. In 2026, a team shrank a 60-million-parameter model by a factor of 5,000, with comparable accuracy, using data from macaques. Limits of the analogy: good predictions do not prove that the mechanism is the same.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      }
+    }
+  },
+  {
+    "id": "cervelet",
+    "revision": 2,
+    "sources": [
+      "S56",
+      "S57",
+      "S58"
+    ],
+    "ia": {
+      "verdict": "hypothese-debattue",
+      "sources": [
+        "S10",
+        "S61",
+        "S103"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Le cervelet représente environ un dixième de la masse du cerveau, mais contient près de 80 % de ses neurones. Il ne sert pas qu’à bouger : sa plus grande partie est reliée à des régions du cortex associées à la pensée plutôt qu’au mouvement. Les spécialistes ne s’accordent pas encore sur son rôle précis.",
+        "chiffre": "Environ 69 milliards des 86 milliards de neurones du cerveau",
+        "ia": "Vers 1970, des chercheurs ont émis l’hypothèse que le cervelet apprend les gestes grâce à un signal de correction. Un réseau de neurones artificiels apprend lui aussi de ses erreurs. Limite de l’analogie : plus de cinquante ans après, on débat encore de ce que transmet ce signal, et le cerveau ne semble pas employer exactement la même méthode d’apprentissage.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Li peze anviwon yon dizyèm sèvo a, men li gen prèske 80 % newòn li yo. Epi li pa sèvi sèlman pou fè mouvman: pi gwo pati sèvlè a konekte ak zòn kòtèks la ki lye ak panse, pa ak mouvman. Espesyalis yo poko dakò sou wòl presi li.",
+        "chiffre": "Anviwon 69 milya newòn, sou 86 milya nan sèvo a",
+        "ia": "Vè 1970, gen chèchè ki te pwopoze sèvlè a aprann jès gras ak yon siyal ki korije l. Yon rezo atifisyèl aprann nan erè li yo tou. Limit konparezon an: senkant an apre, yo toujou ap diskite sou sa siyal sa a transmèt, epi sèvo a pa sanble itilize metòd rezo atifisyèl la jan l ye a.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      },
+      "en": {
+        "savoirPlus": "The cerebellum accounts for about a tenth of the brain’s mass but contains nearly 80% of its neurons. It does more than control movement: most of it is connected to regions of the cortex involved in thinking rather than movement. Specialists do not yet agree on its precise role.",
+        "chiffre": "About 69 billion of the brain’s 86 billion neurons",
+        "ia": "Around 1970, researchers proposed that the cerebellum learns movements with the help of a corrective signal. An artificial neural network also learns from its errors. Limits of the analogy: more than fifty years later, what this signal conveys is still debated, and the brain does not appear to use exactly the same learning method.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      }
+    }
+  },
+  {
+    "id": "tronc-cerebral",
+    "revision": 2,
+    "sources": [
+      "S60",
+      "S80"
+    ],
+    "ia": {
+      "verdict": "sans-equivalent",
+      "sources": []
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Le tronc cérébral comprend trois parties : le mésencéphale, le pont et la moelle allongée, aussi appelée bulbe rachidien. Dix des douze paires de nerfs crâniens y prennent naissance. Certaines fibres montent vers le cerveau et transmettent les sensations ; d’autres descendent et transmettent les commandes des mouvements. Comme il participe aussi au contrôle de la respiration et du cœur, une lésion à cet endroit peut toucher des fonctions vitales.",
+        "ia": "Aucun équivalent. Le tronc cérébral aide à maintenir le corps en vie, jour et nuit, sans effort conscient. Un système d’IA n’a pas de corps à maintenir en vie : on peut l’arrêter, puis le relancer avec les mêmes paramètres.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Li gen twa pati: mezansefal la, pon an ak mwèl alonje a, yo rele bilb rachidyen tou. Dis nan douz pè nè zo tèt yo soti la. Gen fib ki monte nan sèvo a ak sansasyon yo, gen lòt ki desann ak kòmand mouvman yo. Kòm li ede kontwole respirasyon ak kè a tou, yon blesi isit la ka touche fonksyon ki enpòtan pou lavi.",
+        "ia": "Pa gen ekivalan. Twon serebral la ede kenbe yon kò vivan, lajounen kou lannwit, san nou pa panse ak sa. Yon IA pa gen kò pou l kenbe. Yo ka rete l, epi relanse l ak menm reglaj yo.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      },
+      "en": {
+        "savoirPlus": "The brainstem has three parts: the midbrain, the pons, and the medulla oblongata. Ten of the twelve pairs of cranial nerves arise from it. Some fibers carry sensations up to the brain; others carry movement commands down. Because the brainstem also helps control breathing and the heart, damage here can affect vital functions.",
+        "ia": "No equivalent. The brainstem helps keep the body alive, day and night, without conscious effort. An AI system has no body to keep alive: it can be shut down, then restarted with the same parameters.",
+        "statut": "brouillon",
+        "revisionTraduite": 2
+      }
+    }
+  }
+]

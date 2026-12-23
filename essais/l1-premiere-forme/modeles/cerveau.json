@@ -1,0 +1,44 @@
+[
+ {
+  "fichier": "cerveau-300k.glb",
+  "octets": 2120808,
+  "sha256": "249d9f42ac36bc2263a185e16018fc29764495b58b57abf58926c55fcc2e363e",
+  "trianglesAvant": 2551288,
+  "triangles": 299706,
+  "ecartMm": {
+   "points": 89844,
+   "moyenne": 0.026,
+   "p95": 0.115,
+   "maxObserve": 0.803
+  },
+  "validation": {
+   "erreurs": 0,
+   "avertissements": 0,
+   "messages": [
+    "2 UNSUPPORTED_EXTENSION",
+    "2 UNUSED_OBJECT"
+   ]
+  }
+ },
+ {
+  "fichier": "cerveau-150k.glb",
+  "octets": 1063576,
+  "sha256": "197a6edded2761a38302e0a8c908233a7c5a8c61c673ec62073b4cec80369f28",
+  "trianglesAvant": 2551288,
+  "triangles": 148620,
+  "ecartMm": {
+   "points": 112522,
+   "moyenne": 0.036,
+   "p95": 0.178,
+   "maxObserve": 1.884
+  },
+  "validation": {
+   "erreurs": 0,
+   "avertissements": 0,
+   "messages": [
+    "2 UNSUPPORTED_EXTENSION",
+    "2 UNUSED_OBJECT"
+   ]
+  }
+ }
+]

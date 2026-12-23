@@ -1,0 +1,7 @@
+{
+  "name": "@neuromiwa/content",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts", "./langues": "./src/langues.ts" },
+  "dependencies": { "zod": "4.6.7" }
+}

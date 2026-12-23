@@ -1,0 +1,16 @@
+{
+  "name": "neuromiwa-optimize",
+  "private": true,
+  "type": "module",
+  "description": "Allègement, compression et contrôle des modèles 3D",
+  "scripts": { "test": "node --test" },
+  "dependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "meshoptimizer": "^1.3.0",
+    "three": "~0.188.0",
+    "three-mesh-bvh": "^0.10.1"
+  }
+}

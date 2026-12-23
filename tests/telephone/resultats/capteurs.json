@@ -1,0 +1,33 @@
+{
+  "quand": "2026-12-23T17:06:24.931Z",
+  "modele": "SM-A165M",
+  "android": "16",
+  "ecran": [
+    411,
+    797,
+    2.625
+  ],
+  "memoireGo": 4,
+  "webgpu": true,
+  "orientation": {
+    "mesures": 238,
+    "parSeconde": 59.483472630339996,
+    "derniere": [
+      297.40000000000003,
+      0.8,
+      1.6,
+      true
+    ],
+    "tremblementDegres": [
+      0.23451137812456374,
+      0.2642519784482865
+    ]
+  },
+  "mouvement": {
+    "mesures": 239,
+    "parSeconde": 60.00100841994894,
+    "gravite": -0.2,
+    "acceleration": 0,
+    "rotation": null
+  }
+}

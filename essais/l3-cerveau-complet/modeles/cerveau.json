@@ -1,0 +1,326 @@
+[
+ {
+  "fichier": "cerveau-300k.glb",
+  "octets": 2163376,
+  "sha256": "4b094d306a4b5c3e19bc6944a376aa94210b160b17bf1d48bda23e67e9710090",
+  "trianglesAvant": 2816652,
+  "pieces": 23,
+  "triangles": 299692,
+  "ecartMm": {
+   "points": 89095,
+   "moyenne": 0.023,
+   "p95": 0.111,
+   "maxObserve": 1.638
+  },
+  "ecartParPieceMm": {
+   "amygdale-droite": {
+    "points": 5930,
+    "moyenne": 0.008,
+    "p95": 0.026,
+    "maxObserve": 0.051
+   },
+   "amygdale-gauche": {
+    "points": 5917,
+    "moyenne": 0.008,
+    "p95": 0.027,
+    "maxObserve": 0.051
+   },
+   "cervelet-droit": {
+    "points": 8286,
+    "moyenne": 0.032,
+    "p95": 0.139,
+    "maxObserve": 0.789
+   },
+   "cervelet-gauche": {
+    "points": 8255,
+    "moyenne": 0.032,
+    "p95": 0.141,
+    "maxObserve": 0.992
+   },
+   "hemisphere-droit": {
+    "points": 8187,
+    "moyenne": 0.027,
+    "p95": 0.113,
+    "maxObserve": 0.971
+   },
+   "hemisphere-gauche": {
+    "points": 8366,
+    "moyenne": 0.027,
+    "p95": 0.112,
+    "maxObserve": 0.343
+   },
+   "hippocampe-droit": {
+    "points": 7054,
+    "moyenne": 0.019,
+    "p95": 0.058,
+    "maxObserve": 0.123
+   },
+   "hippocampe-gauche": {
+    "points": 6864,
+    "moyenne": 0.019,
+    "p95": 0.057,
+    "maxObserve": 0.116
+   },
+   "noyau-accumbens-droit": {
+    "points": 4224,
+    "moyenne": 0.005,
+    "p95": 0.021,
+    "maxObserve": 0.039
+   },
+   "noyau-accumbens-gauche": {
+    "points": 4242,
+    "moyenne": 0.005,
+    "p95": 0.02,
+    "maxObserve": 0.042
+   },
+   "noyau-caude-droit": {
+    "points": 6844,
+    "moyenne": 0.016,
+    "p95": 0.047,
+    "maxObserve": 0.108
+   },
+   "noyau-caude-gauche": {
+    "points": 6472,
+    "moyenne": 0.016,
+    "p95": 0.05,
+    "maxObserve": 0.099
+   },
+   "pallidum-droit": {
+    "points": 6650,
+    "moyenne": 0.01,
+    "p95": 0.032,
+    "maxObserve": 0.058
+   },
+   "pallidum-gauche": {
+    "points": 6612,
+    "moyenne": 0.009,
+    "p95": 0.031,
+    "maxObserve": 0.06
+   },
+   "putamen-droit": {
+    "points": 5628,
+    "moyenne": 0.015,
+    "p95": 0.047,
+    "maxObserve": 0.097
+   },
+   "putamen-gauche": {
+    "points": 5827,
+    "moyenne": 0.015,
+    "p95": 0.045,
+    "maxObserve": 0.099
+   },
+   "quatrieme-ventricule": {
+    "points": 5448,
+    "moyenne": 0.01,
+    "p95": 0.036,
+    "maxObserve": 0.07
+   },
+   "thalamus-droit": {
+    "points": 5372,
+    "moyenne": 0.015,
+    "p95": 0.046,
+    "maxObserve": 0.114
+   },
+   "thalamus-gauche": {
+    "points": 5535,
+    "moyenne": 0.015,
+    "p95": 0.047,
+    "maxObserve": 0.09
+   },
+   "troisieme-ventricule": {
+    "points": 4674,
+    "moyenne": 0.007,
+    "p95": 0.027,
+    "maxObserve": 0.053
+   },
+   "tronc-cerebral": {
+    "points": 7627,
+    "moyenne": 0.029,
+    "p95": 0.117,
+    "maxObserve": 0.279
+   },
+   "ventricule-lateral-droit": {
+    "points": 7180,
+    "moyenne": 0.016,
+    "p95": 0.054,
+    "maxObserve": 0.135
+   },
+   "ventricule-lateral-gauche": {
+    "points": 7107,
+    "moyenne": 0.013,
+    "p95": 0.047,
+    "maxObserve": 0.106
+   }
+  },
+  "validation": {
+   "erreurs": 0,
+   "avertissements": 0,
+   "messages": [
+    "2 UNSUPPORTED_EXTENSION",
+    "2 UNUSED_OBJECT"
+   ]
+  }
+ },
+ {
+  "fichier": "cerveau-150k.glb",
+  "octets": 1098020,
+  "sha256": "b052c06e19bb8311c4885013bf0c61e865c330369bb1ae03ee7dcf64c60a9507",
+  "trianglesAvant": 2816652,
+  "pieces": 23,
+  "triangles": 149100,
+  "ecartMm": {
+   "points": 112655,
+   "moyenne": 0.036,
+   "p95": 0.192,
+   "maxObserve": 3.08
+  },
+  "ecartParPieceMm": {
+   "amygdale-droite": {
+    "points": 5930,
+    "moyenne": 0.008,
+    "p95": 0.026,
+    "maxObserve": 0.051
+   },
+   "amygdale-gauche": {
+    "points": 5917,
+    "moyenne": 0.008,
+    "p95": 0.027,
+    "maxObserve": 0.051
+   },
+   "cervelet-droit": {
+    "points": 11086,
+    "moyenne": 0.049,
+    "p95": 0.248,
+    "maxObserve": 2.691
+   },
+   "cervelet-gauche": {
+    "points": 11041,
+    "moyenne": 0.049,
+    "p95": 0.242,
+    "maxObserve": 1.404
+   },
+   "hemisphere-droit": {
+    "points": 8359,
+    "moyenne": 0.051,
+    "p95": 0.215,
+    "maxObserve": 1.478
+   },
+   "hemisphere-gauche": {
+    "points": 8551,
+    "moyenne": 0.05,
+    "p95": 0.209,
+    "maxObserve": 1.121
+   },
+   "hippocampe-droit": {
+    "points": 7054,
+    "moyenne": 0.019,
+    "p95": 0.058,
+    "maxObserve": 0.123
+   },
+   "hippocampe-gauche": {
+    "points": 6864,
+    "moyenne": 0.019,
+    "p95": 0.057,
+    "maxObserve": 0.116
+   },
+   "noyau-accumbens-droit": {
+    "points": 4224,
+    "moyenne": 0.005,
+    "p95": 0.021,
+    "maxObserve": 0.039
+   },
+   "noyau-accumbens-gauche": {
+    "points": 4242,
+    "moyenne": 0.005,
+    "p95": 0.02,
+    "maxObserve": 0.042
+   },
+   "noyau-caude-droit": {
+    "points": 6844,
+    "moyenne": 0.016,
+    "p95": 0.047,
+    "maxObserve": 0.108
+   },
+   "noyau-caude-gauche": {
+    "points": 6472,
+    "moyenne": 0.016,
+    "p95": 0.05,
+    "maxObserve": 0.099
+   },
+   "pallidum-droit": {
+    "points": 6650,
+    "moyenne": 0.01,
+    "p95": 0.032,
+    "maxObserve": 0.058
+   },
+   "pallidum-gauche": {
+    "points": 6612,
+    "moyenne": 0.009,
+    "p95": 0.031,
+    "maxObserve": 0.06
+   },
+   "putamen-droit": {
+    "points": 5510,
+    "moyenne": 0.016,
+    "p95": 0.05,
+    "maxObserve": 0.11
+   },
+   "putamen-gauche": {
+    "points": 5663,
+    "moyenne": 0.016,
+    "p95": 0.05,
+    "maxObserve": 0.098
+   },
+   "quatrieme-ventricule": {
+    "points": 5448,
+    "moyenne": 0.01,
+    "p95": 0.036,
+    "maxObserve": 0.07
+   },
+   "thalamus-droit": {
+    "points": 5314,
+    "moyenne": 0.015,
+    "p95": 0.047,
+    "maxObserve": 0.114
+   },
+   "thalamus-gauche": {
+    "points": 5439,
+    "moyenne": 0.016,
+    "p95": 0.051,
+    "maxObserve": 0.104
+   },
+   "troisieme-ventricule": {
+    "points": 4674,
+    "moyenne": 0.007,
+    "p95": 0.027,
+    "maxObserve": 0.053
+   },
+   "tronc-cerebral": {
+    "points": 5657,
+    "moyenne": 0.077,
+    "p95": 0.245,
+    "maxObserve": 0.737
+   },
+   "ventricule-lateral-droit": {
+    "points": 5956,
+    "moyenne": 0.034,
+    "p95": 0.105,
+    "maxObserve": 0.218
+   },
+   "ventricule-lateral-gauche": {
+    "points": 5610,
+    "moyenne": 0.033,
+    "p95": 0.097,
+    "maxObserve": 0.213
+   }
+  },
+  "validation": {
+   "erreurs": 0,
+   "avertissements": 0,
+   "messages": [
+    "2 UNSUPPORTED_EXTENSION",
+    "2 UNUSED_OBJECT"
+   ]
+  }
+ }
+]
