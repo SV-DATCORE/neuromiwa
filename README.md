@@ -10,6 +10,8 @@
 
 Plateforme web immersive de SV DATCORE : on descend du cerveau entier jusqu'à la synapse, et aux étages clés un miroir montre l'équivalent dans la machine, avec ce qui se ressemble et ce qui diffère.
 
+**Voir le site** : [neuromiwa.vercel.app](https://neuromiwa.vercel.app)
+
 ## Où en est le projet
 
 | Étape | Résultat |
