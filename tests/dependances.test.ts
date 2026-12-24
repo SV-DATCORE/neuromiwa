@@ -8,7 +8,8 @@ const PERMIS: Readonly<Record<string, readonly string[]>> = {
   'packages/engine': ['three'],
   'packages/content': ['zod'],
   'packages/ui': ['react'],
-  'packages/scenes': ['three', '@neuromiwa/engine'],
+  'packages/sim': [],
+  'packages/scenes': ['three', '@neuromiwa/engine', '@neuromiwa/sim'],
   'apps/web': ['next', 'react', '@neuromiwa/content', '@neuromiwa/engine', '@neuromiwa/scenes', '@neuromiwa/ui'],
 };
 const IMPORT = /(?:from\s+|import\s*\(?\s*)['"]([^'"]+)['"]/g;

@@ -1,8 +1,8 @@
 // Les 23 pièces : matières, mise en avant d'une structure, reste du cerveau en transparence.
 import {
-  Box3, Mesh, MeshBasicNodeMaterial, MeshPhysicalNodeMaterial, type Group, type Intersection, type Node, type NodeMaterial, type Raycaster, type UniformNode,
+  Box3, Color, Mesh, MeshBasicNodeMaterial, MeshPhysicalNodeMaterial, Vector3, type Group, type Intersection, type NodeMaterial, type Object3D, type Raycaster,
 } from 'three/webgpu';
-import { color, float, normalView, positionViewDirection, positionWorld, uniform, vertexColor } from 'three/tsl';
+import { float, normalView, positionViewDirection, positionWorld, uniform, vertexColor } from 'three/tsl';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import type { Contexte } from '@neuromiwa/engine';
@@ -22,8 +22,12 @@ interface Piece {
   readonly externe: boolean;
   readonly maille: Mesh;
   readonly matiere: NodeMaterial;
-  readonly eclat: UniformNode<'float', number>;
 }
+// Ce qui change d'une pièce à l'autre. Tout le reste est commun : une seule matière par famille, donc un seul programme
+// graphique au lieu de vingt-trois. Sur l'A16, les préparer un par un faisait saccader la tête pendant près de quatre secondes.
+interface Reglage { readonly couleur: Color; readonly coin: Vector3; readonly etendue: number; readonly eclat: number }
+type Reglages = Map<Object3D | null, Reglage>;
+const NEUTRE: Reglage = { couleur: new Color('#fff'), coin: new Vector3(), etendue: 1, eclat: 0 };
 export interface Pieces {
   readonly triangles: number;
   readonly isoler: (id: string | null) => void;
@@ -33,24 +37,31 @@ export interface Pieces {
   readonly liberer: () => void;
 }
 
-function peau(couleur: string, decor: Decor): NodeMaterial {
+// Ces valeurs sont relues pour chaque pièce, juste avant de la dessiner.
+const couleurDe = (reglages: Reglages) => uniform(new Color()).onObjectUpdate(({ object }, soi) => { soi.value.copy((reglages.get(object) ?? NEUTRE).couleur); });
+
+function peau(reglages: Reglages, decor: Decor): NodeMaterial {
   const matiere = new MeshPhysicalNodeMaterial({ fog: false, roughness: 0.44, clearcoat: 0.4, clearcoatRoughness: 0.35 });
   const plis = vertexColor().r; // les creux restent sombres : l'onde dessine les plis
   const onde = decor.ondes.force(positionWorld);
   // Sous l'onde, le rose s'efface : sinon le bleu vire au mauve.
-  matiere.colorNode = decor.chairDuBord(vertexColor().rgb.mul(color(couleur))).mul(onde.mul(OMBRE_ONDE).oneMinus());
+  matiere.colorNode = decor.chairDuBord(vertexColor().rgb.mul(couleurDe(reglages))).mul(onde.mul(OMBRE_ONDE).oneMinus());
   matiere.maskNode = decor.devant;
   matiere.emissiveNode = decor.lueurDuBord.add(COULEUR_ONDE.mul(onde.mul(plis).mul(plis).mul(FORCE_ONDE)));
   return matiere;
 }
 
-function interne(couleur: string, eclat: Node<'float'>, { temps, vivant }: Contexte, boite: Box3, decor: Decor): NodeMaterial {
-  const matiere = new MeshPhysicalNodeMaterial({ color: couleur, roughness: 0.4, clearcoat: 0.45, clearcoatRoughness: 0.3 });
+function interne(reglages: Reglages, { temps, vivant }: Contexte, decor: Decor): NodeMaterial {
+  const matiere = new MeshPhysicalNodeMaterial({ roughness: 0.4, clearcoat: 0.45, clearcoatRoughness: 0.3 });
+  const couleur = couleurDe(reglages);
+  const eclat = uniform(0).onObjectUpdate(({ object }) => (reglages.get(object) ?? NEUTRE).eclat);
+  const etendue = uniform(1).onObjectUpdate(({ object }) => (reglages.get(object) ?? NEUTRE).etendue);
+  const coin = uniform(new Vector3()).onObjectUpdate(({ object }, soi) => { soi.value.copy((reglages.get(object) ?? NEUTRE).coin); });
+  matiere.colorNode = couleur;
   matiere.maskNode = decor.chair;
-  const etendue = boite.max.distanceTo(boite.min);
   const course = temps.div(PASSAGE_S).fract().mul(1.7).sub(0.1).mul(etendue);
-  const onde = profil(positionWorld.distance(uniform(boite.min.clone())).sub(course), etendue * 0.04, etendue * 0.12).mul(vivant);
-  matiere.emissiveNode = COULEUR_ONDE.mul(onde.mul(3)).add(color(couleur)).mul(eclat);
+  const onde = profil(positionWorld.distance(coin).sub(course), etendue.mul(0.04), etendue.mul(0.12)).mul(vivant);
+  matiere.emissiveNode = COULEUR_ONDE.mul(onde.mul(3)).add(couleur).mul(eclat);
   return matiere;
 }
 
@@ -63,17 +74,31 @@ function contour(decor: Decor): NodeMaterial {
   return matiere;
 }
 
-function preparer(racine: Group, decor: Decor, contexte: Contexte): readonly Piece[] {
+function preparer(racine: Group, decor: Decor, contexte: Contexte, reglages: Reglages): readonly Piece[] {
+  const matieres = { externe: peau(reglages, decor), interne: interne(reglages, contexte, decor) };
   return LISTE.map(({ id, famille, couleur }) => {
     const objet = racine.getObjectByName(id);
     const maille = objet instanceof Mesh ? objet : objet?.children.find((x): x is Mesh => x instanceof Mesh);
     if (!maille) throw new Error(`Pièce absente du modèle : ${id}`);
-    const eclat = uniform(0);
-    const matiere = famille === 'externe' ? peau(couleur, decor) : interne(couleur, eclat, contexte, new Box3().setFromObject(maille), decor);
+    const boite = new Box3().setFromObject(maille);
+    reglages.set(maille, { couleur: new Color(couleur), coin: boite.min, etendue: boite.max.distanceTo(boite.min), eclat: 0 });
+    const matiere = matieres[famille === 'externe' ? 'externe' : 'interne'];
     maille.material = matiere;
     maille.userData.piece = id;
-    return { id, externe: famille === 'externe', maille, matiere, eclat };
+    return { id, externe: famille === 'externe', maille, matiere };
   });
+}
+
+// Une pièce de taille nulle, donc invisible, porte le contour dès le chargement : il est préparé avec le reste, et le
+// premier choix d'une structure ne bloque plus l'image (200 ms sur l'A16). Elle se retire après la première image.
+function temoin(pieces: readonly Piece[], fantome: NodeMaterial): Mesh {
+  const externe = pieces.find((p) => p.externe);
+  if (!externe) throw new Error('Aucune pièce externe dans le modèle');
+  const maille = new Mesh(externe.maille.geometry, fantome);
+  maille.scale.setScalar(0);
+  maille.frustumCulled = false;
+  maille.onAfterRender = () => { maille.visible = false; };
+  return maille;
 }
 
 export async function chargerPieces(contexte: Contexte, decor: Decor): Promise<Pieces> {
@@ -82,8 +107,11 @@ export async function chargerPieces(contexte: Contexte, decor: Decor): Promise<P
   const { scene: racine } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(fichier);
   scene.add(racine);
   racine.updateMatrixWorld(true);
-  const pieces = preparer(racine, decor, contexte);
+  const reglages: Reglages = new Map();
+  const pieces = preparer(racine, decor, contexte, reglages);
   const fantome = contour(decor);
+  const essai = temoin(pieces, fantome);
+  scene.add(essai);
 
   let choix: string | null = null;
   let fond = false;
@@ -93,7 +121,7 @@ export async function chargerPieces(contexte: Contexte, decor: Decor): Promise<P
     p.maille.visible = choix === null ? !(p.externe && fond) : choisie || p.externe;
     p.maille.material = enContour ? fantome : p.matiere;
     p.maille.renderOrder = enContour ? ORDRE_FANTOME : 0;
-    p.eclat.value = choisie ? ECLAT_CHOISI : 0;
+    reglages.set(p.maille, { ...(reglages.get(p.maille) ?? NEUTRE), eclat: choisie ? ECLAT_CHOISI : 0 });
   }); };
 
   return {
@@ -120,6 +148,7 @@ export async function chargerPieces(contexte: Contexte, decor: Decor): Promise<P
     boite: (id) => new Box3().setFromObject(pieces.find((p) => p.id === id)?.maille ?? racine),
     liberer: () => {
       racine.removeFromParent();
+      essai.removeFromParent();
       fantome.dispose();
       pieces.forEach((p) => { p.maille.geometry.dispose(); p.matiere.dispose(); });
     },

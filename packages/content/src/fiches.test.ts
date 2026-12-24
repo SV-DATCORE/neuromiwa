@@ -9,7 +9,7 @@ const avec = (changement: object): unknown => [{ ...premiere, ...changement }];
 const publiee = (f: Fiche): unknown => ({ ...f, textes: Object.fromEntries(Object.entries(f.textes).map(([l, t]) => [l, { ...t, statut: 'publie', relecture }])) });
 
 describe('fiches du site', () => {
-  it('sont toutes valides', () => { expect(lireFiches(donnees)).toHaveLength(13); });
+  it('sont toutes valides', () => { expect(lireFiches(donnees)).toHaveLength(18); });
   it.each(LANGUES)('donnent un nom et une phrase par côté en « %s »', (langue) => {
     const [g, d] = cartesPour(['hemisphere-gauche', 'hemisphere-droit'], langue, 'preversion');
     expect(g?.nom).not.toBe(d?.nom);

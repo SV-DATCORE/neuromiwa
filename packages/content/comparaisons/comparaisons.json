@@ -140,5 +140,41 @@
         "revisionTraduite": 2
       }
     }
+  },
+  {
+    "id": "impulsion",
+    "analogie": "A13",
+    "verdict": "ressemblance-partielle",
+    "revision": 1,
+    "sources": [
+      "S16",
+      "S67",
+      "S108"
+    ],
+    "textes": {
+      "fr": {
+        "cerveau": "Impulsion",
+        "machine": "Valeur d’activation",
+        "rapproche": "Toutes deux transmettent un résultat aux neurones suivants.",
+        "casse": "L’impulsion est un événement bref, presque toujours de même force, dont l’instant peut compter. L’activation est un simple nombre, recalculé à chaque passage.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "cerveau": "Enpilsyon",
+        "machine": "Valè aktivasyon",
+        "rapproche": "Toulède pase yon rezilta bay pwochen newòn yo.",
+        "casse": "Enpilsyon an se yon evènman kout, prèske toujou menm fòs, epi moman l ka konte. Aktivasyon an se yon senp chif yo rekalkile chak fwa.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "cerveau": "Impulse",
+        "machine": "Activation value",
+        "rapproche": "Both pass a result on to the next neurons.",
+        "casse": "An impulse is a brief event, almost always the same strength, and its timing can matter. An activation is just a number, recalculated on every pass.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
   }
 ]

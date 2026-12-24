@@ -469,5 +469,145 @@
         "revisionTraduite": 2
       }
     }
+  },
+  {
+    "id": "corps-cellulaire",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S80",
+      "S108"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Corps cellulaire",
+        "phrase": "Il contient le noyau et réunit les signaux venus des dendrites. S’ils suffisent, une impulsion part dans l’axone.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Kò selil la",
+        "phrase": "Li gen nwayo a ladan l epi li rasanble siyal dandrit yo. Si yo sifi, yon enpilsyon pati nan aksòn nan.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": "Cell body",
+        "phrase": "It contains the nucleus and gathers signals from the dendrites. If they are strong enough, an impulse travels down the axon.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "dendrites",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S80",
+      "S111"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Dendrites",
+        "phrase": "Ces branches reçoivent les signaux d’autres neurones et les conduisent vers le corps cellulaire.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Dandrit yo",
+        "phrase": "Branch sa yo resevwa siyal lòt newòn epi yo mennen yo nan kò selil la.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": "Dendrites",
+        "phrase": "These branches receive signals from other neurons and carry them toward the cell body.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "epines",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S112"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Épines dendritiques",
+        "phrase": "Ces petites excroissances des dendrites reçoivent la plupart des contacts qui stimulent le neurone.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Pikan dandrit yo",
+        "phrase": "Ti boul sa yo sou dandrit yo resevwa pifò kontak ki estimile newòn nan.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": "Dendritic spines",
+        "phrase": "These tiny bumps on the dendrites receive most of the contacts that excite the neuron.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "axone",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S28",
+      "S108",
+      "S109"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Axone",
+        "phrase": "Ce prolongement conduit l’impulsion vers d’autres cellules. Dans des axones humains du cortex, elle parcourt environ 0,85 mètre par seconde.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Aksòn",
+        "phrase": "Pwolonjman sa a mennen enpilsyon an nan lòt selil. Nan aksòn kòtèks moun, li fè anviwon 0,85 mèt pa segonn.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": "Axon",
+        "phrase": "This extension carries the impulse to other cells. In human cortical axons, it travels at about 0.85 meters per second.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "gaine",
+    "niveau": "decouverte",
+    "revision": 1,
+    "sources": [
+      "S80",
+      "S110"
+    ],
+    "textes": {
+      "fr": {
+        "nom": "Gaine de myéline",
+        "phrase": "Cette enveloppe isolante recouvre certains axones par segments. Elle aide l’impulsion à avancer plus vite.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "nom": "Gèn myelin",
+        "phrase": "Anvlòp izolan sa a kouvri kèk aksòn pa moso. Li ede enpilsyon an vanse pi vit.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "nom": "Myelin sheath",
+        "phrase": "This insulating wrap covers some axons in segments. It helps the impulse travel faster.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
   }
 ]

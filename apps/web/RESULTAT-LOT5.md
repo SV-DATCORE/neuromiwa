@@ -1,6 +1,6 @@
 # Lot 5 : démo A
 
-**23/12/2026. Construit et contrôlé sur ordinateur.** Il reste une mesure sur le vrai Galaxy A16 pour le clore.
+**23/12/2026. Réussi.** Contrôlé sur ordinateur, puis [mesuré sur le vrai Galaxy A16](../../tests/telephone/RESULTAT.md) : 59 images par seconde avec les ondes, 59,6 avec le miroir ouvert.
 
 ![Entrée](preuves/lot5-entree.jpg)
 ![Miroir et cartes](preuves/lot5-miroir.jpg)
@@ -46,8 +46,7 @@ Le sixième, une ligne décalée par le clavier, ne s'est pas reproduit dans Chr
 
 ## Ce qui n'est pas prouvé
 
-- La fluidité des ondes et du miroir sur le vrai Galaxy A16 : la dernière mesure date d'avant.
 - L'onde de l'entrée n'est contrôlée que par le calcul, pas par la mesure des flashs à l'écran.
 - Tous les textes sont des brouillons. Seul Chrome a été essayé.
 
-Sur téléphone, la carte de comparaison couvre le bas de l'écran, et la fermer ferme aussi le miroir.
+Sur téléphone, les cartes ne s'ouvrent plus d'elles-mêmes : chaque élément porte une icône d'information, des deux côtés du miroir. Fermer la carte laisse le miroir ouvert.

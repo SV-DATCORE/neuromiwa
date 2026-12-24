@@ -1,6 +1,6 @@
 # Bibliothèque
 
-107 sources sur le cerveau et l'IA. Les fiches du site les citent par leur numéro.
+113 sources sur le cerveau et l'IA. Les fiches du site les citent par leur numéro.
 
 Ce fichier est fabriqué à partir de `packages/content/sources/sources.json` : ne pas le modifier à la main. Pour le refaire : `node packages/content/scripts/bibliotheque.mjs`.
 
@@ -59,7 +59,7 @@ Chaque ligne dit ce qui a vraiment été lu. « Résumé lu » veut dire que l'a
 - **S60.** [Neuroanatomy, Brainstem](https://pubmed.ncbi.nlm.nih.gov/31335017/). Basinger, Hogg, 2023, StatPearls Publishing. Fiche pour soignants : le tronc cérébral. (étudiant, anglais, résumé lu)
 - **S106.** [Neuroanatomy, Cranial Meninges](https://pubmed.ncbi.nlm.nih.gov/30969704/). Ghannam, Al Kharazi, 2023, StatPearls Publishing. Fiche pour soignants : les trois membranes du cerveau, de la dure-mère à la pie-mère. (étudiant, anglais, résumé lu)
 
-## Articles : le cerveau (43)
+## Articles : le cerveau (48)
 
 - **S1.** [Equal numbers of neuronal and nonneuronal cells make the human brain an isometrically scaled‐up primate brain](https://doi.org/10.1002/cne.21974). Azevedo et al., 2009, Journal of Comparative Neurology. Compte les neurones du cerveau humain : environ 86 milliards. *Quatre cerveaux d'hommes seulement.* (étudiant, anglais, résumé lu)
 - **S2.** [A petavoxel fragment of human cerebral cortex reconstructed at nanoscale resolution](https://doi.org/10.1126/science.adk4858). Shapson-Coe et al., 2024, Science. Reconstruit un millimètre cube de cortex humain : 57 000 cellules, 150 millions de synapses. *Tissu prélevé lors d'une opération de l'épilepsie.* (étudiant, anglais, résumé lu)
@@ -104,8 +104,13 @@ Chaque ligne dit ce qui a vraiment été lu. « Résumé lu » veut dire que l'a
 - **S103.** [A theory of cerebellar cortex](https://doi.org/10.1113/jphysiol.1969.sp008820). Marr, 1969, The Journal of Physiology. Première théorie de l'apprentissage par le cervelet. *Article de 1969.* (expert, anglais, résumé lu)
 - **S105.** [Optical coherence tomography of cranial dura mater: Microstructural visualization in vivo](https://doi.org/10.1016/j.clineuro.2020.106370). Hartmann et al., 2021, Clinical Neurology and Neurosurgery. Mesure l'épaisseur de la dure-mère pendant des opérations : 0,216 mm en moyenne. *Vingt patients opérés.* (expert, anglais, résumé lu)
 - **S107.** [Structural analysis of the frontal and parietal bones of the human skull](https://doi.org/10.1016/j.jmbbm.2018.10.035). Alexander et al., 2019, Journal of the Mechanical Behavior of Biomedical Materials. Distingue par la mesure les trois couches de l'os du crâne : table externe, diploé, table interne. *Quatre crânes adultes.* (expert, anglais, résumé lu)
+- **S108.** [A quantitative description of membrane current and its application to conduction and excitation in nerve](https://doi.org/10.1113/jphysiol.1952.sp004764). Hodgkin, Huxley, 1952, The Journal of Physiology. Donne les équations de l'impulsion nerveuse, utilisées ici pour le neurone animé. *Établies sur l'axone géant du calmar.* (expert, anglais, notice lue)
+- **S109.** [Human pyramidal to interneuron synapses are mediated by multi-vesicular release and multiple docked vesicles](https://doi.org/10.7554/eLife.18167). Molnár et al., 2016, eLife. Étude d'où vient le neurone humain montré sur le site (NeuroMorpho.Org, numéro 107146). *Neurone relevé sur une tranche de tissu : son axone est incomplet.* (expert, anglais, résumé lu)
+- **S110.** [Distinct Profiles of Myelin Distribution Along Single Axons of Pyramidal Neurons in the Neocortex](https://doi.org/10.1126/science.1249766). Tomassy et al., 2014, Science. Montre que la myéline alterne parfois avec de longs tronçons nus le long d'un même axone. *Chez la souris.* (expert, anglais, résumé lu)
+- **S112.** [Age-Based Comparison of Human Dendritic Spine Structure Using Complete Three-Dimensional Reconstructions](https://doi.org/10.1093/cercor/bhs154). Benavides-Piccione et al., 2013, Cerebral Cortex. Reconstruit en trois dimensions plus de 8 900 épines dendritiques humaines. *Deux hommes seulement, de 40 et 85 ans.* (expert, anglais, résumé lu)
+- **S113.** [Accelerating the continuous community sharing of digital neuromorphology data](https://doi.org/10.1096/fba.2024-00048). Tecuatl, Ljungquist, Ascoli, 2024, FASEB BioAdvances. Présente NeuroMorpho.Org, la collection publique de neurones reconstruits d'où vient le nôtre. (expert, anglais, résumé lu)
 
-## Articles : cerveau et IA comparés (28)
+## Articles : cerveau et IA comparés (29)
 
 - **S3.** [Single cortical neurons as deep artificial neural networks](https://doi.org/10.1016/j.neuron.2021.07.002). Beniaguev et al., 2021, Neuron. Imite un neurone pyramidal détaillé avec un réseau de 5 à 8 couches. *C'est un modèle du neurone qui est imité, pas un neurone vivant.* (expert, anglais, résumé lu)
 - **S4.** [A Neural Substrate of Prediction and Reward](https://doi.org/10.1126/science.275.5306.1593). Schultz et al., 1997, Science. Relie la dopamine à l'erreur de prédiction de la récompense. (étudiant, anglais, résumé lu)
@@ -135,6 +140,7 @@ Chaque ligne dit ce qui a vraiment été lu. « Résumé lu » veut dire que l'a
 - **S76.** [From Observation to Intervention: Memory in Brains and Large Language Models](https://arxiv.org/abs/2608.12377). Salehjahromi et al., 2026, arXiv. Compare la mémoire du cerveau et celle des modèles de langage. *Prépublication.* (expert, anglais, résumé lu)
 - **S77.** [Advancing NeuroAI through developmental alignment](https://doi.org/10.1016/j.neuron.2026.07.003). Ayzenberg et al., 2026, Neuron. Propose de s'inspirer du développement de l'enfant pour l'IA. *Point de vue d'auteurs.* (expert, anglais, résumé lu)
 - **S78.** [Prediction, syntax and semantic grounding in the brain and large language models](https://doi.org/10.1038/s41598-026-41532-0). Kölbl et al., 2026, Scientific Reports. Suit la prédiction des mots dans le cerveau et dans un modèle de langage. *29 participants.* (expert, anglais, résumé lu)
+- **S111.** [Dendritic action potentials and computation in human layer 2/3 cortical neurons](https://doi.org/10.1126/science.aax6239). Gidon et al., 2020, Science. Découvre des impulsions propres aux dendrites humaines, capables de trier des entrées comme le ferait un réseau à plusieurs couches. *Sur tissu étudié hors du corps.* (expert, anglais, résumé lu)
 
 ## Articles : l'IA (4)
 

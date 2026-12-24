@@ -37,7 +37,7 @@ export function creerMachine(proximite: Proximite, { onde, cote, immersion }: Ou
   matierePoints.positionNode = place;
   matierePoints.scaleNode = eclat.mul(0.0016).add(0.0021).min(cameraPosition.distance(place).mul(TAILLE_MAX));
   matierePoints.colorNode = vec3(0.16, 0.52, 0.86).add(COULEUR_ONDE.mul(eclat).mul(1.4)).mul(presence(place));
-  matierePoints.opacityNode = smoothstep(0.5, 0.18, uv().sub(0.5).length());
+  matierePoints.opacityNode = smoothstep(0.18, 0.5, uv().sub(0.5).length()).oneMinus();
   matierePoints.maskNode = cote;
   const points = new Sprite(matierePoints);
   points.count = noeuds.length;

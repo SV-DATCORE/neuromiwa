@@ -55,6 +55,18 @@ button:hover, .bouton:hover { border-color: var(--trait-vif); }
 .miroir input:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--accent); outline-offset: 2px; }
 .miroir input:focus-visible::-moz-range-thumb { outline: 3px solid var(--accent); outline-offset: 2px; }
 
+/* Les icônes d'information, sur téléphone. Leur place est écrite sur chaque bouton : le centre de l'icône tombe sur l'élément. */
+.reperes { position: absolute; inset: 0; z-index: 1; overflow: clip; pointer-events: none; }
+.repere { --teinte: var(--accent); position: absolute; top: -22px; left: 0; visibility: hidden; display: grid; justify-items: center; align-content: start; gap: 1px; width: max-content; min-width: 44px; max-width: 92px; min-height: 44px; padding: 7px 0 0; border: 0; border-radius: 22px; background: none; color: #fff; font-size: .8rem; font-weight: 650; line-height: 1.12; text-align: center; text-wrap: balance; text-shadow: 0 0 3px #000, 0 1px 5px #000, 0 0 10px #000; pointer-events: auto; touch-action: none; }
+.repere[data-face="machine"] { --teinte: var(--froid); }
+.repere svg { display: block; border-radius: 50%; box-shadow: 0 2px 10px #000a; animation: paraitre .35s ease-out; }
+.repere circle { fill: var(--teinte); stroke: #fff; stroke-width: 2; }
+.repere path { fill: none; stroke: #16080a; stroke-width: 3; stroke-linecap: round; }
+.repere:focus-visible { outline: none; }
+.repere:focus-visible svg { outline: 3px solid #fff; outline-offset: 3px; }
+@keyframes paraitre { from { opacity: 0; transform: scale(.5); } }
+@media (prefers-reduced-motion: reduce) { .repere svg { animation: none; } }
+
 .liste { display: none; position: absolute; right: 16px; top: 80px; bottom: 16px; z-index: 3; width: min(300px, calc(100vw - 32px)); overflow-y: auto; padding: 8px; border: 1px solid var(--trait); border-radius: 18px; background: var(--plein); }
 .liste[data-ouverte="true"] { display: block; }
 .liste ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }

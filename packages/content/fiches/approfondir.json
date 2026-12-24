@@ -447,5 +447,172 @@
         "revisionTraduite": 2
       }
     }
+  },
+  {
+    "id": "corps-cellulaire",
+    "revision": 1,
+    "sources": [
+      "S80",
+      "S108"
+    ],
+    "ia": {
+      "verdict": "ressemblance-partielle",
+      "sources": [
+        "S3",
+        "S22",
+        "S67"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Chaque entrée modifie un peu la tension électrique de la membrane. Des entrées rapprochées s’additionnent ; trop espacées, elles s’effacent. Au-delà d’un seuil, une impulsion brève part, toujours presque aussi forte. Ici, elle est calculée avec les équations publiées en 1952 par Alan Hodgkin et Andrew Huxley, établies sur l’axone géant du calmar. Un neurone du cortex possède d’autres canaux : l’image montre le principe, et non une mesure.",
+        "ia": "Un neurone artificiel multiplie chaque entrée par un poids, additionne le tout, puis calcule une valeur de sortie. Les deux partagent donc l’idée de somme. Limite de l’analogie : le neurone biologique additionne aussi dans le temps et répond par des impulsions. Pour imiter le modèle détaillé d’un seul neurone, une équipe a utilisé un réseau de 5 à 8 couches ; une autre y parvient avec un modèle bien plus compact.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Chak siyal ki antre chanje tansyon elektrik manbràn nan yon ti kras. Lè yo rapwoche, yo adisyone; lè yo twò lwen youn ak lòt, yo efase. Depi yo depase yon limit, yon ti enpilsyon pati, prèske toujou menm fòs. Isit la, nou kalkile l ak ekwasyon Alan Hodgkin ak Andrew Huxley te pibliye an 1952, sou gwo aksòn kalma a. Yon newòn kòtèks gen lòt kanal: imaj la montre prensip la, se pa yon mezi.",
+        "ia": "Yon newòn atifisyèl miltipliye chak antre ak yon pwa, li adisyone tout, epi li kalkile yon valè. Toulède pataje lide adisyon an. Limit konparezon an: newòn byolojik la adisyone nan tan tou, epi li reponn ak enpilsyon. Pou imite modèl detaye yon sèl newòn, yon ekip te sèvi ak yon rezo 5 a 8 kouch; yon lòt rive fè l ak yon modèl ki pi piti anpil.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "Each input slightly changes the voltage across the membrane. Inputs that arrive close together add up; inputs that are too far apart fade away. Past a threshold, a brief impulse fires, always at nearly the same strength. Here, it is calculated with the equations Alan Hodgkin and Andrew Huxley published in 1952, based on the squid giant axon. A cortical neuron has other channels: the image shows the principle, not a measurement.",
+        "ia": "An artificial neuron multiplies each input by a weight, adds everything up, and then calculates an output value. So both share the idea of a sum. Limits of the analogy: a biological neuron also adds up inputs over time and responds with impulses. To imitate a detailed model of a single neuron, one team used a network of 5 to 8 layers; another managed it with a far more compact model.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "dendrites",
+    "revision": 1,
+    "sources": [
+      "S80",
+      "S111"
+    ],
+    "ia": {
+      "verdict": "ressemblance-partielle",
+      "sources": [
+        "S111"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Les dendrites ne sont pas de simples fils. En 2020, une équipe a enregistré, sur du tissu conservé hors du corps, des dendrites humaines des couches 2 et 3 du cortex, celles dont provient ce neurone. Elle y a découvert des impulsions portées par le calcium, maximales pour une stimulation juste au seuil et plus faibles au-delà. Ces dendrites peuvent ainsi effectuer un tri que l’on croyait réservé à un réseau de plusieurs couches.",
+        "ia": "Un neurone artificiel simple n’a pas de dendrites : toutes ses entrées arrivent au même point. Certains tris, comme le « ou exclusif », lui sont impossibles et demandent plusieurs couches. Les dendrites humaines suggèrent qu’un seul neurone biologique pourrait s’en charger. Limite de l’analogie : ce résultat vient de tissus étudiés hors du corps ; il ne dit pas comment le cerveau s’en sert.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Dandrit yo pa senp fil. An 2020, yon ekip te anrejistre dandrit moun, nan tisi ki te andeyò kò a, nan kouch 2 ak 3 kòtèks la, kote newòn sa a soti. Yo te jwenn enpilsyon kalsyòm ki pi fò lè estimilasyon an fèk rive nan limit la, epi ki pi fèb lè l depase l. Konsa, dandrit sa yo ka fè yon triyaj moun te kwè sèl yon rezo plizyè kouch te ka fè.",
+        "ia": "Yon newòn atifisyèl senp pa gen dandrit: tout antre yo rive nan menm pwen an. Gen triyaj li pa ka fè, tankou « ou esklizif », ki mande plizyè kouch. Dandrit moun yo fè panse yon sèl newòn byolojik ta ka fè sa. Limit konparezon an: rezilta sa a soti nan tisi yo etidye andeyò kò a; li pa di kijan sèvo a sèvi ak sa.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "Dendrites are not simple wires. In 2020, a team recorded human dendrites in tissue kept outside the body, from layers 2 and 3 of the cortex, where this neuron comes from. They discovered calcium-driven impulses that peak when stimulation just reaches the threshold and weaken beyond it. This lets the dendrites perform a kind of sorting that was thought to require a network with several layers.",
+        "ia": "A simple artificial neuron has no dendrites: all its inputs arrive at the same point. Some kinds of sorting, such as “exclusive or,” are impossible for it and require several layers. Human dendrites suggest that a single biological neuron could handle them. Limits of the analogy: this result comes from tissue studied outside the body; it does not tell us how the brain uses it.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "epines",
+    "revision": 1,
+    "sources": [
+      "S112"
+    ],
+    "ia": {
+      "verdict": "ressemblance-partielle",
+      "sources": [
+        "S17",
+        "S112"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Dans le cortex, la plupart des synapses excitatrices se forment sur les épines. En 2013, une équipe a reconstruit en trois dimensions plus de 8 900 épines humaines, chez deux hommes de 40 et 85 ans. Elles étaient nettement moins denses chez le plus âgé ; deux personnes ne suffisent pas pour en tirer une règle. Sur cette image, les épines sont dessinées : leur place, leur taille et leur nombre sont fictifs.",
+        "ia": "Dans un réseau artificiel, un poids règle l’influence de chaque entrée. La forme d’une épine pourrait jouer un rôle voisin : des travaux récents la relient à la force du contact. Limite de l’analogie : une épine est une structure vivante, qui peut changer ou disparaître ; un poids est un nombre, généralement fixe pendant l’utilisation.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Nan kòtèks la, pifò sinaps ki eksite newòn yo fòme sou pikan yo. An 2013, yon ekip te rekonstwi plis pase 8 900 pikan moun an twa dimansyon, sou de gason ki te gen 40 ak 85 an. Te gen mwens pikan sou pi gran an; de moun pa sifi pou fè yon règ. Nan imaj sa a, pikan yo desine: plas yo, gwosè yo ak kantite yo pa reyèl.",
+        "ia": "Nan yon rezo atifisyèl, yon pwa regle enfliyans chak antre. Fòm yon pikan ta ka jwe yon wòl ki sanble: gen travay ki konekte l ak fòs kontak la. Limit konparezon an: yon pikan se yon estrikti vivan ki ka chanje oswa disparèt; yon pwa se yon chif ki, anjeneral, pa chanje pandan itilizasyon an.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "In the cortex, most excitatory synapses form on spines. In 2013, a team reconstructed more than 8,900 human spines in three dimensions, from two men aged 40 and 85. The spines were clearly less dense in the older man; two people are not enough to draw a general rule. In this image, the spines are drawn in: their position, size, and number are not real data.",
+        "ia": "In an artificial network, a weight sets the influence of each input. The shape of a spine could play a similar role: research links it to the strength of the contact. Limits of the analogy: a spine is a living structure that can change or disappear; a weight is a number that usually stays fixed during use.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "axone",
+    "revision": 1,
+    "sources": [
+      "S28",
+      "S108",
+      "S109"
+    ],
+    "ia": {
+      "verdict": "ressemblance-partielle",
+      "sources": [
+        "S16",
+        "S67"
+      ]
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "L’impulsion ne s’écoule pas comme le courant dans un fil de cuivre : la membrane la régénère de proche en proche. C’est ce que décrivent les équations de Hodgkin et Huxley, publiées en 1952. Ici, elle avance 1 000 fois plus lentement que dans la réalité. L’axone affiché est incomplet : seule la partie conservée dans la tranche de tissu a pu être relevée.",
+        "ia": "La sortie d’un neurone artificiel est un nombre, transmis à la couche suivante. L’axone transmet lui aussi un résultat. Limite de l’analogie : l’impulsion est un événement bref, et son instant peut porter de l’information, comme on l’a montré dans les nerfs du toucher chez l’humain. Dans la plupart des réseaux artificiels, seule la valeur du nombre compte.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Enpilsyon an pa koule tankou kouran nan yon fil kwiv: manbràn nan refè l pwen pa pwen. Se sa ekwasyon Hodgkin ak Huxley yo, ki te pibliye an 1952, dekri. Isit la, li vanse 1 000 fwa pi dousman pase nan reyalite a. Aksòn w ap gade a pa konplè: yo te ka trase sèlman pati ki te rete nan tranch tisi a.",
+        "ia": "Sòti yon newòn atifisyèl se yon chif ki pase nan pwochen kouch la. Aksòn nan transmèt yon rezilta tou. Limit konparezon an: enpilsyon an se yon evènman ki kout, epi moman li rive a ka pote enfòmasyon, jan yo montre l nan nè touche moun. Nan pifò rezo atifisyèl, se sèl valè chif la ki konte.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "The impulse does not flow like current in a copper wire: the membrane regenerates it point by point. This is what the Hodgkin and Huxley equations, published in 1952, describe. Here, it moves 1,000 times slower than in reality. The axon shown is incomplete: only the part preserved in the tissue slice could be traced.",
+        "ia": "The output of an artificial neuron is a number passed to the next layer. The axon also passes on a result. Limits of the analogy: an impulse is a brief event, and its timing can carry information, as shown in human touch nerves. In most artificial networks, only the value of the number matters.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
+  },
+  {
+    "id": "gaine",
+    "revision": 1,
+    "sources": [
+      "S80",
+      "S110"
+    ],
+    "ia": {
+      "verdict": "sans-equivalent",
+      "sources": []
+    },
+    "textes": {
+      "fr": {
+        "savoirPlus": "Entre deux segments, une courte interruption laisse la membrane à nu : l’impulsion s’y régénère. En 2014, des chercheurs ont suivi des axones de neurones pyramidaux dans le cortex de la souris. Dans les couches superficielles, certains alternaient segments gainés et longs tronçons nus. Sur cette image, la gaine est dessinée : le relevé de ce neurone n’indique pas où elle se trouvait.",
+        "ia": "Un réseau artificiel n’a pas de gaine : sa vitesse dépend de la machine qui l’exécute, et un ordinateur plus rapide donne le même résultat. Dans un cerveau, la vitesse fixe le moment où les signaux se rejoignent. Elle peut donc changer ce que le neurone suivant additionne.",
+        "statut": "brouillon"
+      },
+      "ht": {
+        "savoirPlus": "Ant de moso, gen yon ti espas kote manbràn nan toutouni: se la enpilsyon an refè l. An 2014, chèchè yo te swiv aksòn newòn piramidal nan kòtèks sourit. Nan kouch ki pi wo yo, kèk aksòn te gen moso ki kouvri ak long moso ki toutouni. Nan imaj sa a, gèn nan desine: done newòn sa a pa di ki kote l te ye.",
+        "ia": "Yon rezo atifisyèl pa gen gèn: vitès li depann de machin k ap fè l mache a, epi yon òdinatè pi rapid bay menm rezilta a. Nan yon sèvo, vitès la deside ki lè siyal yo rankontre. Kidonk, li ka chanje sa pwochen newòn nan adisyone.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      },
+      "en": {
+        "savoirPlus": "Between two segments, a short gap leaves the membrane exposed: this is where the impulse is regenerated. In 2014, researchers traced axons of pyramidal neurons in the mouse cortex. In the upper layers, some alternated between covered segments and long bare stretches. In this image, the sheath is drawn in: the data for this neuron do not show where it was.",
+        "ia": "An artificial network has no sheath: its speed depends on the machine running it, and a faster computer gives the same result. In a brain, speed determines when signals meet. It can therefore change what the next neuron adds up.",
+        "statut": "brouillon",
+        "revisionTraduite": 1
+      }
+    }
   }
 ]

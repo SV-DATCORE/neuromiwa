@@ -23,6 +23,14 @@ La découpe en structures utilise [SynthSeg](https://github.com/BBillot/SynthSeg
 
 Un modèle du [NIH 3D](https://3d.nih.gov/entries/20960) a servi de repère interne pendant les essais. Il n'est ni dans ce dépôt, ni dans le site.
 
+## Le neurone
+
+La forme vient d'un neurone pyramidal humain réel, relevé dans une tranche de cortex et publié sous licence CC BY 4.0 :
+
+> Fichier `Fig1b_140312-1rm6_pyr`, archive Tamas, [NeuroMorpho.Org](https://neuromorpho.org/neuron_info.jsp?neuron_name=Fig1b_140312-1rm6_pyr) n° 107146 (RRID:SCR_002145). Étude : Molnár et al., 2016, *eLife*, [doi 10.7554/eLife.18167](https://doi.org/10.7554/eLife.18167). Base : Tecuatl, Ljungquist, Ascoli, 2024, *FASEB BioAdvances*, [doi 10.1096/fba.2024-00048](https://doi.org/10.1096/fba.2024-00048).
+
+SV DATCORE a adouci le tracé, reconstruit la surface et dessiné les épines, la gaine de myéline et les neurones voisins (`pipeline/neurone/`).
+
 ## La tête de l'entrée
 
 Le buste part du corps de base de [MakeHuman](http://www.makehumancommunity.org), distribué avec [MPFB2](https://github.com/makehumancommunity/mpfb2) sous licence CC0 1.0. SV DATCORE le compose, le taille et le peint dans Blender (`pipeline/entree/`). Six visages types y sont mélangés : ce n'est le portrait de personne. Les fichiers d'origine, leur provenance et leur licence sont dans `pipeline/entree/makehuman/`.

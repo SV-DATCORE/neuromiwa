@@ -136,7 +136,7 @@ erDiagram
 
 Chaque vue a une adresse partageable : langue, scène, face, niveau. Un enseignant envoie un lien et la classe arrive au bon endroit.
 
-**Où sont les textes.** Dans `packages/content` : `fiches/structures.json` (cartes), `fiches/approfondir.json` (« En savoir plus » et « Dans l'IA ? »), `comparaisons/comparaisons.json` (Miroir) et `sources/sources.json` (registre). Un test vérifie que chaque comparaison garde le verdict et les sources du [socle scientifique](02-science.md).
+**Où sont les textes.** Dans `packages/content` : `fiches/structures.json` (cartes), `fiches/approfondir.json` (« En savoir plus » et « Dans l'IA ? »), `comparaisons/comparaisons.json` (Miroir) et `sources/sources.json` (registre). Un test vérifie que chaque comparaison garde le verdict et les sources du [socle scientifique](02-science.md). Une nouvelle comparaison demande aussi la place de son icône, dans `packages/scenes/src/places.ts` ; un test le rappelle.
 
 ## Budgets de performance
 
@@ -182,14 +182,14 @@ Le moteur choisit le niveau au départ, le baisse si l'affichage ralentit, et le
 | D1 | Three.js pour le site | Unity Web, Unreal | Le projet devient surtout une application de casque VR |
 | D2 | WebGPU avec repli WebGL 2 | WebGL seul | E2 montre des défauts en WebGPU. On garde alors le même moteur, forcé en WebGL 2 : aucun shader à réécrire. |
 | D3 | Statique, sans compte | Serveur dès le départ | Des écoles demandent un suivi |
-| D4 | Une scène par échelle | Un monde continu | L'essai E5 échoue. Repli prévu : le fondu du mode « mouvement réduit » pour tous. |
+| D4 | Une scène par échelle | Un monde continu | L'essai E5 a réussi au lot 7, sur ordinateur et sur l'A16 (58 images par seconde pendant la plongée). À revoir si une échelle future saccade. Repli prévu : le fondu du mode « mouvement réduit » pour tous. |
 | D5 | Données CC BY et CC0 seulement | Licences NC et SA | Accord écrit d'un titulaire |
 | D6 | Fiches dans Git | Outil d'édition en ligne | Plus de trois rédacteurs non techniques |
 | D7 | Export statique complet, sur un CDN dont on règle les en-têtes ; hébergeur à choisir avant E2 | Rendu à la demande | Une page doit être calculée à chaque visite |
 | D8 | Notre propre cerveau, à partir de l'IRM CC0 d'Edlow (2019) | Modèle NIH, gardé comme repère interne | La découpe échoue malgré les deux replis du plan |
 | D9 | Le doigt commande, l'inclinaison est un bonus qu'on active | Inclinaison seule | Jamais : l'A16 n'a pas de gyroscope et la norme WCAG 2.5.4 l'exige |
 | D10 | WebGL 2 sur téléphone, confirmé au lot 2 | WebGPU comme référence | WebGPU ne plante plus sur l'A16 et y devient plus rapide |
-| D11 | Cartes en HTML, non modales, au-dessus de la scène | Panneaux dessinés en 3D | Un test montre qu'elles cassent l'immersion |
+| D11 | Cartes en HTML, non modales, au-dessus de la scène ; sur téléphone, elles attendent derrière une icône posée sur leur élément | Panneaux dessinés en 3D | Un test montre qu'elles cassent l'immersion |
 | D12 | Moteur en Three.js seul | React Three Fiber | Une scène demande beaucoup d'éléments liés à l'état de la page |
 | D13 | Tous les textes en JSON, trois langues côte à côte | MDX | Un texte a besoin d'images ou de mise en forme : au lot 5, 80 mots au plus tiennent bien en JSON |
 | D14 | L'adresse de la page est la seule mémoire de la structure choisie | État interne | Jamais : lien partagé, bouton Retour et version sans script en dépendent |
@@ -198,6 +198,10 @@ Le moteur choisit le niveau au départ, le baisse si l'affichage ralentit, et le
 | D17 | L'entrée se joue dans la même scène 3D que le cerveau : fichier léger d'abord (0,18 Mo), cerveau chargé pendant l'animation | Une vidéo, ou une page à part | L'A16 ne tient pas l'entrée et le chargement ensemble |
 | D18 | Peau, os et membranes dessinés par calcul autour d'un ellipsoïde ajusté à notre cerveau ; les épaisseurs publiées sont écrites une seule fois (`couches.json`) | Modèles sculptés à la main | Une vraie forme de crâne, libre de droits, remplace le calcul |
 | D19 | Le grain des matières est calculé une fois dans une image 3D de 64 points de côté, puis lu | Bruit recalculé à chaque point (`mx_noise_float`) | Jamais sans mesure : ce calcul bloquait l'image jusqu'à 10 secondes |
+| D20 | Plongée : l'échelle suivante se prépare pendant que le visiteur regarde le tissu, la caméra garde son élan, et la dernière image grandit puis se fond dans la nouvelle | Écran de chargement, ou coupe franche | Deux échelles ne tiennent pas ensemble dans la mémoire de l'A16 |
+| D21 | L'impulsion est calculée par les équations de Hodgkin et Huxley, dans `packages/sim`, puis lue par la 3D | Animation dessinée à la main | Une fiche a besoin d'un modèle propre au neurone humain |
+| D22 | Une échelle qui ne se charge pas laisse le visiteur où il est, avec un message ; elle n'est redemandée que sur un nouveau geste | Page de panne, ou essais sans fin | Jamais : les essais sans fin videraient le forfait et la batterie |
+| D23 | Les pièces d'une même famille partagent une matière, et leurs valeurs changent d'une pièce à l'autre ; une matière qui n'apparaît qu'au clic est préparée au chargement | Une matière par pièce : 28 programmes graphiques, 3,7 s de saccades sur l'A16 | Le téléphone de référence prépare ses programmes en parallèle |
 
 ## Points techniques encore incertains
 

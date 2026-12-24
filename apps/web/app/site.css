@@ -13,6 +13,8 @@
 @media (max-aspect-ratio: 4/5) { :root { --affiche: url('/3d/cerveau-v2/affiche-etroite.webp'); --machine: url('/3d/cerveau-v2/machine-etroite.webp'); --tete: url('/3d/cerveau-v2/tete-etroite.webp'); } } /* même cadrage que la 3D sur téléphone */
 .visite { position: fixed; inset: 0; overflow: hidden; background: var(--fond) var(--affiche) center / cover no-repeat; }
 .visite[data-scene="temoin"] { background-image: none; }
+.visite[data-scene="neurone"] { --affiche: url('/3d/neurone-v1/affiche.webp'); --machine: url('/3d/neurone-v1/machine.webp'); }
+@media (max-aspect-ratio: 4/5) { .visite[data-scene="neurone"] { --affiche: url('/3d/neurone-v1/affiche-etroite.webp'); --machine: url('/3d/neurone-v1/machine-etroite.webp'); } }
 /* La face machine de l'image fixe : même cadrage, visible à droite du miroir (--part). */
 .face-machine { position: absolute; inset: 0; background: #060d1a var(--machine) center / cover no-repeat; clip-path: inset(0 0 0 var(--part, 50%)); }
 .visite { --part: 100%; }
@@ -26,8 +28,12 @@
 @keyframes garder-tete { from, to { background-image: var(--tete); } }
 .visite[data-traversee="avant"][data-moteur="true"] .toile, .visite[data-traversee="cours"][data-moteur="true"] .toile { opacity: 1; }
 .toile canvas { display: block; touch-action: none; }
+.toile .voile { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } /* la dernière image de l'échelle quittée, qui grandit et s'efface */
+.toile { overflow: hidden; }
 .commandes { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 16px 16px 56px; pointer-events: none; background: linear-gradient(#1a070900 62%, #1a0709c7 86%); }
 .commandes > * { pointer-events: auto; }
+.commandes > .regle { align-self: flex-end; pointer-events: none; }
+@media (min-width: 641px) { .commandes > .regle { position: absolute; right: 16px; bottom: 12px; } } /* téléphone couché */
 .rang { display: flex; flex-wrap: wrap; gap: 8px; width: fit-content; }
 .commandes:focus { outline: none; }
 /* Un voile sombre suit le texte, et lui seul : l'image reste claire partout ailleurs. */
@@ -69,15 +75,16 @@
 @media (max-width: 640px) {
   .traversee::before { right: -16px; mask-image: none; }
   .vues { flex-wrap: nowrap; gap: 6px; width: 100%; }
+  .visite[data-dedans="true"] .vues { display: none; } /* à l'intérieur, la place revient à la plongée */
   .vues button { flex: 1 1 auto; padding: 0 4px; font-size: .85rem; }
   .accueil .rang .bouton { padding: 0 14px; }
   .comparaison p { font-size: .92rem; }
   .visite { --haut-noms: 186px; } /* sous le titre, qui prend plusieurs lignes */
   .pied { flex-direction: column-reverse; align-items: center; gap: 4px; padding-bottom: 10px; }
-  .pied .regle { position: absolute; right: 16px; bottom: 228px; } /* au-dessus des trois rangées de boutons */
-  .visite[data-carte="true"] .rang, .visite[data-carte="true"] .pied .regle { display: none; }
+  .visite[data-carte="true"] .rang, .visite[data-carte="true"] .regle { display: none; }
   .visite[data-carte="true"] .carte { bottom: 44px; }
   .visite .liste { bottom: 44px; }
+  .visite[data-miroir="true"] .vues { display: none; } /* miroir ouvert : la place revient à la comparaison et à ses icônes */
 }
 @media (max-height: 480px) { .vues { display: none; } }
 @media (prefers-reduced-motion: reduce) { .toile { transition: none; } }
@@ -85,6 +92,10 @@
 @media (scripting: enabled) {
   .visite[data-traversee="inconnue"] { background-image: none; animation: montrer-affiche 0s 3s forwards; }
   .visite[data-traversee="inconnue"] .commandes > * { visibility: hidden; animation: montrer 0s 3s forwards; }
+}
+/* Une adresse partagée arrive avec sa carte écrite. Sur téléphone, elle attend derrière son icône dès que le script est là. */
+@media (scripting: enabled) and (max-width: 640px), (scripting: enabled) and (pointer: coarse) and (max-height: 480px) {
+  .visite:not([data-ecran]) .carte { visibility: hidden; animation: montrer 0s 3s forwards; }
 }
 /* Si le script tarde ou ne vient pas, l'image et les liens paraissent quand même. */
 @keyframes montrer-affiche { to { background-image: var(--affiche); } }
@@ -95,6 +106,7 @@
   .entete .menu { width: 230px; margin: 0; }
   .visite { position: relative; min-height: 100dvh; padding: 120px 16px 72px; }
   .visite .commandes { position: static; flex-direction: column-reverse; padding: 0; background: none; }
+  .visite[data-carte="true"] .rang { display: flex; } /* le lien vers l'autre échelle reste là */
   .visite .carte, .visite .liste { display: block; position: static; width: min(440px, 100%); max-height: none; }
   .accueil .miroir, .accueil .onde, .accueil .outils button, .visite .miroir, .visite button, .visite .toile, .visite [role="status"] { display: none; }
 }

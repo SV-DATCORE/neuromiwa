@@ -39,6 +39,7 @@ L'étiquette précise aussi l'espèce (humain, souris) et l'échelle réelle.
 | A10 | Étudier un circuit : neurosciences et IA | Ressemblance partielle | Même démarche de recherche : couper ou activer une pièce pour comprendre son rôle. La ressemblance porte sur la méthode, pas sur les circuits | Dans GPT-2 small, 26 têtes d'attention rendent compte d'une tâche précise, avec des lacunes reconnues par les auteurs. La méthode a ses limites : appliquées à un microprocesseur bien connu, des analyses courantes en neurosciences n'ont pas suffi à en décrire le fonctionnement | S13, limites : S23 |
 | A11 | Couche du cortex et couche d'un réseau | Faux ami | Le mot, et l'image d'un empilement | Une couche du cortex est une strate de tissu, reliée aux autres par des boucles ; une couche de réseau est une étape de calcul. Dans les modèles de vision, elle se compare plutôt à une aire entière | S6, S20, S21 |
 | A12 | Canal ionique et transistor | À établir, **non publiable** | Une commande, souvent une tension, règle un passage de charges | Un canal s'ouvre de façon aléatoire et laisse passer des ions ; tous ne répondent pas à la tension | À compléter |
+| A13 | Impulsion et valeur d'activation | Ressemblance partielle | Toutes deux transmettent un résultat aux neurones suivants | L'impulsion est un événement bref, presque toujours de même force, et son instant peut porter de l'information (montré chez l'humain dans les nerfs du toucher). L'activation est un nombre, recalculé à chaque passage | S16, S67, S108 |
 
 ## Chiffres retenus
 

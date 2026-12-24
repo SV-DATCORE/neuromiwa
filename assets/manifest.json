@@ -382,6 +382,101 @@
         "première image de l’entrée, sans interface"
       ],
       "statut": "affichée avant la 3D de l’entrée"
+    },
+    {
+      "id": "neurone-107146-brut",
+      "fichier": "assets-raw/neuromorpho-107146/Fig1b_140312-1rm6_pyr.CNG.swc",
+      "octets": 917843,
+      "sha256": "1e219220af7c1398a6fd72b993d6c85b46a6a159375ddf4ad32e267eb3f47efe",
+      "licence": "CC BY 4.0",
+      "etiquette_fidelite": "Mesure",
+      "modifications": [],
+      "statut": "donnée source, hors du site",
+      "source": "NeuroMorpho.Org 107146 (Fig1b_140312-1rm6_pyr, archive Tamas) ; Molnár et al., 2016, doi 10.7554/eLife.18167 ; téléchargé le 2026-12-23"
+    },
+    {
+      "id": "neurone-fin",
+      "fichier": "assets/neurone/neurone-fin.glb",
+      "derive_de": "neurone-107146-brut",
+      "octets": 3123048,
+      "sha256": "99ecfab93ed95b178acad02d05a0dc45b1b9bb54f01726efbb321b2453373cd3",
+      "licence": "CC BY 4.0 (tracé) ; SV DATCORE (modifications)",
+      "etiquette_fidelite": "Reconstruit (tracé) ; Schematique (épines, gaine, voisin)",
+      "modifications": [
+        "tracé adouci de moins de 1 µm, surface reconstruite dans Blender (pipeline/neurone)",
+        "5 200 épines et 10 manchons de myéline dessinés",
+        "422 549 triangles, compression meshopt"
+      ],
+      "statut": "échelle du neurone, ordinateur",
+      "source": "NeuroMorpho.Org 107146 (Fig1b_140312-1rm6_pyr, archive Tamas) ; Molnár et al., 2016, doi 10.7554/eLife.18167"
+    },
+    {
+      "id": "neurone-leger",
+      "fichier": "assets/neurone/neurone-leger.glb",
+      "derive_de": "neurone-107146-brut",
+      "octets": 1079272,
+      "sha256": "3f44ce1abe27325f13e29181e584fb0414d30bcc1dda3d2c5a5af86ab178be66",
+      "licence": "CC BY 4.0 (tracé) ; SV DATCORE (modifications)",
+      "etiquette_fidelite": "Reconstruit (tracé) ; Schematique (épines, gaine, voisin)",
+      "modifications": [
+        "tracé adouci de moins de 1 µm, surface reconstruite dans Blender (pipeline/neurone)",
+        "1 600 épines et 10 manchons de myéline dessinés",
+        "141 787 triangles, compression meshopt"
+      ],
+      "statut": "échelle du neurone, téléphone",
+      "source": "NeuroMorpho.Org 107146 (Fig1b_140312-1rm6_pyr, archive Tamas) ; Molnár et al., 2016, doi 10.7554/eLife.18167"
+    },
+    {
+      "id": "affiche-neurone",
+      "fichier": "assets/affiches/neurone/affiche.webp",
+      "derive_de": "neurone-fin",
+      "octets": 122528,
+      "sha256": "b097197b49f76f2c2b694501b43988fd9f31b4e874800d42afe1c5ec46b19718",
+      "licence": "CC BY 4.0 (tracé) ; SV DATCORE (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "neurone au repos, sans interface"
+      ],
+      "statut": "affichée avant la 3D du neurone"
+    },
+    {
+      "id": "affiche-neurone-machine",
+      "fichier": "assets/affiches/neurone/machine.webp",
+      "derive_de": "neurone-fin",
+      "octets": 27520,
+      "sha256": "18beae017809c72c599880a0ecf6ffb280ef38dac2f1745f9be09145e8516a7c",
+      "licence": "CC BY 4.0 (tracé) ; SV DATCORE (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "neurone artificiel, sans interface"
+      ],
+      "statut": "affichée avant la 3D du neurone"
+    },
+    {
+      "id": "affiche-neurone-etroite",
+      "fichier": "assets/affiches/neurone/affiche-etroite.webp",
+      "derive_de": "neurone-fin",
+      "octets": 96484,
+      "sha256": "994b4622173a12f03590ffcdca9c9dee86b3f1bae28746f8eaefa7a064d7fba2",
+      "licence": "CC BY 4.0 (tracé) ; SV DATCORE (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "neurone au repos, sans interface"
+      ],
+      "statut": "affichée avant la 3D du neurone"
+    },
+    {
+      "id": "affiche-neurone-machine-etroite",
+      "fichier": "assets/affiches/neurone/machine-etroite.webp",
+      "derive_de": "neurone-fin",
+      "octets": 24988,
+      "sha256": "955342172118f840041146df16742485ee72e0f9520de958f70b0ce2bbef122a",
+      "licence": "CC BY 4.0 (tracé) ; SV DATCORE (image)",
+      "etiquette_fidelite": "Schematique",
+      "modifications": [
+        "neurone artificiel, sans interface"
+      ],
+      "statut": "affichée avant la 3D du neurone"
     }
   ]
 }

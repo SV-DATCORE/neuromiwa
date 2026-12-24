@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { ouvrir } from './outils';
+import { ouvrir, ouvrirCarte } from './outils';
 
 const poignee = (page: Page): ReturnType<Page['getByRole']> => page.getByRole('slider', { name: 'Déplacer le miroir' });
 const preferer = async (page: Page, choix: object): Promise<void> => { await page.addInitScript((c) => { localStorage.setItem('neuromiwa.preferences', JSON.stringify(c)); }, choix); };
@@ -58,27 +58,38 @@ test('le lecteur d’écran entend la comparaison et la place du miroir', async 
   await expect(poignee(page)).toHaveAttribute('aria-valuetext', 'Cerveau 55\u202f%, machine 45\u202f%');
 });
 
-test('le clavier n’est jamais perdu quand une carte ou le miroir se ferme', async ({ page }) => {
+test('le clavier n’est jamais perdu quand une carte ou le miroir se ferme', async ({ page, isMobile }) => {
   await preferer(page, { image: 'texte' });
   await ouvrir(page, '/fr/cerveau/hippocampe-gauche/#miroir');
+  await ouvrirCarte(page, 'hippocampe-gauche');
   await expect(page.locator('#carte-nom')).toBeFocused();
   await page.keyboard.press('Escape');
-  await expect(page.locator('#comparaison-nom')).toBeFocused();
+  if (isMobile) { // la carte se ferme sur son icône, puis la structure, puis le miroir
+    await expect(page.locator('.repere[data-id="hippocampe-gauche"][data-face="cerveau"]')).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('button', { name: 'Structures' })).toBeFocused();
+  } else await expect(page.locator('#comparaison-nom')).toBeFocused();
   await page.keyboard.press('Escape');
   const bouton = page.getByRole('button', { name: 'Comparer à l’IA' });
+  if (isMobile) { // aucune carte n'était ouverte : le clavier n'a pas bougé
+    await expect(bouton).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Structures' })).toBeFocused();
+    await bouton.focus();
+  }
   await expect(bouton).toBeFocused();
   await page.keyboard.press('Enter');
+  await ouvrirCarte(page, 'neurone');
   await expect(page.locator('#comparaison-nom')).toBeFocused();
   await page.goBack(); // Retour ferme aussi le miroir
   await expect(page.locator('.comparaison')).toHaveCount(0);
   await expect(bouton).toBeFocused();
 });
 
-test('mouvement réduit choisi dans le site : le miroir se ferme d’un coup', async ({ page }) => {
+test('mouvement réduit choisi dans le site : le miroir se ferme d’un coup', async ({ page, isMobile }) => {
   await preferer(page, { image: 'texte', mouvement: 'reduit' });
   await ouvrir(page, '/fr/cerveau/#miroir');
-  await expect(page.locator('.comparaison')).toBeVisible();
+  await expect(page.locator(isMobile ? '.repere' : '.comparaison').first()).toBeVisible();
   await page.keyboard.press('Escape');
-  await expect(page.locator('.comparaison')).toHaveCount(0);
+  await expect(page.locator('.comparaison, .repere')).toHaveCount(0);
   expect(await page.locator('.miroir').evaluate((m) => getComputedStyle(m).visibility)).toBe('hidden');
 });

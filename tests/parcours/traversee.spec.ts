@@ -18,7 +18,7 @@ test('« Passer » marche dès la première image, avant tout fichier 3D, et l�
   const attendre = new Promise<void>((r) => { laisser = r; });
   await page.route('**/3d/**/*.glb', async (route) => { await attendre; await route.continue(); });
   await ouvrir(page, '/fr/cerveau/');
-  await expect(page.getByText('Vous allez traverser la peau et l’os. Aucune image de sang.')).toBeVisible();
+  await expect(page.getByText('Vous allez entrer dans un cerveau humain.')).toBeVisible();
   await expect(bouton(page, 'Entrer')).toBeVisible();
   await bouton(page, 'Passer l’introduction').click();
   await finie(page);

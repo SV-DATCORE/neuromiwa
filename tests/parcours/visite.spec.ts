@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Moteur } from '@neuromiwa/engine';
-import { attendre3D, changerLangue, ouvrir, visite } from './outils';
+import { attendre3D, changerLangue, ouvrir, ouvrirCarte, visite } from './outils';
 
 test('de l’accueil à une structure, puis retour', async ({ page }) => {
   const erreurs = await ouvrir(page, '/fr/');
@@ -10,6 +10,7 @@ test('de l’accueil à une structure, puis retour', async ({ page }) => {
   await page.getByRole('button', { name: 'Structures' }).click();
   await page.getByRole('link', { name: 'Hippocampe gauche' }).click();
   await expect(page).toHaveURL(/\/fr\/cerveau\/hippocampe-gauche\/$/);
+  await ouvrirCarte(page, 'hippocampe-gauche');
   await expect(page.getByRole('heading', { name: 'Hippocampe gauche' })).toBeFocused();
   await expect(page.getByText('3,5 cm³ dans ce cerveau')).toBeVisible();
   await expect(page.locator('details[open]')).toHaveCount(0); // la carte s'ouvre petite
@@ -26,17 +27,25 @@ test('de l’accueil à une structure, puis retour', async ({ page }) => {
 test('une adresse partagée ouvre la bonne carte, dans la bonne langue', async ({ page }) => {
   await ouvrir(page, '/ht/cerveau/amygdale-droite/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'ht');
+  await ouvrirCarte(page);
   await expect(page.getByRole('heading', { name: 'Amigdal dwat' })).toBeVisible();
   await changerLangue(page, 'English');
   await expect(page).toHaveURL(/\/en\/cerveau\/amygdale-droite\/$/);
+  await ouvrirCarte(page);
   await expect(page.getByRole('heading', { name: 'Right amygdala' })).toBeVisible();
 });
 
-test('la carte et la liste se ferment au clavier', async ({ page }) => {
+test('la carte et la liste se ferment au clavier', async ({ page, isMobile }) => {
   await ouvrir(page, '/fr/cerveau/thalamus-droit/');
   await attendre3D(page);
+  await ouvrirCarte(page);
   await page.keyboard.press('Escape');
   await expect(page.locator('.carte')).toHaveCount(0);
+  if (isMobile) {
+    await expect(page.locator('.repere')).toBeFocused(); // la structure reste choisie, avec son icône
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.repere')).toHaveCount(0);
+  }
   const bouton = page.getByRole('button', { name: 'Structures' });
   await expect(bouton).toBeFocused();
   await page.keyboard.press('Enter');
@@ -52,10 +61,11 @@ test('toucher le cerveau ouvre une carte, toucher le vide la ferme', async ({ pa
   await attendre3D(page);
   const { width, height } = page.viewportSize() ?? { width: 0, height: 0 };
   await page.mouse.click(width / 2, height * 0.45);
+  await ouvrirCarte(page);
   await expect(page.locator('.carte h2')).toHaveText(/Hémisphère/);
   await page.waitForTimeout(1700); // fin du déplacement de la caméra
   await page.mouse.click(12, height * 0.35);
-  await expect(page.locator('.carte')).toHaveCount(0);
+  await expect(page.locator('.carte, .repere')).toHaveCount(0);
 });
 
 test('entrer dans le cerveau, puis ressortir', async ({ page }) => {
@@ -80,6 +90,7 @@ test('sans 3D, les cartes restent lisibles, et le choix est gardé', async ({ pa
   await expect(visite(page)).toHaveAttribute('data-phase', 'texte');
   await page.getByRole('button', { name: 'Structures' }).click();
   await page.getByRole('link', { name: 'Tronc cérébral' }).click();
+  await ouvrirCarte(page);
   await expect(page.getByText('Il relie le cerveau à la moelle épinière')).toBeVisible();
   expect(fichiers.filter((f) => /\.glb|proximite|cavite|tissu/.test(f))).toEqual([]);
   await page.keyboard.press('Escape');
@@ -92,6 +103,7 @@ test('si le modèle manque, la page le dit et reste utilisable', async ({ page }
   await page.goto('/fr/cerveau/putamen-gauche/');
   await expect(visite(page)).toHaveAttribute('data-phase', 'panne', { timeout: 40_000 });
   await expect(page.getByText('La 3D n’a pas pu être chargée.')).toBeVisible();
+  await ouvrirCarte(page);
   await expect(page.getByRole('heading', { name: 'Putamen gauche' })).toBeVisible();
   await page.unroute('**/*.glb');
   await page.getByRole('button', { name: 'Fermer la carte' }).click();

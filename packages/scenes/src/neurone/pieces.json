@@ -1,0 +1,7 @@
+[
+  { "id": "corps-cellulaire", "couleur": "#e08a80", "fidelite": "reconstruit" },
+  { "id": "dendrites", "couleur": "#e39a8c", "fidelite": "reconstruit", "longueurMm": 16.2 },
+  { "id": "epines", "couleur": "#dfa585", "fidelite": "schematique" },
+  { "id": "axone", "couleur": "#c7aee6", "fidelite": "reconstruit", "longueurMm": 23.9 },
+  { "id": "gaine", "couleur": "#f1e6cf", "fidelite": "schematique" }
+]

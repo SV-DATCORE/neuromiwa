@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { attendre3D, changerLangue, ouvrir } from './outils';
+import { attendre3D, changerLangue, ouvrir, ouvrirCarte } from './outils';
 
 const menu = (page: Page): ReturnType<Page['locator']> => page.locator('.menu');
 const bouton = (page: Page): ReturnType<Page['locator']> => page.locator('.menu summary');
@@ -40,6 +40,7 @@ test('la langue est dans les Réglages, avec son icône, et plus dans l’en-tê
 test('Échap et un appui ailleurs ferment le menu, sans fermer les Réglages ni la carte', async ({ page }) => {
   await ouvrir(page, '/fr/cerveau/thalamus-droit/');
   await attendre3D(page);
+  await ouvrirCarte(page);
   const reglages = page.getByRole('dialog', { name: 'Réglages' });
   await page.getByRole('button', { name: 'Réglages' }).click();
   await bouton(page).focus();

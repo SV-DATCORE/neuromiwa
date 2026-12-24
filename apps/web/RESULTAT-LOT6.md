@@ -1,13 +1,13 @@
 # Lot 6 : l'entrée, de la peau au cortex
 
-**23/12/2026. Construite et contrôlée sur ordinateur.** Il reste une mesure sur le vrai Galaxy A16 pour clore le lot.
+**23/12/2026. Réussi.** Contrôlée sur ordinateur, puis [mesurée sur le vrai Galaxy A16](../../tests/telephone/RESULTAT.md) : 46,6 images par seconde dans la couche la plus lourde, 57 à 60 dans la plupart des autres.
 
 ![Les étapes de l'entrée, sur ordinateur](preuves/lot6-entree.jpg)
 ![Les mêmes, au format téléphone](preuves/lot6-telephone.jpg)
 
 ## Ce qui existe
 
-À la première visite du cerveau, une phrase prévient : « Vous allez traverser la peau et l'os. Aucune image de sang. » Puis, en 21 secondes :
+À la première visite du cerveau, une phrase annonce la suite : « Vous allez entrer dans un cerveau humain. » Puis, en 21 secondes :
 
 1. une tête humaine tourne lentement, yeux fermés, avec ses oreilles et ses épaules ; au clic, elle revient face à l'ouverture pendant que la caméra approche ;
 2. la peau devient translucide et s'écarte ;
@@ -79,6 +79,6 @@ L'outil de mesure du téléphone aurait aussi mesuré la tête à la place du ce
 
 ## Ce qui n'est pas prouvé
 
-- **La fluidité sur le vrai Galaxy A16.** C'est la condition de réussite du lot : elle attend le téléphone. L'essai au processeur ralenti est encourageant, mais il garde la carte graphique de l'ordinateur, bien plus rapide que celle du téléphone.
+- À la toute première visite, la tête attend environ une seconde sur l'A16, immobile, pendant que le cerveau se prépare.
 - **Aucun son.** Le plan en prévoyait un changement au passage du liquide, mais le site n'a encore aucun son.
 - Seul Chrome a été essayé.

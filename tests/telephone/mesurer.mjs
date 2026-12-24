@@ -1,5 +1,5 @@
 // Mesure le site sur un vrai téléphone Android branché en USB : fluidité, chaleur, capteurs.
-// node tests/telephone/mesurer.mjs <capteurs|matrice|duree|entree> [secondes]
+// node tests/telephone/mesurer.mjs <capteurs|matrice|duree|entree|neurone> [secondes]
 // N'ouvre et ne pilote que son propre onglet : les autres onglets du téléphone ne sont ni lus, ni touchés.
 import { execFile } from 'node:child_process';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -31,9 +31,19 @@ async function relier(chemin) {
   return { envoyer, fermer: () => { lien.close(); } };
 }
 
+// Chrome met parfois plusieurs secondes à s'ouvrir : on attend sa réponse au lieu d'abandonner.
+async function attendreChrome() {
+  for (let i = 0; i < 40; i += 1) {
+    const reponse = await fetch(`http://127.0.0.1:${PORT_CHROME}/json/version`).catch(() => null);
+    if (reponse?.ok) return reponse.json();
+    await attendre(500);
+  }
+  throw new Error('Chrome du téléphone ne répond pas : l’ouvrir, écran déverrouillé, puis recommencer');
+}
+
 // Chrome sur Android refuse /json/new : l'onglet s'ouvre par le lien du navigateur.
 async function ouvrirOnglet(adresse) {
-  const { webSocketDebuggerUrl } = await (await fetch(`http://127.0.0.1:${PORT_CHROME}/json/version`)).json();
+  const { webSocketDebuggerUrl } = await attendreChrome();
   const chrome = await relier(new URL(webSocketDebuggerUrl).pathname);
   const { targetId } = await chrome.envoyer('Target.createTarget', { url: adresse });
   const page = await relier(`/devtools/page/${targetId}`);
@@ -76,11 +86,11 @@ const cadencer = async (secondes) => {
   const tri = durees.slice(1).toSorted((a, b) => a - b);
   const part = (p) => tri[Math.min(tri.length - 1, Math.floor(p * tri.length))];
   const total = tri.reduce((s, d) => s + d, 0);
-  return { moyenne: 1000 * tri.length / total, mediane: 1000 / part(0.5), lentes5: 1000 / part(0.95), sous30: tri.filter((d) => d > 34).reduce((s, d) => s + d, 0) / total, ...window.neuromiwa.infos() };
+  return { moyenne: 1000 * tri.length / total, mediane: 1000 / part(0.5), lentes5: 1000 / part(0.95), pire: tri.at(-1), sous30: tri.filter((d) => d > 34).reduce((s, d) => s + d, 0) / total, ...window.neuromiwa.infos() };
 };
 const rond = (n, d = 1) => Number(n.toFixed(d));
-const resumer = ({ moyenne, mediane, lentes5, sous30, rendu, triangles, finesse }) =>
-  ({ rendu, triangles, finesse: rond(finesse, 2), 'i/s moyen': rond(moyenne), 'i/s médian': rond(mediane), 'i/s, 5 % les plus lentes': rond(lentes5), 'temps sous 30 i/s (%)': rond(100 * sous30) });
+const resumer = ({ moyenne, mediane, lentes5, pire, sous30, rendu, triangles, finesse }) =>
+  ({ rendu, triangles, finesse: rond(finesse, 2), 'i/s moyen': rond(moyenne), 'i/s médian': rond(mediane), 'i/s, 5 % les plus lentes': rond(lentes5), 'pire image (ms)': rond(pire, 0), 'temps sous 30 i/s (%)': rond(100 * sous30) });
 const chaleur = async () => { const t = /temperature: (\d+)/.exec(await adb('shell', 'dumpsys', 'battery')); return t ? Number(t[1]) / 10 : null; };
 const site = (options = '') => `http://localhost:${PORT_SITE}/fr/cerveau/${options}`;
 // Sauf demande, l'entrée est déjà vue : sinon on mesurerait la tête à la place du cerveau.
@@ -176,7 +186,43 @@ const cadencerEntree = async () => {
   });
 };
 
-// Une première visite complète : l'entrée, puis les ondes, puis le miroir ouvert. De quoi clore les lots 5 et 6.
+// Du tissu au neurone : la plongée, l'impulsion, le miroir ouvert, puis le retour au cerveau.
+async function neurone(onglet, secondes, dejaOuvert = false) {
+  if (!dejaOuvert) {
+    await regler(onglet, { image: 'auto' });
+    await onglet.aller('about:blank'); await onglet.aller(site());
+    await attendre(800); await attendre3D(onglet);
+  }
+  await onglet.evaluer(() => { window.neuromiwa.regarder('entree'); });
+  await attendre(12_000); // la descente dans le tissu, puis la préparation du neurone
+  await onglet.photo('tissu');
+  const suivre = async (chemin) => {
+    await onglet.evaluer((c) => {
+      const lien = document.querySelector(`.commandes a.bouton[href="${c}"]`);
+      if (!lien) throw new Error(`Lien absent : ${c}`);
+      lien.click();
+    }, chemin);
+    const releve = await onglet.evaluer(cadencer, 5);
+    const arrivee = await onglet.evaluer(() => window.neuromiwa.infos().scene);
+    if (!chemin.includes(arrivee)) throw new Error(`Passage inachevé après 5 secondes : ${arrivee}`);
+    return resumer(releve);
+  };
+  const plongee = await suivre('/fr/neurone/');
+  await onglet.evaluer(() => { for (let i = 0; i < 3; i += 1) setTimeout(() => { window.neuromiwa.agir(); }, i * 500); });
+  const impulsion = resumer(await onglet.evaluer(cadencer, secondes));
+  await onglet.photo('neurone');
+  await onglet.evaluer(() => { location.hash = '#miroir'; });
+  await attendre(2000);
+  const miroir = resumer(await onglet.evaluer(cadencer, secondes));
+  await onglet.photo('neurone miroir');
+  await onglet.evaluer(() => { location.hash = ''; });
+  await attendre(1500);
+  const remontee = await suivre('/fr/cerveau/');
+  console.table([{ ou: 'plongée', ...plongee }, { ou: 'neurone', ...impulsion }, { ou: 'neurone, miroir ouvert', ...miroir }, { ou: 'remontée', ...remontee }]);
+  return { plongee, impulsion, miroirNeurone: miroir, remontee };
+}
+
+// Une première visite complète : l'entrée, les ondes, le miroir, puis le neurone. De quoi clore les lots 5, 6 et 7.
 async function entree(onglet, secondes) {
   await regler(onglet, { image: 'auto', entreeVue: false });
   await onglet.aller('about:blank'); await onglet.aller(site());
@@ -191,11 +237,14 @@ async function entree(onglet, secondes) {
   const miroir = resumer(await onglet.evaluer(cadencer, secondes));
   await onglet.photo('miroir');
   console.table([{ ou: 'ondes', ...ondes }, { ou: 'miroir ouvert', ...miroir }]);
-  return { couches, ondes, miroir, chaleur: await chaleur() };
+  await onglet.evaluer(() => { location.hash = ''; });
+  await attendre(1500);
+  const suite = await neurone(onglet, secondes, true);
+  return { couches, ondes, miroir, ...suite, chaleur: await chaleur() };
 }
 
 const [action = 'capteurs', temps] = process.argv.slice(2);
-const ACTIONS = { capteurs: (o) => capteurs(o), matrice: (o) => matrice(o, Number(temps ?? 5)), duree: (o) => duree(o, Number(temps ?? 600)), entree: (o) => entree(o, Number(temps ?? 10)) };
+const ACTIONS = { capteurs: (o) => capteurs(o), matrice: (o) => matrice(o, Number(temps ?? 5)), duree: (o) => duree(o, Number(temps ?? 600)), entree: (o) => entree(o, Number(temps ?? 10)), neurone: (o) => neurone(o, Number(temps ?? 10)) };
 if (!ACTIONS[action]) throw new Error(`Action inconnue : ${action}`);
 const appareils = (await adb('devices')).split('\n').slice(1).filter((l) => /\tdevice$/.test(l.trim()));
 if (appareils.length !== 1) throw new Error(`Il faut un seul téléphone autorisé, ${appareils.length} trouvé(s). Vérifier le débogage USB.`);

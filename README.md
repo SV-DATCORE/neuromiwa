@@ -20,10 +20,11 @@ Plateforme web immersive de SV DATCORE : on descend du cerveau entier jusqu'à l
 | [Téléphone de référence](tests/telephone/RESULTAT.md), Galaxy A16 | 59 images par seconde pendant 10 minutes |
 | [Cerveau complet](essais/l3-cerveau-complet/RESULTAT.md) | 23 structures nommées, décor du crâne et du tissu |
 | [Socle du site](apps/web/RESULTAT.md) | Moteur, cartes, français, créole haïtien et anglais |
-| [Le cerveau face à l'IA](apps/web/RESULTAT-LOT5.md) | Construit, mesure sur téléphone à faire |
-| [De la peau au cortex](apps/web/RESULTAT-LOT6.md) | Construit, mesure sur téléphone à faire |
+| [Le cerveau face à l'IA](apps/web/RESULTAT-LOT5.md) | 59 images par seconde sur le téléphone de référence |
+| [De la peau au cortex](apps/web/RESULTAT-LOT6.md) | 46 images par seconde au plus bas sur le téléphone de référence |
+| [Au cœur d'un neurone](apps/web/RESULTAT-LOT7.md) | 58 images par seconde pendant la plongée, 60 devant le neurone |
 
-La suite : le neurone, puis la synapse.
+La suite : la synapse.
 
 ## Comprendre le projet
 

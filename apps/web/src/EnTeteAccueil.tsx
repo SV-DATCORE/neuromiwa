@@ -15,7 +15,7 @@ export function EnTeteAccueil({ langue, textes }: Proprietes): ReactNode {
   return (
     <>
       <EnTete langue={langue} textes={textes} chemin={adresse(langue)} surReglages={() => { setOuvert(true); }} />
-      <PanneauReglages langue={langue} chemin={adresse(langue)} textes={textes} ouvert={ouvert} surFermer={fermer} />
+      <PanneauReglages scene="cerveau" langue={langue} chemin={adresse(langue)} textes={textes} ouvert={ouvert} surFermer={fermer} />
     </>
   );
 }

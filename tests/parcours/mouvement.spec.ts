@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import type { Moteur } from '@neuromiwa/engine';
-import { attendre3D as attendreModele, ouvrir } from './outils';
+import { attendre3D as attendreModele, ouvrir, ouvrirCarte } from './outils';
 
 // Vitesse à laquelle le cerveau tourne seul, en degrés par seconde de temps réel.
 const vitesse = (page: Page): Promise<number> => page.evaluate(async () => {
@@ -51,6 +51,7 @@ test('après un geste ou une vue, le cerveau se remet à tourner', async ({ page
 test('il reste immobile sous une carte ouverte, et repart quand elle se ferme', async ({ page }) => {
   await ouvrir(page, '/fr/cerveau/hippocampe-gauche/');
   await attendre3D(page);
+  await ouvrirCarte(page);
   await page.waitForTimeout(6000);
   expect(await vitesse(page)).toBeLessThan(0.1);
   await page.keyboard.press('Escape');

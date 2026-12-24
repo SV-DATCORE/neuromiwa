@@ -1,5 +1,5 @@
 'use client';
-// L'entrée vue de la page : une phrase d'avertissement, puis le nom de chaque couche. « Passer » est là du début à la fin.
+// L'entrée vue de la page : une phrase d'annonce, puis le nom de chaque couche. « Passer » est là du début à la fin.
 import { useEffect, useRef, type ReactNode } from 'react';
 import type { Couche } from '@neuromiwa/content';
 import type { Textes } from './textes';

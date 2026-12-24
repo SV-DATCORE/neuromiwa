@@ -1,10 +1,42 @@
-# Lot 2, le Galaxy A16 : réussi
+# Le Galaxy A16 : réussi, du lot 2 au lot 7
 
 Mesuré le 23/12/2026 sur le vrai téléphone : SM-A165M, Android 16, Chrome 159, 4 Go de mémoire annoncés, branché en USB.
 
 **Critère : 30 images par seconde pendant 10 minutes, capteurs relevés.** Obtenu : 59 en moyenne, du début à la fin.
 
 ![Le site sur l'A16, dehors puis dans le tissu](resultats/preuve.jpg)
+
+## De la peau au neurone (lots 5, 6 et 7)
+
+Mesuré le 23/12/2026 au soir, même téléphone, réglage automatique : WebGL 2, finesse 1,25, 149 100 triangles pour le cerveau et 173 187 pour le neurone. **Critère : 30 images par seconde partout.** Obtenu : 46,6 au plus bas.
+
+![Le cerveau, le miroir, le tissu, le neurone et son miroir, photographiés sur l'A16](resultats/preuve-neurone.jpg)
+
+| Moment | Images par seconde | Pire image | Temps sous 30 images par seconde |
+|---|---|---|---|
+| Tête | 60 | 17 ms | 0 % |
+| Cuir chevelu | 59,7 | 33 ms | 0 % |
+| Os du crâne | 59,2 | 33 ms | 0 % |
+| Dure-mère | 57 | 33 ms | 0 % |
+| Arachnoïde et liquide | 46,6 | 50 ms | 2,5 % |
+| Arrivée au cortex | 47,6 | 50 ms | 2,5 % |
+| Cerveau avec les ondes | 59 | 50 ms | 0,5 % |
+| Miroir ouvert, cerveau | 59,6 | 33 ms | 0 % |
+| Plongée vers le neurone | 58,4 | 83 ms, une fois | 1,7 % |
+| Impulsion du neurone | 60 | 17 ms | 0 % |
+| Miroir ouvert, neurone | 60 | 17 ms | 0 % |
+| Remontée au cerveau | 57,2 | 33 ms | 0 % |
+
+Batterie à 35,8 °C.
+
+### Deux défauts trouvés grâce au téléphone, corrigés
+
+| Défaut | Avant | Après |
+|---|---|---|
+| Première visite : la tête attendait, saccadée, pendant que le cerveau se préparait | 3,7 s à 8 images par seconde | 1 s environ, tête immobile |
+| Premier choix d'une structure : l'image se bloquait | 200 ms | 17 ms |
+
+La cause était la même : chaque matière différente demande un programme à la carte graphique, et l'A16 les fabrique un par un. Les 23 structures en avaient chacune une. Elles en partagent maintenant deux, et la scène est passée de 28 programmes à 10, sans changement visible à l'image. Un essai refuse désormais plus de 12 programmes, et tout programme fabriqué après coup.
 
 ## Dix minutes d'affilée
 
@@ -50,6 +82,8 @@ La règle d'échelle passait sur le bouton « Structures » dès que le bouton d
 
 ## Pas encore prouvé
 
+- Pendant la seconde de préparation de la première visite, il reste deux images longues, de 0,3 à 0,5 s. La tête est immobile à ce moment-là.
+- Les dix minutes d'affilée datent d'avant l'entrée et le neurone. Le parcours complet a été mesuré sur deux minutes.
 - Sans gyroscope, tourner sur soi avec le téléphone bien droit ne bouge pas le cerveau. Seul le fait de le pencher compte.
 - Le modèle fin n'a été mesuré que quelques secondes, pas 10 minutes.
 - Le téléphone était branché et immobile. Rien n'est mesuré sur batterie, en 4G, ni sur iPhone.
@@ -59,7 +93,8 @@ La règle d'échelle passait sur le bouton « Structures » dès que le bouton d
 
 Site construit et servi (`pnpm build`, `pnpm servir`), téléphone branché, débogage USB autorisé, écran déverrouillé.
 
-- `node tests/telephone/mesurer.mjs entree` : 1 minute environ. L'entrée couche par couche, puis les ondes et le miroir ouvert : c'est la mesure qui manque pour clore les lots 5 et 6.
+- `node tests/telephone/mesurer.mjs entree` : 2 minutes environ. L'entrée couche par couche, les ondes, le miroir ouvert, puis la plongée jusqu'au neurone et le retour : à refaire à chaque nouvelle échelle.
+- `node tests/telephone/mesurer.mjs neurone` : 1 minute environ. La seconde moitié seulement, du tissu au neurone.
 - `node tests/telephone/mesurer.mjs capteurs` : 15 secondes environ.
 - `node tests/telephone/mesurer.mjs matrice` : 3 minutes environ.
 - `node tests/telephone/mesurer.mjs duree 600` : 10 minutes.

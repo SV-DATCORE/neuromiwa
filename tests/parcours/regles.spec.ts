@@ -2,13 +2,13 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { attendre3D, ouvrir } from './outils';
 
-const PAGES = ['/', '/fr/', '/ht/cerveau/', '/fr/cerveau/#miroir', '/fr/cerveau/hippocampe-gauche/', '/en/temoin/', '/page-absente/'];
+const PAGES = ['/', '/fr/', '/ht/cerveau/', '/fr/cerveau/#miroir', '/fr/cerveau/hippocampe-gauche/', '/fr/neurone/', '/ht/neurone/#miroir', '/en/neurone/gaine/', '/en/temoin/', '/page-absente/'];
 const sansDebordement = (page: Page): Promise<boolean> => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 
 for (const chemin of PAGES) {
   test(`accessibilité, signature et mise en page : ${chemin}`, async ({ page }, infos) => {
     await page.goto(chemin);
-    if (/cerveau|temoin/.test(chemin)) await attendre3D(page);
+    if (/cerveau|neurone|temoin/.test(chemin)) await attendre3D(page);
     const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
     expect(violations.map((v) => `${v.id} : ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
     expect(await sansDebordement(page)).toBe(true);
@@ -48,6 +48,28 @@ test('sécurité : politique stricte, aucun fichier venu d’ailleurs', async ({
   const entetes = (await request.get('/fr/')).headers();
   expect(entetes['x-content-type-options']).toBe('nosniff');
   expect(entetes['content-security-policy']).toContain('frame-ancestors');
+});
+
+test('le cerveau se prépare avec peu de programmes graphiques', async ({ page }) => {
+  // Chaque programme coûte environ 100 ms au Galaxy A16 : vingt-huit faisaient saccader les premières secondes.
+  await page.addInitScript(() => {
+    const suivi = { programmes: 0 };
+    const { linkProgram } = WebGL2RenderingContext.prototype;
+    WebGL2RenderingContext.prototype.linkProgram = function lier(programme) { suivi.programmes += 1; linkProgram.call(this, programme); };
+    Object.assign(window, { suivi });
+  });
+  await page.goto('/fr/cerveau/?webgl=1');
+  await attendre3D(page);
+  const compter = (): Promise<number> => page.evaluate(() => (window as unknown as { suivi: { programmes: number } }).suivi.programmes);
+  await page.waitForTimeout(500);
+  const programmes = await compter();
+  console.log(`cerveau : ${programmes} programmes graphiques`);
+  expect(programmes).toBeGreaterThan(0);
+  expect(programmes).toBeLessThanOrEqual(12);
+  // Choisir une structure ne doit rien fabriquer de nouveau : sur l'A16, le premier choix bloquait l'image 200 ms.
+  await page.evaluate(() => { (window as unknown as { neuromiwa: { choisir: (id: string) => void } }).neuromiwa.choisir('hippocampe-gauche'); });
+  await page.waitForTimeout(500);
+  expect(await compter()).toBe(programmes);
 });
 
 test('poids : le premier écran et la première scène tiennent dans le budget', async ({ page }, infos) => {

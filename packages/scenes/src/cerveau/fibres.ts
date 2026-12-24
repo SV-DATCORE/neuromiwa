@@ -86,7 +86,7 @@ export function creerFibres({ temps, vivant }: Contexte, proximite: Proximite, c
   const course = temps.mul(vivant).sub(attribute<'float'>('depart', 'float')).div(PERIODE_FIBRES_S).fract().mul(PERIODE_FIBRES_S * VITESSE_FIBRES);
   const ecart = attribute<'float'>('chemin', 'float').sub(course);
   const onde = profil(ecart, 0.0025, 0.007);
-  const repos = smoothstep(-0.040, -0.028, ecart).mul(smoothstep(-0.008, -0.018, ecart)); // juste après l'onde, la fibre se repose
+  const repos = smoothstep(-0.040, -0.028, ecart).mul(smoothstep(-0.018, -0.008, ecart).oneMinus()); // juste après l'onde, la fibre se repose
   matiere.positionNode = positionLocal.add(normalLocal.mul(onde.mul(GONFLEMENT)));
   const coeur = normalView.dot(positionViewDirection).abs();
   const portee = recul.div(PORTEE_DU_REGARD).negate().exp();

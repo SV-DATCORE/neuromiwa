@@ -27,13 +27,18 @@ export interface Etat {
   readonly dedans: boolean;
 }
 
+// Les deux côtés du miroir.
+export type Face = 'cerveau' | 'machine';
+
 export interface SceneActive {
   readonly triangles: number;
   readonly suivre: () => Etat; // appelé à chaque image, avant l'affichage
   readonly choisir: (point: string | null) => void;
   readonly viser: (ligne: Raycaster) => string | null;
+  readonly agir?: () => void; // le geste que la scène propose : sur le neurone, envoyer une entrée
   readonly couper?: (part: number) => void; // miroir : part de l'écran donnée au cerveau, de 1 (tout) à 0
   readonly montrer?: (presence: Exclude<Presence, 'rien'>) => void; // à la fin de l'entrée, le modèle paraît d'abord seul
+  readonly reperer?: (id: string, face: Face) => Vector3 | null; // où se trouve cet élément maintenant : la page y pose son icône d'information
   readonly cadrer: (vue: Vue, point: string | null) => Cadre;
   readonly liberer: () => void;
 }

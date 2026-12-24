@@ -8,12 +8,12 @@ importers:
 
   .:
     devDependencies:
-      '@neuromiwa/engine':
-        specifier: workspace:*
-        version: link:packages/engine
       '@axe-core/playwright':
         specifier: 4.14.1
         version: 4.14.1(playwright-core@1.66.1)
+      '@neuromiwa/engine':
+        specifier: workspace:*
+        version: link:packages/engine
       '@playwright/test':
         specifier: 1.66.1
         version: 1.66.1
@@ -80,9 +80,14 @@ importers:
       '@neuromiwa/engine':
         specifier: workspace:*
         version: link:../engine
+      '@neuromiwa/sim':
+        specifier: workspace:*
+        version: link:../sim
       three:
         specifier: 0.188.0
         version: 0.188.0
+
+  packages/sim: {}
 
   packages/ui:
     dependencies:

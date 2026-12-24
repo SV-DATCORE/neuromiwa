@@ -1,13 +1,14 @@
 // Le décor vivant : intérieur du crâne, bulle d'ouverture dans le cortex, tissu, liquide. Le fond dit toujours où l'on est.
 import {
-  AdditiveBlending, Data3DTexture, EquirectangularReflectionMapping, InstancedBufferAttribute, LinearFilter, RedFormat, RepeatWrapping, Sprite,
-  SpriteNodeMaterial, SRGBColorSpace, TextureLoader, UnsignedByteType, Vector3, Vector4, type Mesh, type Node, type Texture, type UniformNode,
+  AdditiveBlending, Data3DTexture, InstancedBufferAttribute, LinearFilter, RedFormat, Sprite,
+  SpriteNodeMaterial, UnsignedByteType, Vector3, Vector4, type Mesh, type Node, type UniformNode,
 } from 'three/webgpu';
 import {
   cameraPosition, equirectUV, float, fog, instancedBufferAttribute, int, mix, positionWorld, positionWorldDirection, screenUV, sin, smoothstep, texture, texture3D,
-  uniform, uv, vec2, vec3,
+  uniform, uv, vec3,
 } from 'three/tsl';
 import type { Contexte } from '@neuromiwa/engine';
+import { chargerPanorama, lireTissu, rendrePanorama } from '../panorama';
 import { creerFibres, creerHasard, PORTEE_DU_REGARD } from './fibres';
 import { profil } from './lueur';
 import { creerMachine } from './machine';
@@ -18,7 +19,6 @@ export const LUMIERE_DU_DECOR = 0.55;
 const BATTEMENTS_PAR_S = 1.1;
 const GRAINS = 260;
 const LARGEUR_BORD = 0.0035;
-const TOUR_DU_TISSU = 0.43; // tourne le panorama : ses plus beaux faisceaux sont devant quand on entre
 
 type Reel = Node<'float'>;
 type Vecteur = Node<'vec3'>;
@@ -37,12 +37,6 @@ export interface Decor {
   readonly fibres: Mesh;
   readonly grains: Sprite;
   readonly liberer: () => void;
-}
-
-async function chargerPanorama(adresse: string): Promise<Texture> {
-  const image = await new TextureLoader().loadAsync(adresse);
-  // Sans mipmaps, sinon une couture apparaît à l'arrière du panorama.
-  return Object.assign(image, { colorSpace: SRGBColorSpace, mapping: EquirectangularReflectionMapping, wrapS: RepeatWrapping, generateMipmaps: false, minFilter: LinearFilter });
 }
 
 // Battement de cœur : deux petites poussées de lumière, puis un repos.
@@ -80,7 +74,7 @@ function creerGrains({ temps, vivant }: Contexte, reglages: Reglages, chair: Nod
   matiere.positionNode = place.add(derive);
   matiere.scaleNode = float(0.0011).add(sin(place.x.mul(4000)).mul(0.0005));
   matiere.colorNode = mix(vec3(1, 0.62, 0.48), vec3(0.62, 0.80, 1), reglages.immersion);
-  matiere.opacityNode = smoothstep(0.5, 0.05, uv().sub(0.5).length()).mul(0.32);
+  matiere.opacityNode = smoothstep(0.05, 0.5, uv().sub(0.5).length()).oneMinus().mul(0.32);
   matiere.maskNode = chair;
   const grains = new Sprite(matiere);
   grains.count = GRAINS;
@@ -104,7 +98,7 @@ export async function creerDecor(contexte: Contexte, carte: Carte): Promise<Deco
   const coupe = uniform(1);
   const chair = screenUV.x.lessThan(coupe);
   const reglages: Reglages = { rayon: uniform(0), immersion: uniform(0), brume: uniform(1) };
-  const versLeFond = (direction: Vecteur): Vecteur => texture(tissu, equirectUV(direction).add(vec2(TOUR_DU_TISSU, 0))).rgb.mul(1.3);
+  const versLeFond = lireTissu(tissu);
 
   // Où mène un regard au bout de la bulle ? Négatif : il est passé par le trou, on voit le tissu. Positif : on voit encore le crâne.
   const sonde = creerSonde(carte);
@@ -112,7 +106,7 @@ export async function creerDecor(contexte: Contexte, carte: Carte): Promise<Deco
   const ouvert = reglages.rayon.greaterThan(0);
 
   const crane = texture(cavite, equirectUV(positionWorldDirection)).rgb.mul(battement(contexte).mul(0.16).add(0.86));
-  const parLeTrou = ouvert.select(smoothstep(0.5, -1.5, auBoutDeLaBulle(positionWorldDirection)), 0);
+  const parLeTrou = ouvert.select(smoothstep(-1.5, 0.5, auBoutDeLaBulle(positionWorldDirection)).oneMinus(), 0);
   const corps = mix(crane, versLeFond(positionWorldDirection), reglages.immersion.max(parLeTrou));
   scene.backgroundNode = chair.select(corps, texture(circuits, equirectUV(positionWorldDirection)).rgb);
   scene.environment = cavite;
@@ -152,7 +146,8 @@ export async function creerDecor(contexte: Contexte, carte: Carte): Promise<Deco
       scene.fogNode = null;
       scene.environment = null;
       machine.liberer();
-      [cavite, tissu, circuits, sonde.image, fibres.geometry, fibres.material, grains.material].flat().forEach((x) => { x.dispose(); });
+      [cavite, tissu, circuits].forEach(rendrePanorama);
+      [sonde.image, fibres.geometry, fibres.material, grains.material].flat().forEach((x) => { x.dispose(); });
     },
   };
 }

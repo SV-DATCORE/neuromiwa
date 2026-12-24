@@ -12,7 +12,8 @@
     "types": "tsc --noEmit",
     "test": "vitest run --coverage",
     "parcours": "playwright test",
-    "controler": "pnpm types && pnpm test && pnpm build && pnpm parcours"
+    "fluidite": "playwright test --grep @fluidite --workers=1",
+    "controler": "pnpm types && pnpm test && pnpm build && pnpm parcours && pnpm fluidite"
   },
   "devDependencies": {
     "@neuromiwa/engine": "workspace:*",

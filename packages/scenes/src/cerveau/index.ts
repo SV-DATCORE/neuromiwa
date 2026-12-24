@@ -1,12 +1,13 @@
 // Échelle 1 : le cerveau entier, ses 23 structures, et l'entrée dans le tissu.
-import { Vector3 } from 'three/webgpu';
-import { distancePour, type Cadre, type Contexte, type DefinitionScene, type Fidelite, type Presence, type SceneActive, type Vue } from '@neuromiwa/engine';
+import { Vector3, type Box3 } from 'three/webgpu';
+import { distancePour, type Cadre, type Contexte, type DefinitionScene, type Face, type Fidelite, type Presence, type SceneActive, type Vue } from '@neuromiwa/engine';
 import { entree } from '../entree';
 import { creerDecor } from './decor';
 import { creerOndesSurface } from './ondes';
 import { auFond, decoderProximite, immersion, lieu, lireProximite, LIEUX, rayonOuverture, type FichierProximite } from './penetration';
 import { chargerPieces } from './pieces';
 import LISTE from './pieces.json';
+import { PLACES } from '../places';
 
 const CENTRE = new Vector3(0, 0, 0);
 const MARGE = 0.86;
@@ -17,6 +18,8 @@ const SENS: Readonly<Record<Exclude<Vue, 'retour'>, Vector3>> = {
   droite: new Vector3(1, 0.12, 0), gauche: new Vector3(-1, 0.12, 0), avant: new Vector3(0, 0.12, -1), dessus: new Vector3(0, 1, 0.01), dessous: new Vector3(0, -1, 0.01),
 };
 const ENTREE: Cadre = { cible: new Vector3(0.010, -0.002, 0.002), sens: SENS.entree, distance: 0.046, duree: 5200 };
+
+const piedDe = (boite: Box3): Vector3 => boite.getCenter(new Vector3()).setY(boite.min.y);
 
 async function lireCarte(adresse: string): Promise<FichierProximite> {
   const reponse = await fetch(adresse);
@@ -36,6 +39,16 @@ async function charger(contexte: Contexte): Promise<SceneActive> {
   const recul = (taille: number, marge = 1): number => distancePour(camera.fov, camera.aspect, taille, marge);
   let choix: string | null = null;
   let presence: Exclude<Presence, 'rien'> = 'tout';
+  let piedChoisi: Vector3 | null = null; // le bas de la structure choisie : son icône s'y pose sans la cacher
+
+  // Une comparaison ne vise pas une pièce : le cortex et le réseau sont partout. Son icône reste donc devant le modèle pendant qu'il tourne.
+  const surLeModele = (id: string, face: Face): Vector3 | null => {
+    const place = PLACES.cerveau?.[id]?.[face];
+    if (!place) return null;
+    const profondeur = camera.position.distanceTo(CENTRE);
+    const demi = Math.min(profondeur, recul(rayon, MARGE)) * Math.tan((camera.fov * Math.PI) / 360) * Math.min(1, camera.aspect);
+    return new Vector3(place.x * demi, place.y * demi, -profondeur).applyMatrix4(camera.matrixWorld);
+  };
 
   // De près, une structure se regarde par son côté du cerveau, avec le contour entier comme repère.
   const cadrerPiece = (id: string): Cadre => {
@@ -56,7 +69,8 @@ async function charger(contexte: Contexte): Promise<SceneActive> {
       pieces.situer(auFond(distance));
       return { lieu: lieu(distance), dedans: distance < 0 };
     },
-    choisir: (id) => { choix = id; pieces.isoler(id); },
+    choisir: (id) => { choix = id; piedChoisi = id ? piedDe(pieces.boite(id)) : null; pieces.isoler(id); },
+    reperer: (id, face) => (id === choix ? piedChoisi : surLeModele(id, face)),
     couper: decor.couper,
     montrer: (nouvelle) => {
       if (nouvelle === presence) return;

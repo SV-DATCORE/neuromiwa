@@ -8,3 +8,5 @@ export { Regle } from './Regle';
 export { Signature } from './Signature';
 export { Comparaison } from './Comparaison';
 export { Miroir } from './Miroir';
+export { Reperes } from './Reperes';
+export type { Repere } from './Reperes';
