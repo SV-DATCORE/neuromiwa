@@ -176,6 +176,8 @@ export function Visite({ langue, depart, mondes, textes, preversion }: Propriete
     return () => { clearTimeout(minuteur); };
   }, [nomPage, enPassage, phase]);
   const action = textes.actions[scene]; // le geste propre à cette échelle
+  const placeLibre = !parIcone || (!comparaison && !ficheLue && reperes.length === 0); // sur téléphone, elle ne couvre ni carte ni icône
+  const explication = prete && lieu && placeLibre ? textes.explications[lieu] : undefined; // ce que le visiteur vient de déclencher
   const voisine = VERS[scene];
   const passage = voisine && connues.includes(voisine) && (action !== undefined || dedans || enPassage || !prete) ? textes.passages[scene] : undefined; // du cerveau, on plonge depuis l'intérieur
   const volets = suite ? [
@@ -197,6 +199,7 @@ export function Visite({ langue, depart, mondes, textes, preversion }: Propriete
         {enTraversee ? (
           <Traversee textes={textes} enCours={traversee === 'cours'} couche={couches.find((c) => c.id === etape)} attente={phase === 'attente'} surEntrer={entrer} surPasser={finir} />
         ) : <>
+        {action ? <div className="explication" aria-live="polite">{explication ? <p>{explication}</p> : null}</div> : null}
         {parIcone ? echelle : null}
         <div className="rang">
           {prete && action ? <button type="button" className="principal" onClick={moteur.agir}>{action}</button> : null}
@@ -236,6 +239,7 @@ export function Visite({ langue, depart, mondes, textes, preversion }: Propriete
         {comparaison ? (
           <Comparaison id={comparaison.id} cerveau={comparaison.cerveau} machine={comparaison.machine} verdict={textes.miroir.verdicts[comparaison.verdict]}
             points={[{ titre: textes.miroir.rapproche, texte: comparaison.rapproche }, { titre: textes.miroir.casse, texte: comparaison.casse }]}
+            titreSources={textes.carte.sources} sources={comparaison.sources}
             note={textes.miroir.illustration}
             suivante={textes.miroir.suivante.replace('{n}', String(rang % comparaisons.length + 1)).replace('{total}', String(comparaisons.length))} fermer={parIcone ? textes.boutons.fermerCarte : textes.boutons.fermerMiroir}
             surSuivante={() => { setRang(rang + 1); }} surFermer={parIcone ? fermerCarte : fermerMiroir} />

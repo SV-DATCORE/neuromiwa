@@ -97,3 +97,26 @@ test('changer de langue garde le miroir ouvert, et sans 3D les comparaisons rest
   await expect(page.getByRole('heading', { name: 'Newòn / Newòn atifisyèl' })).toBeVisible();
   await expect(page.locator('canvas')).toHaveCount(0);
 });
+
+for (const chemin of ['/fr/cerveau/#miroir', '/ht/cerveau/#miroir', '/en/neurone/#miroir']) {
+  test(`« Autre comparaison » ne bouge pas d’une comparaison à l’autre, et chacune cite ses sources (${chemin})`, async ({ page }) => {
+    await page.addInitScript(() => { localStorage.setItem('neuromiwa.preferences', JSON.stringify({ image: 'texte', entreeVue: true })); });
+    await ouvrir(page, chemin);
+    await ouvrirCarte(page);
+    const bouton = page.locator('.comparaison .suivante');
+    const depart = await bouton.boundingBox();
+    const lus = new Set<string>();
+    for (let i = 0; i < (chemin.includes('neurone') ? 2 : 4); i += 1) {
+      lus.add(await page.locator('.comparaison h2').innerText());
+      expect(await bouton.boundingBox()).toEqual(depart);
+      const liens = page.locator('.comparaison .sources a');
+      expect(await liens.count()).toBeGreaterThan(0);
+      for (const lien of await liens.all()) await expect(lien).toHaveAttribute('href', /^https:\/\//);
+      await liens.last().scrollIntoViewIfNeeded(); // même en bas du texte, le bouton reste à sa place
+      expect(await bouton.boundingBox()).toEqual(depart);
+      await bouton.click();
+      await expect.poll(() => page.locator('.comparaison').evaluate((c) => c.scrollTop)).toBe(0);
+    }
+    expect(lus.size).toBe(chemin.includes('neurone') ? 2 : 4);
+  });
+}

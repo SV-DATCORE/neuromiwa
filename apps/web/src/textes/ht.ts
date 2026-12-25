@@ -19,6 +19,10 @@ export const ht: Textes = {
   boutons: { information: 'Enfòmasyon', entrer: 'Antre nan sèvo a', sortir: 'Soti', structures: 'Estrikti', fermerListe: 'Fèmen lis la', fermerCarte: 'Fèmen kat la', reglages: 'Reglaj', fermer: 'Fèmen', charger3d: 'Chaje 3D a', incliner: 'Limen mouvman an', miroir: 'Konpare ak IA', fermerMiroir: 'Fèmen miwa a' },
   passages: { cerveau: 'Wè yon newòn', neurone: 'Remonte nan sèvo a' },
   actions: { neurone: 'Voye yon siyal' },
+  explications: {
+    somme: 'Yon sèl siyal efase vit. Lè yo rapwoche, yo adisyone: nan similasyon sa a, twa siyal sifi pou depase limit la.',
+    impulsion: 'Siyal ou yo adisyone jiskaske yo depase limit la. Lè sa a, newòn nan voye yon enpilsyon, prèske toujou menm fòs, epi li bezwen yon ti repo anvan li reponn ankò.',
+  },
   traversee: { titre: 'Antre', avertissement: 'Ou pral antre nan yon sèvo moun.', entrer: 'Antre', passer: 'Sote', revoir: 'Revwa antre a', schematique: 'Desen chematik', mesure: 'Fòm ki soti nan yon IRM', source: 'Sous', charge: 'Sèvo a ap chaje…' },
   vues: { titre: 'Vi', droite: 'Dwat', gauche: 'Goch', avant: 'Devan', dessus: 'Anwo', dessous: 'Anba' },
   langues: 'Lang',

@@ -38,6 +38,9 @@ describe('scènes et textes', () => {
     }
     for (const l of ['plongee', 'remontee', 'echec']) expect(TEXTES[langue].lieux[l]).toBeTruthy();
     for (const s of ['cerveau', 'neurone']) for (const liste of [TEXTES[langue].passages, TEXTES[langue].signaux, TEXTES[langue].reglages.credits, TEXTES[langue].reglages.illustrations]) expect(liste[s]).toBeTruthy();
+    const { explications } = TEXTES[langue];
+    expect(Object.keys(explications)).toEqual(['somme', 'impulsion']); // ce que l'on explique au moment où le visiteur le déclenche
+    for (const [cle, phrase] of Object.entries(explications)) { expect(SCENES.some((s) => s.lieux.includes(cle))).toBe(true); expect(phrase.split(/\s+/).length).toBeLessThanOrEqual(42); }
     expect(TEXTES[langue].reglages.credits.neurone).toMatch(/Molnár.*NeuroMorpho\.Org.*107146.*CC BY 4\.0/); // demandé par la licence du tracé
     expect(TEXTES[langue].carte.volume).toContain('{v}');
   });

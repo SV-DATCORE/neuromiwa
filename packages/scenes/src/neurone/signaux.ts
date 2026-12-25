@@ -2,8 +2,8 @@
 import { DataTexture, LinearFilter, RedFormat, RepeatWrapping, UnsignedByteType, Vector3, type Node } from 'three/webgpu';
 import { float, int, smoothstep, texture, uniform, uv, vec2 } from 'three/tsl';
 import type { Contexte } from '@neuromiwa/engine';
-import { creerNeurone, type Neurone } from '@neuromiwa/sim';
-import { cycleDe, entreeDuVisiteur, entreesDuCycle, placeDe, VITESSE_AXONE, VITESSE_DENDRITES, type Arrivee } from './rythme';
+import { creerNeurone, REPOS_MV, type Neurone } from '@neuromiwa/sim';
+import { cycleDe, eclatDe, entreeDuVisiteur, entreesDuCycle, placeDe, VITESSE_AXONE, VITESSE_DENDRITES, type Arrivee } from './rythme';
 
 type Reel = Node<'float'>;
 export const LIEUX = ['neurone', 'somme', 'impulsion'] as const;
@@ -27,8 +27,9 @@ const RETOUR_MM = 0.24; // l'impulsion remonte aussi dans les dendrites, en s'af
 const PIC = 0.55; // sans brûler le relief du corps cellulaire
 const SAUT_MS = 2; // au-delà, on rejoue la simulation au lieu de l'avancer
 const MEMOIRE_MS = 14;
-const CALME_MS = 10; // après un geste du visiteur, le neurone lui laisse la main
-const SOUVENIR_MS = 4;
+const CALME_MS = 10; // après un geste du visiteur, le neurone lui laisse la main ; l'annonce reste affichée d'autant
+const ECART_REPOS_MV = 10; // en dessous, aucune impulsion n'est en cours : revenir au repos ne change presque pas l'image, et évite d'attendre une membrane qui hésite sous le seuil
+const SERIE_MS = 4; // au-delà, un nouveau geste commence une autre série
 
 const part = (mv: number): number => (mv - BAS_MV) / (HAUT_MV - BAS_MV);
 
@@ -57,6 +58,8 @@ export function creerSignaux({ vivant }: Pick<Contexte, 'vivant'>): Signaux {
   let dernierGeste = -Infinity;
   let premierGeste = -Infinity; // de la série en cours
   let derniereImpulsion = -Infinity;
+  let enAttente = false; // une série commence : ses entrées attendent que le neurone ait fini ce qu'il faisait de lui-même
+  let retenues = 0; // entrées du visiteur arrivées pendant cette attente
   let actives: readonly Arrivee[] = [];
   const ajouter = (arrivees: readonly Arrivee[]): void => { actives = [...actives, ...arrivees.filter((a) => a.arrivee >= jusqua)]; }; // le passé ne se rejoue pas d'un bloc
   const rejouer = (instant: number): void => {
@@ -64,6 +67,17 @@ export function creerSignaux({ vivant }: Pick<Contexte, 'vivant'>): Signaux {
     neurone = creerNeurone(jusqua);
     cycle = cycleDe(jusqua);
     actives = [];
+    enAttente = false;
+    retenues = 0;
+  };
+  // Juste après une impulsion, un neurone ne répond plus. S'il s'est déclenché de lui-même, le visiteur n'y est pour rien : sa série part d'un neurone au repos.
+  const accueillir = (instant: number): void => {
+    if (!enAttente || neurone.tension() >= REPOS_MV + ECART_REPOS_MV) return;
+    neurone.oublier();
+    neurone.reposer();
+    Array.from({ length: retenues }).forEach(() => { neurone.recevoir({ instant }); });
+    enAttente = false;
+    retenues = 0;
   };
   return {
     dendrites: pic(tension(chemin.div(VITESSE_DENDRITES))).mul(chemin.div(RETOUR_MM).negate().exp()).mul(PIC).add(entrees).add(charge),
@@ -75,29 +89,36 @@ export function creerSignaux({ vivant }: Pick<Contexte, 'vivant'>): Signaux {
         if (anime && instant - dernierGeste > CALME_MS) ajouter(entreesDuCycle(cycle));
         cycle += 1;
       }
+      accueillir(jusqua);
       const avant = neurone.impulsions();
-      // Une entrée ne compte qu'une fois arrivée : ce que l'on voit et ce que l'on calcule restent d'accord.
-      actives.filter((a) => a.arrivee <= instant).forEach(({ arrivee }) => { neurone.recevoir({ instant: arrivee }); });
+      // Une entrée ne compte qu'une fois arrivée, et une entrée qui s'efface ne compte pas : ce que l'on voit et ce que l'on calcule restent d'accord.
+      actives.filter((a) => a.arrivee <= instant && a.eteinte === undefined).forEach(({ arrivee, visiteur }) => {
+        if (enAttente && visiteur) retenues += 1; else neurone.recevoir({ instant: arrivee });
+      });
       neurone.avancerJusqua(instant);
       jusqua = instant;
-      if (neurone.impulsions() > avant) derniereImpulsion = instant;
+      if (neurone.impulsions() > avant && !enAttente) derniereImpulsion = instant;
       actives = actives.filter((a) => a.arrivee > instant);
-      const visibles = actives.flatMap((a) => { const mm = placeDe(a, instant); return mm === null ? [] : [{ branche: a.branche, mm, force: Math.min(1, (instant - a.depart) * 8) }]; });
+      const visibles = actives.flatMap((a) => { const mm = placeDe(a, instant); return mm === null ? [] : [{ branche: a.branche, mm, force: eclatDe(a, instant) }]; });
       places.forEach((p, i) => { const v = visibles[i]; p.value.set(v?.branche ?? -1, v?.mm ?? 0, v?.force ?? 0); });
       neurone.historique.tensions.forEach((v, i) => { octets[i] = Math.round(255 * Math.min(1, Math.max(0, part(v)))); });
       image.needsUpdate = true;
       tete.value = ((instant / pas) % taille) / taille;
     },
     envoyer: (instant) => {
-      if (instant - dernierGeste > SOUVENIR_MS) premierGeste = instant;
+      if (instant - dernierGeste > SERIE_MS) {
+        premierGeste = instant;
+        neurone.oublier(); // l'effet des entrées spontanées ne s'ajoute pas au sien
+        enAttente = true;
+      }
       dernierGeste = instant;
-      if (vivant.value) actives = actives.filter((a) => a.depart <= instant); // les entrées encore à venir laissent la place au visiteur
+      if (vivant.value) actives = actives.filter((a) => a.depart <= instant).map((a) => (a.visiteur || a.eteinte !== undefined ? a : { ...a, eteinte: instant })); // les entrées spontanées laissent la place au visiteur : à venir, elles ne partent pas ; en route, elles s'effacent
       ajouter([entreeDuVisiteur(instant, gestes)]);
       gestes += 1;
     },
     lieu: (instant) => {
-      if (instant - dernierGeste > SOUVENIR_MS + 1) return 'neurone';
-      return derniereImpulsion >= premierGeste ? 'impulsion' : 'somme';
+      if (instant - dernierGeste > CALME_MS) return 'neurone';
+      return derniereImpulsion > premierGeste ? 'impulsion' : 'somme';
     },
     liberer: () => { image.dispose(); },
   };

@@ -48,6 +48,28 @@ describe('le neurone', () => {
     expect(jouer([...volee, ...volee.map((t) => t + 1.6)]).impulsions).toBe(1);
     expect(jouer([...volee, ...volee.map((t) => t + 12)], 20).impulsions).toBe(2);
   });
+  it('remis au repos juste après une impulsion, il répond de nouveau, sans effacer l’impulsion déjà partie', () => {
+    const volee = [1, 1.1, 1.2];
+    const neurone = creerNeurone();
+    [...volee, ...volee.map((t) => t + 3)].forEach((instant) => { neurone.recevoir({ instant }); });
+    neurone.avancerJusqua(3.9);
+    expect(neurone.impulsions()).toBe(1);
+    const avant = Math.max(...neurone.historique.tensions);
+    neurone.reposer();
+    expect(neurone.tension()).toBe(REPOS_MV);
+    expect(Math.max(...neurone.historique.tensions)).toBe(avant);
+    neurone.avancerJusqua(12);
+    expect(neurone.impulsions()).toBe(2);
+  });
+  it('oublier éteint toutes les entrées reçues, même celle arrivée dans le dernier pas de calcul', () => {
+    const neurone = creerNeurone();
+    [1, 1.1, 1.2045].forEach((instant) => { neurone.recevoir({ instant }); });
+    neurone.avancerJusqua(1.205); // la troisième est reçue, mais pas encore comptée
+    neurone.oublier();
+    neurone.reposer();
+    neurone.avancerJusqua(2.5);
+    expect(Math.abs(neurone.tension() - REPOS_MV)).toBeLessThan(0.2);
+  });
   it('garde les dernières tensions, au bon endroit', () => {
     const neurone = creerNeurone(500);
     neurone.recevoir({ instant: 501, force: 3 });

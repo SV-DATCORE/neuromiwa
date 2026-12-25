@@ -19,6 +19,11 @@ export const fr = {
   boutons: { information: 'Informations', entrer: 'Entrer dans le cerveau', sortir: 'Sortir du cerveau', structures: 'Structures', fermerListe: 'Fermer la liste', fermerCarte: 'Fermer la carte', reglages: 'Réglages', fermer: 'Fermer', charger3d: 'Charger la 3D', incliner: 'Incliner pour explorer', miroir: 'Comparer à l’IA', fermerMiroir: 'Fermer le miroir' },
   passages: { cerveau: 'Voir un neurone', neurone: 'Remonter au cerveau' } as Readonly<Record<string, string>>,
   actions: { neurone: 'Envoyer une entrée' } as Readonly<Record<string, string>>,
+  // Affichée quand le visiteur vient d’envoyer une entrée, puis quand le seuil est franchi. Trois : la valeur de la simulation (packages/sim).
+  explications: {
+    somme: 'Une entrée seule s’efface vite. Rapprochées, elles s’additionnent : dans cette simulation, trois suffisent pour franchir le seuil.',
+    impulsion: 'Vos entrées se sont additionnées jusqu’au seuil. Le neurone déclenche alors une impulsion, presque toujours de la même force, puis il lui faut un court repos avant de répondre de nouveau.',
+  } as Readonly<Record<string, string>>,
   traversee: { titre: 'Introduction', avertissement: 'Vous allez entrer dans un cerveau humain.', entrer: 'Entrer', passer: 'Passer l’introduction', revoir: 'Revoir l’introduction', schematique: 'Dessin schématique', mesure: 'Forme tirée d’une IRM', source: 'Source', charge: 'Chargement du cerveau…' },
   vues: { titre: 'Vues', droite: 'Droite', gauche: 'Gauche', avant: 'Avant', dessus: 'Dessus', dessous: 'Dessous' },
   langues: 'Langue',

@@ -84,9 +84,12 @@ test('une entrée ne suffit pas, trois entrées rapprochées déclenchent une im
   const envoyer = page.getByRole('button', { name: 'Envoyer une entrée' });
   await envoyer.click();
   await expect(statut(page)).toHaveText(/Entrée envoyée/);
-  await expect(statut(page)).toHaveText('Face à un neurone, dans le cortex', { timeout: 10_000 }); // rien n'est parti
+  await expect(page.locator('.explication')).toContainText('trois suffisent pour franchir le seuil');
+  await expect(statut(page)).toHaveText('Face à un neurone, dans le cortex', { timeout: 15_000 }); // rien n'est parti
+  await expect(page.locator('.explication')).toBeEmpty();
   for (let i = 0; i < 3; i += 1) { await envoyer.click(); await page.waitForTimeout(500); }
   await expect(statut(page)).toHaveText(/Seuil franchi/, { timeout: 10_000 });
+  await expect(page.locator('.explication')).toContainText('Vos entrées se sont additionnées');
 });
 
 test('en mouvement réduit, on passe d’une échelle à l’autre et l’impulsion se déclenche', async ({ page }) => {

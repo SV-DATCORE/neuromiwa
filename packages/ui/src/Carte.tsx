@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, type ReactNode } from 'react';
+import { Sources, type SourceAffichee } from './Sources';
 
 export interface Volet {
   readonly cle: string;
@@ -7,7 +8,7 @@ export interface Volet {
   readonly texte: string;
   readonly chiffre?: string | null;
   readonly verdict?: string;
-  readonly sources: readonly { readonly id: string; readonly texte: string; readonly titre: string; readonly lien: string }[];
+  readonly sources: readonly SourceAffichee[];
   readonly ouvert?: boolean;
 }
 export interface ProprietesCarte {
@@ -30,12 +31,7 @@ function VoletCarte({ volet, titreSources }: { readonly volet: Volet; readonly t
       {volet.verdict ? <p className="verdict">{volet.verdict}</p> : null}
       <p>{volet.texte}</p>
       {volet.chiffre ? <p className="chiffre">{volet.chiffre}</p> : null}
-      {volet.sources.length > 0 ? (
-        <>
-          <p className="carte-detail">{titreSources}</p>
-          <ul className="sources">{volet.sources.map((s) => <li key={s.id}><a href={s.lien} target="_blank" rel="noopener noreferrer" title={s.titre}>{s.texte}</a></li>)}</ul>
-        </>
-      ) : null}
+      <Sources titre={titreSources} sources={volet.sources} />
     </details>
   );
 }

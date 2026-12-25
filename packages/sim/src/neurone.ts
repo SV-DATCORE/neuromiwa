@@ -8,6 +8,8 @@ export interface Neurone {
   readonly tension: () => number;
   readonly impulsions: () => number; // nombre d'impulsions depuis le début
   readonly recevoir: (entree: Entree) => void;
+  readonly oublier: () => void; // l'effet des entrées déjà reçues s'éteint
+  readonly reposer: () => void; // la membrane revient au repos ; les tensions passées restent
   readonly avancerJusqua: (instant: number) => void;
 }
 
@@ -45,6 +47,11 @@ export function creerNeurone(depart = 0): Neurone {
     tension: () => membrane.v,
     impulsions: () => impulsions,
     recevoir: (entree) => { attente = [...attente, entree]; },
+    oublier: () => {
+      courant = 0;
+      attente = [];
+    },
+    reposer: () => { membrane = auRepos(); },
     avancerJusqua: (instant) => { while (rang * PAS_MS < instant) faireUnPas(); },
   };
 }

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { neurone } from '../index';
 import { STRUCTURES } from '../structures';
 import { PIECES_MACHINE, placeEntree } from './machine';
-import { cycleDe, DENDRITES, entreeDuVisiteur, entreesDuCycle, placeDe } from './rythme';
+import { cycleDe, DENDRITES, eclatDe, EFFACEMENT_MS, entreeDuVisiteur, entreesDuCycle, placeDe } from './rythme';
 import { creerSignaux } from './signaux';
 import { viserParmi, type Reperes } from './viser';
 
@@ -47,6 +47,12 @@ describe('rythme des entrées', () => {
     expect([placeDe(e, 9.9), placeDe(e, 10), placeDe(e, e.arrivee + 0.01)]).toEqual([null, e.mm, null]);
     expect(placeDe(e, (e.depart + e.arrivee) / 2)).toBeCloseTo(e.mm / 2);
   });
+  it('une entrée qui laisse la place au visiteur s’efface en douceur, sans disparaître d’un coup', () => {
+    const e = { ...entreeDuVisiteur(10, 0), eteinte: 10.2 };
+    expect(eclatDe(e, 10.2)).toBe(1);
+    expect(eclatDe(e, 10.2 + EFFACEMENT_MS / 2)).toBeCloseTo(0.5);
+    expect(eclatDe(e, 10.2 + EFFACEMENT_MS * 2)).toBe(0);
+  });
 });
 
 describe('signaux du neurone', () => {
@@ -54,8 +60,8 @@ describe('signaux du neurone', () => {
     const signaux = creerSignaux({ vivant: { value: vivant } as never });
     const vus: string[] = [];
     for (let t = 0; t <= fin; t += 1 / 30) {
-      gestes.filter((g) => g > t - 1 / 30 && g <= t).forEach(() => { signaux.envoyer(t); });
       signaux.suivre(t, vivant > 0);
+      gestes.filter((g) => g > t - 1 / 30 && g <= t).forEach(() => { signaux.envoyer(t); }); // comme dans la page : l'appui arrive après l'image
       const lieu = signaux.lieu(t);
       if (vus.at(-1) !== lieu) vus.push(lieu);
     }
@@ -63,11 +69,33 @@ describe('signaux du neurone', () => {
     return vus;
   };
   it('sans geste, rien n’est annoncé, même quand une impulsion passe', () => { expect(jouer(1, [], 9)).toEqual(['neurone']); });
-  it('une seule entrée ne suffit pas', () => { expect(jouer(0, [1], 9)).toEqual(['neurone', 'somme', 'neurone']); });
-  it.each([0, 1])('trois entrées rapprochées déclenchent une impulsion (mouvement : %s)', (vivant) => { expect(jouer(vivant, [1, 2, 3], 12)).toEqual(['neurone', 'somme', 'impulsion', 'neurone']); });
+  it('une seule entrée ne suffit pas', () => { expect(jouer(0, [1], 14)).toEqual(['neurone', 'somme', 'neurone']); });
+  it.each([0, 1])('trois entrées rapprochées déclenchent une impulsion (mouvement : %s)', (vivant) => { expect(jouer(vivant, [1, 2, 3], 14)).toEqual(['neurone', 'somme', 'impulsion', 'neurone']); });
+  // Tous les départs du cycle, et de près autour des moments où le neurone se déclenche de lui-même.
+  const DEPARTS = [...Array.from({ length: 65 }, (_, i) => 0.2 + i * 0.53), ...Array.from({ length: 110 }, (_, i) => 2.3 + i / 30)];
+  it.each([[3, 0.1], [3, 0.5], [3, 1], [6, 0.25]])('%i entrées, une toutes les %f s : le seuil est franchi, quel que soit l’instant du premier geste', (nombre, ecart) => {
+    const DELAI_MAX = 5; // au pire, il finit d'abord sa propre impulsion
+    // Le neurone se déclenche aussi de lui-même : ce qu'il vient de faire ne doit jamais rendre le visiteur impuissant.
+    const manques = DEPARTS.filter((debut) => {
+      const gestes = Array.from({ length: nombre }, (_, i) => debut + i * ecart);
+      return !jouer(1, gestes, debut + (nombre - 1) * ecart + DELAI_MAX).includes('impulsion');
+    });
+    expect(manques).toEqual([]);
+  });
+  it.each([[1, 1], [2, 0.3]])('%i entrée(s) : le seuil n’est jamais annoncé, même si le neurone se déclenche de lui-même au même moment', (nombre, ecart) => {
+    const annonces = DEPARTS.filter((debut) => jouer(1, Array.from({ length: nombre }, (_, i) => debut + i * ecart), debut + nombre * ecart + 4).includes('impulsion'));
+    expect(annonces).toEqual([]);
+  });
+  it('après sa propre impulsion, une nouvelle série du visiteur en déclenche une autre', () => {
+    expect(jouer(1, [1, 1.5, 2, 7, 7.5, 8], 14)).toEqual(['neurone', 'somme', 'impulsion', 'somme', 'impulsion']);
+  });
+  it('l’annonce reste le temps d’être lue, puis s’efface avant que le neurone ne reparte de lui-même', () => {
+    expect(jouer(1, [1], 10.5)).toEqual(['neurone', 'somme']);
+    expect(jouer(1, [1], 11.5)).toEqual(['neurone', 'somme', 'neurone']);
+  });
   it('une entrée retirée de l’écran ne compte pas dans le calcul', () => {
     // Au départ, quatre entrées spontanées sont prévues : elles suffiraient. Le geste du visiteur les remplace, et une seule entrée ne suffit pas.
-    expect(jouer(1, [0.1], 7)).toEqual(['neurone', 'somme', 'neurone']);
+    expect(jouer(1, [0.1], 7)).toEqual(['neurone', 'somme']);
   });
   it('un saut dans le temps rejoue la simulation au lieu de la bloquer', () => {
     const signaux = creerSignaux({ vivant: { value: 1 } as never });

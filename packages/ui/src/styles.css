@@ -36,8 +36,15 @@ button:hover, .bouton:hover { border-color: var(--trait-vif); }
 .verdict { display: inline-block; margin: 0 0 8px; padding: 3px 12px; border-radius: 999px; background: var(--accent); color: var(--sur-accent); font-size: .85rem; font-weight: 650; }
 .comparaison p { font-size: .95rem; }
 .comparaison p b { display: block; color: var(--doux); font-size: .82rem; font-weight: 600; }
-@media (max-width: 640px) { .comparaison p b { display: inline; } .carte.comparaison { max-height: 44dvh; } }
-.comparaison .suivante { width: 100%; margin-top: 4px; }
+.carte.comparaison { display: flex; flex-direction: column; padding-top: 0; scroll-padding-top: 68px; }
+.comparaison > * { flex: none; }
+.comparaison h2 { margin-right: 0; }
+.comparaison .verdict { align-self: flex-start; }
+/* En haut de la carte, et toujours visible : le bouton reste sous le doigt d'une comparaison à l'autre. */
+.comparaison-barre { order: -1; position: sticky; top: 0; z-index: 1; display: flex; gap: 6px; margin: 0 -16px 10px; padding: 8px 6px 8px 16px; border-bottom: 1px solid var(--trait); background: var(--plein); }
+.comparaison-barre .suivante { flex: 1; padding: 0 10px; }
+.comparaison-barre .carte-fermer { position: static; flex: none; }
+@media (max-width: 640px) { .comparaison p b { display: inline; } .carte.comparaison { height: 44dvh; max-height: none; } } /* une hauteur fixe : sur téléphone, la carte est posée en bas */
 
 .miroir { --haut: 46%; position: absolute; inset: 0; z-index: 1; overflow: clip; pointer-events: none; } /* « clip » : ne défile jamais, même quand le clavier vise un bouton du bord */
 .miroir[data-ouvert="false"] { visibility: hidden; transition: visibility 0s 1.1s; } /* attend la fin de la fermeture */

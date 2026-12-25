@@ -19,6 +19,10 @@ export const en: Textes = {
   boutons: { information: 'Information', entrer: 'Enter the brain', sortir: 'Leave the brain', structures: 'Structures', fermerListe: 'Close the list', fermerCarte: 'Close the card', reglages: 'Settings', fermer: 'Close', charger3d: 'Load the 3D view', incliner: 'Tilt to explore', miroir: 'Compare with AI', fermerMiroir: 'Close the mirror' },
   passages: { cerveau: 'See a neuron', neurone: 'Return to the brain' },
   actions: { neurone: 'Send an input' },
+  explications: {
+    somme: 'A single input fades quickly. Inputs that arrive close together add up: in this simulation, three are enough to cross the threshold.',
+    impulsion: 'Your inputs added up until they reached the threshold. The neuron then fires an impulse, always at nearly the same strength, and needs a brief rest before it can respond again.',
+  },
   traversee: { titre: 'Intro', avertissement: 'You are about to step inside a human brain.', entrer: 'Enter', passer: 'Skip intro', revoir: 'Replay intro', schematique: 'Schematic drawing', mesure: 'Shape derived from an MRI scan', source: 'Source', charge: 'Loading the brain…' },
   vues: { titre: 'Views', droite: 'Right', gauche: 'Left', avant: 'Front', dessus: 'Top', dessous: 'Bottom' },
   langues: 'Language',

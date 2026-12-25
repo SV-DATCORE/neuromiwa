@@ -3,6 +3,7 @@ import { z } from 'zod';
 import donnees from '../comparaisons/comparaisons.json';
 import type { Mode } from './fiches';
 import type { Langue } from './langues';
+import { lireSources, referencesPour, type Reference } from './sources';
 
 const MOTS_MAX = 28;
 export const VERDICTS = ['meme-principe', 'ressemblance-partielle', 'hypothese-debattue', 'faux-ami'] as const;
@@ -36,16 +37,18 @@ export interface Comparaison {
   readonly machine: string;
   readonly rapproche: string;
   readonly casse: string;
+  readonly sources: readonly Reference[];
 }
 
 export function lireComparaisons(brut: unknown): readonly FicheComparaison[] { return schemaListe.parse(brut); }
 
 export function comparaisonsPour(langue: Langue, mode: Mode, liste: readonly FicheComparaison[] = lireComparaisons(donnees)): readonly Comparaison[] {
-  return liste.map(({ id, verdict, textes, revision }): Comparaison => {
+  const registre = lireSources();
+  return liste.map(({ id, verdict, textes, revision, sources }): Comparaison => {
     const t = textes[langue];
     const enRetard = 'revisionTraduite' in t && Number(t.revisionTraduite) < revision;
     const aRelire = t.statut === 'brouillon' || enRetard;
     if (mode === 'en-ligne' && aRelire) throw new Error(`Mise en ligne refusée : la comparaison « ${id} » n'est pas relue en « ${langue} »`);
-    return { id, verdict, cerveau: t.cerveau, machine: t.machine, rapproche: t.rapproche, casse: t.casse };
+    return { id, verdict, cerveau: t.cerveau, machine: t.machine, rapproche: t.rapproche, casse: t.casse, sources: referencesPour(sources, registre) };
   });
 }

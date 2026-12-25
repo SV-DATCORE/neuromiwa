@@ -36,6 +36,11 @@
 @media (min-width: 641px) { .commandes > .regle { position: absolute; right: 16px; bottom: 12px; } } /* téléphone couché */
 .rang { display: flex; flex-wrap: wrap; gap: 8px; width: fit-content; }
 .commandes:focus { outline: none; }
+.explication { width: min(30rem, 100%); padding: 10px 14px; border: 1px solid var(--trait); border-radius: 14px; background: var(--verre); pointer-events: none; }
+.explication:empty { position: absolute; padding: 0; border: 0; } /* gardée dans la page : le lecteur d'écran annonce ce qui y arrive */
+.explication p { margin: 0; font-size: .95rem; }
+@media (min-width: 641px) { .visite[data-carte="true"] .explication { max-width: calc(100% - 336px); } } /* à côté de la carte, jamais dessous */
+@media (max-height: 480px) { .explication { position: absolute; top: 64px; right: 16px; width: 250px; } .visite[data-carte="true"] .explication { right: 352px; } .explication p { font-size: .85rem; } } /* téléphone couché : le corps du neurone reste visible */
 /* Un voile sombre suit le texte, et lui seul : l'image reste claire partout ailleurs. */
 .traversee::before { content: ""; position: absolute; z-index: -1; inset: -56px -120px -56px -16px; background: linear-gradient(#0c040600, #0c0406d1 64px); mask-image: linear-gradient(to right, #000 62%, #0000); pointer-events: none; }
 .traversee { position: relative; display: grid; gap: 10px; width: min(30rem, 100%); }

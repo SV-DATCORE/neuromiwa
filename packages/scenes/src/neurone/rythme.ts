@@ -1,6 +1,6 @@
 // Le rythme des entrées : quand elles partent d'une dendrite et quand elles atteignent le corps cellulaire. Calcul pur, sans 3D.
 // À l'écran, une seconde vaut une milliseconde du neurone : tout est montré 1 000 fois plus lentement.
-export interface Arrivee { readonly branche: number; readonly mm: number; readonly depart: number; readonly arrivee: number }
+export interface Arrivee { readonly branche: number; readonly mm: number; readonly depart: number; readonly arrivee: number; readonly visiteur?: boolean; readonly eteinte?: number } // éteinte : l'instant où elle a laissé la place au visiteur
 
 export const DENDRITES = 7; // grandes branches qui partent du corps cellulaire de ce neurone, sans l'axone
 export const VITESSE_AXONE = 0.85; // mm par ms, dans des axones humains du cortex (source S28)
@@ -26,7 +26,14 @@ export function entreesDuCycle(cycle: number): readonly Arrivee[] {
 // L'entrée envoyée par le visiteur, une branche après l'autre.
 export function entreeDuVisiteur(instant: number, rang: number): Arrivee {
   const mm = parmi(LOIN, rang);
-  return { branche: (rang * 3) % DENDRITES, mm, depart: instant, arrivee: instant + mm / VITESSE_DENDRITES };
+  return { branche: (rang * 3) % DENDRITES, mm, depart: instant, arrivee: instant + mm / VITESSE_DENDRITES, visiteur: true };
+}
+
+export const EFFACEMENT_MS = 0.3;
+// Son éclat, de 0 à 1 : elle paraît vite, et s'efface en douceur si le visiteur prend la main.
+export function eclatDe({ depart, eteinte }: Arrivee, instant: number): number {
+  const reste = eteinte === undefined ? 1 : 1 - (instant - eteinte) / EFFACEMENT_MS;
+  return Math.max(0, Math.min(1, (instant - depart) * 8, reste));
 }
 
 // Où se trouve l'entrée, en mm du corps cellulaire. Null avant son départ et une fois absorbée.

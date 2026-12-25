@@ -26,6 +26,16 @@ describe('comparaisons du Miroir', () => {
     for (const c of liste) { expect(c.rapproche && c.casse).toBeTruthy(); expect(VERDICTS).toContain(c.verdict); }
     expect(new Set(liste.map((c) => c.verdict)).size).toBeGreaterThan(1); // jamais que des ressemblances
   });
+  it.each(LANGUES)('donnent leurs sources avec un lien, les mêmes que dans le registre, en « %s »', (langue) => {
+    const attendues = new Map(lireComparaisons(donnees).map((c) => [c.id, c.sources]));
+    for (const c of comparaisonsPour(langue, 'preversion')) {
+      expect(c.sources.map((s) => s.id)).toEqual(attendues.get(c.id));
+      for (const s of c.sources) { expect(s.texte).toBeTruthy(); expect(s.lien).toMatch(/^https:\/\//); }
+    }
+  });
+  it('refusent une source absente du registre', () => {
+    expect(() => comparaisonsPour('fr', 'preversion', lireComparaisons(avec({ sources: ['S99999'] })))).toThrow(/Source inconnue/);
+  });
   it('refusent une source absente, un verdict inconnu, un doublon, une traduction en avance', () => {
     expect(() => lireComparaisons(avec({ sources: [] }))).toThrow(/sans source/);
     expect(() => lireComparaisons(avec({ verdict: 'identique' }))).toThrow();
