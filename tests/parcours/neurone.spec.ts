@@ -162,10 +162,10 @@ test('si le neurone ne se charge pas, la page le dit et permet de réessayer', a
   await page.goto('/fr/cerveau/');
   await attendre3D(page);
   await entrerDansLeCerveau(page);
-  await page.waitForTimeout(1500); // la préparation échoue en silence
+  await expect.poll(() => demandes, { timeout: 15_000 }).toBe(3); // la préparation échoue en silence, après trois tentatives
   await expect(visite(page)).toHaveAttribute('data-phase', 'prete');
   await page.waitForTimeout(1500);
-  expect(demandes, 'une échelle qui manque n’est pas redemandée sans fin').toBe(1);
+  expect(demandes, 'une échelle qui manque n’est pas redemandée sans fin').toBe(3);
   await page.getByRole('link', { name: 'Voir un neurone' }).click();
   await expect(statut(page)).toHaveText(/n’a pas pu se charger/, { timeout: 15_000 }); // on reste dans le cerveau, et on le dit
   await expect(page).toHaveURL(/\/fr\/cerveau\/$/);

@@ -1,9 +1,8 @@
 // L'entrée : on traverse la peau, l'os et les enveloppes jusqu'au cortex. Étiquette « Schématique » : tout est modelé par nous.
 import { Group, Mesh, SphereGeometry, Vector3, type Material, type Object3D, type Scene } from 'three/webgpu';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import type { Contexte, DefinitionEntree, EntreeActive } from '@neuromiwa/engine';
 import { LUMIERE_DU_DECOR } from '../cerveau/decor';
+import { lireModele } from '../lireModele';
 import { deplier, formeDisque, formeOs, formeSouple } from './formes';
 import { creerReglages, matiereFilm, matiereOs, matierePeau, matierePoils, matiereSalle, matiereTete, matiereVoile } from './matieres';
 import { attitude } from './tour';
@@ -26,7 +25,7 @@ function reperer(groupe: Object3D): Copie {
 
 async function charger(contexte: Contexte, dehors: Scene): Promise<EntreeActive> {
   const { scene, camera } = contexte;
-  const { scene: racine } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(contexte.adresse(BUSTE));
+  const racine = await lireModele(contexte.adresse(BUSTE));
   const reglages = creerReglages(contexte);
   const centre = surface(AXE, OS_MM / 2);
   const poser = (mesh: Mesh, ordre = 0): Mesh => Object.assign(mesh, { renderOrder: ordre, frustumCulled: false });

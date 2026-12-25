@@ -98,6 +98,23 @@ test('sans 3D, les cartes restent lisibles, et le choix est gardé', async ({ pa
   await attendre3D(page);
 });
 
+for (const scene of ['cerveau', 'neurone']) {
+  test(`une connexion coupée une fois sur chaque fichier 3D passe inaperçue (${scene})`, async ({ page }) => {
+    const demandes = new Map<string, number>();
+    await page.route(/\/3d\/.*(\.glb|proximite\.json|(cavite|tissu|machine)-\d+k\.webp)$/, (r) => {
+      const adresse = r.request().url();
+      demandes.set(adresse, (demandes.get(adresse) ?? 0) + 1);
+      return demandes.get(adresse) === 1 ? r.abort('connectionreset') : r.continue();
+    });
+    await page.goto(`/fr/${scene}/`);
+    await expect(visite(page)).toHaveAttribute('data-phase', /prete|panne/, { timeout: 40_000 });
+    await expect(visite(page)).toHaveAttribute('data-phase', 'prete');
+    expect(demandes.size).toBeGreaterThanOrEqual(3);
+    const siens = [...demandes].filter(([adresse]) => scene === 'neurone' || !adresse.includes('neurone-v1')); // depuis le cerveau, le neurone se prépare encore
+    expect(siens.map(([, fois]) => fois)).toEqual(siens.map(() => 2));
+  });
+}
+
 test('si le modèle manque, la page le dit et reste utilisable', async ({ page }) => {
   await page.route('**/*.glb', (r) => r.abort());
   await page.goto('/fr/cerveau/putamen-gauche/');

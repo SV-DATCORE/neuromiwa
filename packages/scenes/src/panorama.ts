@@ -1,11 +1,13 @@
 // Les images qui entourent le visiteur. Le tissu est le même dans le cerveau et autour du neurone : on ne change pas de lieu en plongeant.
 import { EquirectangularReflectionMapping, LinearFilter, RepeatWrapping, SRGBColorSpace, TextureLoader, type Node, type Texture } from 'three/webgpu';
 import { equirectUV, texture, vec2 } from 'three/tsl';
+import { avecReprise } from '@neuromiwa/engine';
 
 const TOUR_DU_TISSU = 0.43; // tourne le panorama : ses plus beaux faisceaux sont devant quand on entre
 
 async function lireImage(adresse: string): Promise<Texture> {
-  const image = await new TextureLoader().loadAsync(adresse);
+  // Le navigateur ne dit pas pourquoi une image manque : même absente, elle est redemandée.
+  const image = await avecReprise(() => new TextureLoader().loadAsync(adresse));
   // Sans mipmaps, sinon une couture apparaît à l'arrière du panorama.
   return Object.assign(image, { colorSpace: SRGBColorSpace, mapping: EquirectangularReflectionMapping, wrapS: RepeatWrapping, generateMipmaps: false, minFilter: LinearFilter });
 }

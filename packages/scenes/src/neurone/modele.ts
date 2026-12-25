@@ -1,9 +1,8 @@
 // Charge le neurone fabriqué dans Blender, pose ses matières et sait où se trouve chaque partie.
 import { Mesh, Vector3, type BufferGeometry, type Group, type Object3D } from 'three/webgpu';
 import { float, mix, positionWorld, uniform } from 'three/tsl';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import type { Contexte } from '@neuromiwa/engine';
+import { lireModele } from '../lireModele';
 import { creerMatiere, type Milieu, type Reglage } from './matiere';
 import LISTE from './pieces.json';
 import { CHEMIN_MAX_MM, type Signaux } from './signaux';
@@ -42,7 +41,7 @@ const milieu = (sommets: readonly Sommet[], de: number, a: number): Vector3 => {
 };
 
 export async function chargerModele(contexte: Contexte, signaux: Signaux, milieuVivant: Milieu, fichier: string): Promise<Modele> {
-  const { scene: groupe } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(contexte.adresse(fichier));
+  const groupe = await lireModele(contexte.adresse(fichier));
   groupe.updateMatrixWorld(true);
   const [corps, epines, axone, gaine, voisin] = ['corps', 'epines', 'axone', 'gaine', 'voisin'].map((nom) => trouver(groupe, nom)) as [Mesh, Mesh, Mesh, Mesh, Mesh];
   const presences: Readonly<Record<Partie, Reglage>> = { 'corps-cellulaire': uniform(1), dendrites: uniform(1), epines: uniform(1), axone: uniform(1), gaine: uniform(1) };

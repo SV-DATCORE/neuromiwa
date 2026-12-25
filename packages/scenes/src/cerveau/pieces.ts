@@ -3,9 +3,8 @@ import {
   Box3, Color, Mesh, MeshBasicNodeMaterial, MeshPhysicalNodeMaterial, Vector3, type Group, type Intersection, type NodeMaterial, type Object3D, type Raycaster,
 } from 'three/webgpu';
 import { float, normalView, positionViewDirection, positionWorld, uniform, vertexColor } from 'three/tsl';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import type { Contexte } from '@neuromiwa/engine';
+import { lireModele } from '../lireModele';
 import type { Decor } from './decor';
 import { COULEUR_ONDE, profil } from './lueur';
 import { PROFONDEUR_DU_TROU_MM } from './penetration';
@@ -104,7 +103,7 @@ function temoin(pieces: readonly Piece[], fantome: NodeMaterial): Mesh {
 export async function chargerPieces(contexte: Contexte, decor: Decor): Promise<Pieces> {
   const { scene, niveau, adresse } = contexte;
   const fichier = adresse(niveau === 'mobile' ? 'cerveau-150k.glb' : 'cerveau-300k.glb');
-  const { scene: racine } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(fichier);
+  const racine = await lireModele(fichier);
   scene.add(racine);
   racine.updateMatrixWorld(true);
   const reglages: Reglages = new Map();
