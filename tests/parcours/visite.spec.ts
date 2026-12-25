@@ -115,6 +115,24 @@ for (const scene of ['cerveau', 'neurone']) {
   });
 }
 
+for (const [scene, fichier] of [['cerveau', /tissu-\d+k\.webp$/], ['neurone', /neurone-\w+\.glb$/]] as const) {
+  test(`un fichier 3D bloqué est redemandé (${scene})`, async ({ page }) => {
+    let demandes = 0;
+    await page.route(fichier, (r) => { demandes += 1; return demandes === 1 ? undefined : r.continue(); }); // la première fois, ni réponse, ni erreur
+    await page.goto(`/fr/${scene}/`);
+    await expect(visite(page)).toHaveAttribute('data-phase', 'prete', { timeout: 40_000 });
+    expect(demandes).toBeGreaterThanOrEqual(2);
+  });
+}
+
+test('si une image du décor est absente, elle n’est demandée qu’une fois', async ({ page }) => {
+  let demandes = 0;
+  await page.route(/tissu-\d+k\.webp$/, (r) => { demandes += 1; return r.fulfill({ status: 404 }); });
+  await page.goto('/fr/cerveau/');
+  await expect(visite(page)).toHaveAttribute('data-phase', 'panne', { timeout: 30_000 });
+  expect(demandes).toBe(1);
+});
+
 test('si le modèle manque, la page le dit et reste utilisable', async ({ page }) => {
   await page.route('**/*.glb', (r) => r.abort());
   await page.goto('/fr/cerveau/putamen-gauche/');

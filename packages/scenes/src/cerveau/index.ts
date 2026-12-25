@@ -1,6 +1,6 @@
 // Échelle 1 : le cerveau entier, ses 23 structures, et l'entrée dans le tissu.
 import { Vector3, type Box3 } from 'three/webgpu';
-import { avecReprise, distancePour, type Cadre, type Contexte, type DefinitionScene, type Face, type Fidelite, type Presence, type SceneActive, type Vue } from '@neuromiwa/engine';
+import { distancePour, telecharger, type Cadre, type Contexte, type DefinitionScene, type Face, type Fidelite, type Presence, type SceneActive, type Vue } from '@neuromiwa/engine';
 import { entree } from '../entree';
 import { creerDecor } from './decor';
 import { creerOndesSurface } from './ondes';
@@ -22,11 +22,8 @@ const ENTREE: Cadre = { cible: new Vector3(0.010, -0.002, 0.002), sens: SENS.ent
 const piedDe = (boite: Box3): Vector3 => boite.getCenter(new Vector3()).setY(boite.min.y);
 
 async function lireCarte(adresse: string): Promise<FichierProximite> {
-  return await avecReprise(async () => {
-    const response = await fetch(adresse);
-    if (!response.ok) throw Object.assign(new Error(`Carte de proximité : ${response.status}`), { response });
-    return await response.json() as FichierProximite; // la forme est contrôlée par decoderProximite
-  });
+  const fichier = await telecharger(adresse);
+  return JSON.parse(await fichier.text()) as FichierProximite; // la forme est contrôlée par decoderProximite
 }
 
 async function charger(contexte: Contexte): Promise<SceneActive> {

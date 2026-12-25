@@ -7,4 +7,4 @@ export type { Moteur, OptionsMoteur } from './moteur';
 export type { Demande, Place } from './reperes';
 export type { Appareil, ChoixQualite, Niveau } from './qualite';
 export type { Regle } from './regle';
-export { avecReprise } from './reprise';
+export { telecharger } from './telechargement';

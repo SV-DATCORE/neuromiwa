@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { avecReprise, PAUSES_MS } from './reprise';
 
 const coupure = (): Error => new TypeError('Failed to fetch');
-const refus = (status: number): Error => Object.assign(new Error(`responded with ${status}`), { response: { status } }); // comme l'erreur de three
+const refus = (status: number): Error => Object.assign(new Error(`responded with ${status}`), { response: { status } });
 // Rejoue une suite de réponses : une erreur est lancée, le reste est rendu. Les pauses sont notées, sans attendre.
 function jouer(reponses: readonly unknown[], dureeMs = 100): { resultat: Promise<unknown>; demandes: () => number; pauses: number[] } {
   let demandes = 0;
@@ -50,6 +50,10 @@ describe('reprise d’un fichier coupé', () => {
     const { resultat, demandes } = jouer([coupure(), coupure(), 'trop tard'], 12_000);
     await expect(resultat).rejects.toThrow('Failed to fetch');
     expect(demandes()).toBe(2);
+  });
+  it('la première coupure est toujours reprise, même tardive', async () => {
+    const { resultat, demandes } = jouer([coupure(), 'modèle'], 60_000);
+    expect([await resultat, demandes()]).toEqual(['modèle', 2]);
   });
   it('la vraie pause dure le temps demandé', async () => {
     vi.useFakeTimers();
